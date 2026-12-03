@@ -189,7 +189,7 @@ jobs:
           esac
           # Use trusted tooling only; Luau submissions are compiled, never executed.
           while IFS= read -r -d '' path; do
-            if [[ "$reserved" == false && ( "$path" == README.md || "$path" == .github/* || "$path" == .gitignore || "$path" == .gitattributes ) ]]; then
+            if [[ "$reserved" == false && ( "$path" == README.md || "$path" == compatibility/*.md || "$path" == .github/* || "$path" == .gitignore || "$path" == .gitattributes ) ]]; then
               continue
             fi
             if [[ "$head" == metadata/release-core-* && "$path" != engines/cores/*.json ]]; then
