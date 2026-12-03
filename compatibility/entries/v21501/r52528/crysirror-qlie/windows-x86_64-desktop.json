@@ -1,0 +1,12 @@
+{
+  "vn_id": "v21501",
+  "release_id": "r52528",
+  "emulator": "crysirror-qlie",
+  "emulator_version": "0.2.0",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "近月少女的礼仪 2.2 日文盘版。Windows x64 headless 下完成露米奈、樱里、亚十礼、红叶和愚人节追加剧情，五项通关标记均写入存档。使用核心的光盘兼容选项与空音频设备。该结论来自同一移植分支的早期本地开发构建。",
+  "updated_at_unix_ms": 1796309350321
+}

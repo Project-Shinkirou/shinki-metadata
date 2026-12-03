@@ -1,0 +1,12 @@
+{
+  "vn_id": "v18130",
+  "release_id": "r58753",
+  "emulator": "crysirror-qlie",
+  "emulator_version": "0.2.0",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "少女理论及其之后的周边 Full Voice 简中汉化 v1.0。早期导入的中文资源名和文字编码会影响继续游戏。重新应用修订后的 Luau 配方后，能从快速存档恢复中文版 Bluette ANOTHER 剧情并向后推进。",
+  "updated_at_unix_ms": 1796309350321
+}

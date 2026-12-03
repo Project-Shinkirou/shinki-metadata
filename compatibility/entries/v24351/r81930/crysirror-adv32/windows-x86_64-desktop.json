@@ -1,0 +1,12 @@
+{
+  "vn_id": "v24351",
+  "release_id": "r81930",
+  "emulator": "crysirror-adv32",
+  "emulator_version": "0.2.0",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "D.C.4 Plus Harmony 下载版。Windows x64 headless 显示标题、开场 3D 场景以及后续走廊和教室对白。测试中的默认 GPU 后端遇到设备丢失，改用低功耗优先的 Vulkan 后可继续推进。",
+  "updated_at_unix_ms": 1796309350321
+}

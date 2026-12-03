@@ -1,0 +1,12 @@
+{
+  "vn_id": "v12246",
+  "release_id": "r47964",
+  "emulator": "crysirror-qlie",
+  "emulator_version": "0.2.0",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "少女理论及其周边简中汉化 v1.0。使用 Luau 导入后进入中文剧情并推进到里想奈线；早期构建冷加载分支时缺少选项画面，修正动画时钟后，同一存档恢复了两项选择，并可继续剧情。",
+  "updated_at_unix_ms": 1796309350321
+}
