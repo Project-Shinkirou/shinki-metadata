@@ -41,6 +41,16 @@ shinki-emu-manager patch apply \
 
 The recipe supplies no game or translation files. It does not apply to *WHITE ALBUM: Memories like Falling Snow*, which uses Aquaplus `Filename`/`Pack` PCK archives and has its own [official Traditional Chinese localization](https://store.steampowered.com/app/2432110/WHITE_ALBUM_Memories_like_Falling_Snow/).
 
+### Ethornell resource recipes
+
+Use [Ethornell core 0.1.0-shinki-7](https://github.com/Project-Shinkirou/ethornell-rs/releases/tag/0.1.0-shinki-7) for these recipes. Give Manager the base game and the local translation input. The recipes download Noto Sans SC from its pinned upstream revision.
+
+| Recipe | Base release | Translation input |
+| --- | --- | --- |
+| [H2O – Footprints in the Sand](patches/entries/h2o-footprints-zh-cn.json) | [Japanese Windows DVD](https://vndb.org/r1006) | `syschn.arc`, `prgchn.arc`, `data060.arc`, and `grpchn.arc` from the Chinese patch. Include `OP_CHN.mfl` if available. |
+| [Sakura no Uta](patches/entries/sakura-no-uta-zh-cn.json) | [Japanese Windows package 1.01](https://vndb.org/r10022) | A directory containing the BGIKit `Script` and `Script.JP` folders. |
+| [Wonderful Everyday Full Voice HD](patches/entries/subarashiki-hibi-hd-zh-cn.json) | [Japanese Windows Full Voice HD DVD](https://vndb.org/r56597) | A directory containing `BGI_patch.exe`, which the recipe reads as a resource carrier. |
+
 ### Native transforms
 
 Use `ctx.transform(operation, input, args)` for a single native-format conversion. It returns a Luau buffer. The operation is a nonempty ASCII token (at most 64 bytes), the input and result are each limited to 64 MiB, and `args` is a Luau table serialized to a JSON object (at most 1 MiB; omitted means `{}`). Use `ctx.open` and output handles for file access; the transform receives only operation, bytes, and JSON, with no game paths or session. Manager uses the core selected for the source game. CLI callers select the installed core with `patch apply --core <plugin-id>`; a recipe cannot select a different core or supply a native library path. Missing cores and unsupported operations abort the transaction with distinct errors.

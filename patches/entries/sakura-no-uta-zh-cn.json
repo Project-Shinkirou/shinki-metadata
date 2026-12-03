@@ -1,0 +1,58 @@
+{
+  "id": "sakura-no-uta-zh-cn",
+  "title": {
+    "zh-CN": "樱之诗 简体中文剧本适配",
+    "en": "Sakura no Uta Simplified Chinese scenario adaptation"
+  },
+  "version": "4.0.0",
+  "emulators": [
+    "ethornell-rs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/sakura-no-uta-zh-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": null,
+  "summary": {
+    "zh-CN": "读取本地 BGIKit 汉化目录中的 Script 与 Script.JP 文本，写入原生 BGI 资源包。全局 GBK 方案已验证进入正篇，里奈线故障点尚未复测。",
+    "en": "Writes scenario text from local BGIKit Script and Script.JP directories into native BGI archives. The game-wide GBK configuration reaches the story. The Rina route failure point has not been retested."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "sakura-no-uta-zh-cn.luau"
+  },
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "size": 17772300
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "size": 4388
+    }
+  ],
+  "releases": [
+    {
+      "vn_id": "v562",
+      "release_id": "r10022",
+      "title": {
+        "zh-CN": "樱之诗 -櫻之森上飞舞-",
+        "en": "Sakura no Uta -Sakura no Mori no Ue o Mau-"
+      },
+      "edition": "Japanese Windows DVD package edition",
+      "game_version": "1.01",
+      "fingerprints": [
+        {
+          "path": "system.arc",
+          "size": 21464,
+          "sha256": "650556db25925148b0f91e5d157aa5a03a085d9b9e48e095baa9c73e0f9adcb0"
+        },
+        {
+          "path": "sysprg.arc",
+          "size": 195670,
+          "sha256": "cd2a0f67b2277511674c73faac2bc1d902ca2d6972a55f36d77dcc3305ec73e9"
+        }
+      ]
+    }
+  ]
+}

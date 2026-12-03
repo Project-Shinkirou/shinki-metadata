@@ -1,0 +1,63 @@
+{
+  "id": "subarashiki-hibi-hd-zh-cn",
+  "title": {
+    "zh-CN": "素晴日 全语音 HD 版简体中文资源适配",
+    "en": "Wonderful Everyday Full Voice HD Simplified Chinese resources"
+  },
+  "version": "5.0.0",
+  "emulators": [
+    "ethornell-rs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/subarashiki-hibi-hd-zh-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": null,
+  "summary": {
+    "zh-CN": "从本地 BGI_patch.exe 读取汉化资源，直接写入原生 BGI 资源包。转换后的剧本使用全局 UTF-8。",
+    "en": "Reads translation resources from your local BGI_patch.exe and writes them directly into native BGI archives. The converted scenarios use game-wide UTF-8."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "subarashiki-hibi-hd-zh-cn.luau"
+  },
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "size": 17772300
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "size": 4388
+    }
+  ],
+  "releases": [
+    {
+      "vn_id": "v3144",
+      "release_id": "r56597",
+      "title": {
+        "zh-CN": "美好的每一天 ～不连续存在～ 全语音 HD 版",
+        "en": "Subarashiki Hibi ~Furenzoku Sonzai~ Full Voice HD Edition"
+      },
+      "edition": "Japanese Windows Full Voice HD DVD edition",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "system.arc",
+          "size": 2503,
+          "sha256": "c5ce0df226c6156dd37af1e2c96dc5631f752c18121adbed252559274c00335e"
+        },
+        {
+          "path": "sysprg.arc",
+          "size": 159251,
+          "sha256": "d12bcd72f4bf9380eb2bf64540ab2509c978404a758dd9214df1b8fd41c06867"
+        },
+        {
+          "path": "data01000.arc",
+          "size": 2015,
+          "sha256": "060485539366a9a2283c15b6853494e72c764f69c05152d0e4c8953410b00dcc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "h2o-footprints-zh-cn",
+  "title": {
+    "zh-CN": "H2O ～沙上足迹～ 简体中文资源适配",
+    "en": "H2O – Footprints in the Sand – Simplified Chinese resources"
+  },
+  "version": "3.0.0",
+  "emulators": [
+    "ethornell-rs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/h2o-footprints-zh-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": null,
+  "summary": {
+    "zh-CN": "将本地 syschn.arc、prgchn.arc、data060.arc 和 grpchn.arc 整合为 BGI 原生资源包。汉化与仍保留日文的附赠剧情统一使用 GBK。",
+    "en": "Integrates local syschn.arc, prgchn.arc, data060.arc and grpchn.arc into native BGI archives. The translation and the Japanese bonus dialogue share game-wide GBK."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "h2o-footprints-zh-cn.luau"
+  },
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "size": 17772300
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "size": 4388
+    }
+  ],
+  "releases": [
+    {
+      "vn_id": "v473",
+      "release_id": "r1006",
+      "title": {
+        "zh-CN": "H2O ～沙上足迹～",
+        "en": "H2O -FOOTPRINTS IN THE SAND-"
+      },
+      "edition": "Japanese Windows DVD edition",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "system.arc",
+          "size": 4499,
+          "sha256": "ddf9ea79c52f3a2030d13f6332a52eaa470a84c036ffd951de5aed27df11821e"
+        },
+        {
+          "path": "sysprg.arc",
+          "size": 95585,
+          "sha256": "2c916c017b7d63be8597858ca0793d60f3302d544fec7ca0c1ca68f487908307"
+        },
+        {
+          "path": "data010.arc",
+          "size": 1231539,
+          "sha256": "2bd73187a71845f1b28814deb8ab41ccef52164766dcd7cb6a5b613010724474"
+        }
+      ]
+    }
+  ]
+}

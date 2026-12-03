@@ -14,7 +14,7 @@ local function rva_end(ctx, start, size)
     return start + size
 end
 
-function pe.parse(ctx, source)
+function pe.parse(ctx, source, raw_sections)
     local binary = ctx.load("common/binary.luau")
     local reader = binary.reader(ctx, source)
     reader:range(0, 64)
@@ -74,7 +74,9 @@ function pe.parse(ctx, source)
         local virtual_size, rva = reader:u32le(at + 8), reader:u32le(at + 12)
         local size, offset = reader:u32le(at + 16), reader:u32le(at + 20)
         reader:range(offset, size)
-        need(ctx, rva_end(ctx, rva, math.max(virtual_size, size)) <= image_size, "PE section exceeds image")
+        -- Containers can store more bytes in a section than the image maps.
+        local mapped_size = if raw_sections then virtual_size else math.max(virtual_size, size)
+        need(ctx, rva_end(ctx, rva, mapped_size) <= image_size, "PE section exceeds image")
         sections[index] = { name = name, rva = rva, virtual_size = virtual_size,
             offset = offset, size = size, flags = reader:u32le(at + 36) }
         overlay = math.max(overlay, binary.add(offset, size))
