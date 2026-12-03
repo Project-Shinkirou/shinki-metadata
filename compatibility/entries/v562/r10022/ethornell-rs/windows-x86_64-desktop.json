@@ -2,12 +2,12 @@
   "vn_id": "v562",
   "release_id": "r10022",
   "emulator": "ethornell-rs",
-  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "emulator_version": "branch-main-3a5969a94942e8f2973adeedcc28cf4b267df88e65873ef34f35b7cdec40d54c",
   "manager_version": "0.1.0-beta.12",
   "status": "completable",
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "桌面实机（Vulkan）正常通过品牌 Logo 与三屏注意提示进入蓝天樱花标题界面（BGM 及按钮悬停音效正常），点击 Start 进入正篇并正常渲染油画背景与序幕引文，全程 0 报错；本次仅验证至序幕阶段，未通关全程。",
-  "updated_at_unix_ms": 1796290467636
+  "notes": "Windows x86_64 headless 已跑到稟、真琴、雫及第四至第六章的结局。本地 UTF-8 汉化在里奈线遇到居中文字坐标错误。全局 GBK 方案已进入正篇，里奈和优美的结局仍待复测。",
+  "updated_at_unix_ms": 1796300559126
 }

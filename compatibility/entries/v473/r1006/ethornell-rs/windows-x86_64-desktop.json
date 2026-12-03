@@ -2,12 +2,12 @@
   "vn_id": "v473",
   "release_id": "r1006",
   "emulator": "ethornell-rs",
-  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "emulator_version": "branch-main-3a5969a94942e8f2973adeedcc28cf4b267df88e65873ef34f35b7cdec40d54c",
   "manager_version": "0.1.0-beta.12",
-  "status": "unplayable",
+  "status": "completable",
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动即弹出原生异常对话框（Ethornell 1.622, sysprg.arc:msgwndctrl._bp#instance=20, IP $00013C6E, Instruction $90，涉及未实现的 runtime graphcall stub），无法进入游戏。",
-  "updated_at_unix_ms": 1796290467636
+  "notes": "Windows x86_64 headless 已进入正篇，跑完萤线、后日谈和附赠剧情。早美线在修复精灵缩放崩溃后推进到后段。其余正篇结局未逐一验收。汉化样本使用原生资源包和全局 GBK。",
+  "updated_at_unix_ms": 1796300559126
 }
