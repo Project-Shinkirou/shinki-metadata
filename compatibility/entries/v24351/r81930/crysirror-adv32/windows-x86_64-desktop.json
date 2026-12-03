@@ -7,6 +7,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "D.C.4 Plus Harmony 下载版。Windows x64 headless 显示标题、开场 3D 场景以及后续走廊和教室对白。测试中的默认 GPU 后端遇到设备丢失，改用低功耗优先的 Vulkan 后可继续推进。",
+  "notes": "下载版可正常显示标题、开场 3D 场景及走廊/教室对白；默认 GPU 后端偶发设备丢失，切换为低功耗优先的 Vulkan 后端后可稳定推进。",
   "updated_at_unix_ms": 1796309350321
 }

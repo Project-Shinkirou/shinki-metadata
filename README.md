@@ -1,61 +1,61 @@
 # ShinkiEMU Metadata
 
-This repository (`Project-Shinkirou/shinki-metadata`) is the sole source of truth for the public ShinkiEMU metadata snapshot published at `https://project-shinkirou.github.io/data/shinkiemu/v1/`. Data is CC0-1.0; Luau recipes are MIT OR Apache-2.0 (see [LICENSE](LICENSE)).
+`Project-Shinkirou/shinki-metadata` is the single source of truth for the public ShinkiEMU metadata catalog published at `https://project-shinkirou.github.io/data/shinkiemu/v1/`.
 
-- Compatibility: `compatibility/entries/<vid>/<rid>/<core>/<platform>-<architecture>-<variant>.json`.
-- Core releases: `engines/cores/<core>/<platform>/<version>.json`.
-- Presets: `engines/presets/<vid>/<rid>/<core>.json`.
-- Patches: release-bound `patches/entries/<id>.json` using `shinki.emu.patches.v2`; reviewed Luau scripts remain in `patches/`.
+- **License**: Metadata entries are **CC0-1.0**; Luau patch recipes are **MIT OR Apache-2.0** (see [LICENSE](LICENSE)).
+- **No game assets**: This repository never hosts game scripts, decrypted keys, commercial fonts, or fan-translation payloads.
 
-Tooling lives in [Project-Shinkirou/ShinkiEMU](https://github.com/Project-Shinkirou/ShinkiEMU) (`xtask metadata`):
+## Directory Layout
 
-- `cargo xtask metadata schema --out <shinki-metadata>/schema` exports schemas from the Rust DTOs.
-- `cargo xtask metadata validate --root <shinki-metadata>` checks schemas, paths, references, and limits.
-- `cargo xtask metadata build --root <shinki-metadata> --out <new-dir>` generates a deterministic snapshot with `patches-v2.json`, release-binding sidecars (`patches/<script-stem>.patch.json`), and a SHA-256 index tied to this repository's source commit. Generated snapshots are not source data.
+| Path | Purpose |
+| --- | --- |
+| `compatibility/entries/<vid>/<rid>/<core>/<platform>-<arch>-<variant>.json` | Per-release playtest compatibility reports |
+| `engines/cores/<core>/<platform>/<version>.json` | Published native core release metadata |
+| `engines/presets/<vid>/<rid>/<core>.json` | Optional per-release core presets |
+| `patches/entries/<id>.json` | Release-bound Luau patch catalog entries (`shinki.emu.patches.v2`) |
+| `patches/<id>.luau` & `patches/common/*.luau` | Reviewed Luau patch recipes and shared helper modules |
+| `legacy/` | Frozen v1 patch catalog retained for older Manager releases |
 
-Official intake, validation, and snapshot builds require exact core IDs from [`build/cores.toml`](https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/build/cores.toml) in `Project-Shinkirou/ShinkiEMU`. The metadata parsers accept any syntactically valid, path-safe core ID and preserve its case.
+## Tooling (`xtask metadata`)
 
-Separate core repositories use `cores-v3.json`, which includes both the new releases and the immutable monorepo releases. The snapshot builder emits v3 only when a separate-repository entry is present. It keeps `cores-v2.json` monorepo-only and `cores.json` monorepo-only without typed identities. New Managers prefer indexed v3; older Managers continue to read v2 or v1 from the same snapshot. Keep all published tags, asset URLs, hashes, and snapshots unchanged.
-
-Each separate release URL must name the exact Project-Shinkirou repository registered for its plugin ID. If the entry carries an upstream identity, its adapter repository must match as well.
-
-Every catalog patch is an offline embedding recipe with nonempty concrete `releases` and a `downloads` declaration array. Each release uses the existing VNDB `release_id`/`vn_id`, localized title, actual edition label, optional actual game version, and a nonempty `{path,size,sha256}` source fingerprint group. Manager identifies exactly one matching release before creating writable transaction state in either output mode. Local `.luau` scripts or ZIP packages use the same executor, are labelled unreviewed, and may run without a release manifest; those scripts validate their own inputs. Optional local release bindings use `<script-stem>.patch.json`.
-
-Every recipe supports a new directory (default) and in-place overwrite through the existing `.shinki/backup` transaction. A failure leaves game files unchanged. New-directory output does not copy saves. ZIP packages require root `patch.luau`; modules use `ctx.load`, and resources are read-only through `ctx.open("package", path)`. Core semantic requirements still use the output-profile `required_capabilities` gate.
-
-On Windows, patch output and transaction directories inherit their parent directories' permissions. Run patches in trusted directories; staging does not isolate files from other writers who have access.
-
-Patches modify resources, not executable code. An output EXE must be byte-identical to the same source file; in-place transactions retain omitted original EXEs.
-
-### Leaf resource recipe
-
-The Leaf core is maintained in [Project-Shinkirou/shinki-leaf](https://github.com/Project-Shinkirou/shinki-leaf) and registered in `build/cores.toml` under `whitealbum2-Android`.
-
-[`patches/leaf-special-contents-cn.luau`](patches/leaf-special-contents-cn.luau) (catalog entry [`patches/entries/leaf-special-contents-cn.json`](patches/entries/leaf-special-contents-cn.json)) adapts the *WHITE ALBUM2 EXTENDED EDITION* Special Contents bonus disc (`r54856` / `v16493`). Select the installation as the source and the folder containing your authorized `script_cn.pak`, `gcn.pak`, and `fon.pak` as the patch input (the installation itself if it already contains those files). The recipe verifies the base and translation archives by SHA-256, preserves the base script and graphics banks, and excludes Windows launchers and saved progress from new-directory output. It supplies a Leaf profile that selects the Chinese banks and starts directly at scene 4000. The native title flow still requires a graphic absent from both UI banks.
+Validation and snapshot builds live in [Project-Shinkirou/ShinkiEMU](https://github.com/Project-Shinkirou/ShinkiEMU):
 
 ```sh
-shinki-emu-manager patch apply \
-  --script patches/leaf-special-contents-cn.luau \
-  --source "$GAME" --patch "$CHINESE_RESOURCES" --output "$NEW_DIRECTORY"
+# Export JSON schemas from the Rust DTOs
+cargo xtask metadata schema --out <shinki-metadata>/schema
+
+# Validate schemas, keyed paths, references, and size limits
+cargo xtask metadata validate --root <shinki-metadata>
+
+# Build a deterministic public snapshot with SHA-256 index
+cargo xtask metadata build --root <shinki-metadata> --out <new-dir>
 ```
 
-The recipe supplies no game or translation files. It does not apply to *WHITE ALBUM: Memories like Falling Snow*, which uses Aquaplus `Filename`/`Pack` PCK archives and has its own [official Traditional Chinese localization](https://store.steampowered.com/app/2432110/WHITE_ALBUM_Memories_like_Falling_Snow/).
+Official intake, validation, and snapshot builds accept only registered core IDs (including multi-engine logical core IDs) from [`build/cores.toml`](https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/build/cores.toml) in `Project-Shinkirou/ShinkiEMU`. Generated snapshots are build outputs, not source files.
 
-### Ethornell resource recipes
+## Core Catalog Versioning
 
-Use [Ethornell core 0.1.0-shinki-7](https://github.com/Project-Shinkirou/ethornell-rs/releases/tag/0.1.0-shinki-7) for these recipes. Give Manager the base game and the local translation input. The recipes download Noto Sans SC from its pinned upstream revision.
+- **`cores-v3.json`**: Includes both dedicated per-core repository releases and immutable legacy monorepo releases. Emitted automatically whenever a separate-repository release is present.
+- **`cores-v2.json` / `cores.json`**: Kept monorepo-only (v1 without typed identities) so older Managers remain compatible.
+- **Repository binding**: Each separate core release URL—and its upstream adapter repository when present—must point to the exact `Project-Shinkirou` repository designated for that `plugin_id`. Published tags, asset URLs, and hashes must remain immutable.
 
-| Recipe | Base release | Translation input |
-| --- | --- | --- |
-| [H2O – Footprints in the Sand](patches/entries/h2o-footprints-zh-cn.json) | [Japanese Windows DVD](https://vndb.org/r1006) | `syschn.arc`, `prgchn.arc`, `data060.arc`, and `grpchn.arc` from the Chinese patch. Include `OP_CHN.mfl` if available. |
-| [Sakura no Uta](patches/entries/sakura-no-uta-zh-cn.json) | [Japanese Windows package 1.01](https://vndb.org/r10022) | A directory containing the BGIKit `Script` and `Script.JP` folders. |
-| [Wonderful Everyday Full Voice HD](patches/entries/subarashiki-hibi-hd-zh-cn.json) | [Japanese Windows Full Voice HD DVD](https://vndb.org/r56597) | A directory containing `BGI_patch.exe`, which the recipe reads as a resource carrier. |
+## Luau Patch Recipes (`patches.v2`)
 
-### Native transforms
+### Release Binding & Safety Guarantees
 
-Use `ctx.transform(operation, input, args)` for a single native-format conversion. It returns a Luau buffer. The operation is a nonempty ASCII token (at most 64 bytes), the input and result are each limited to 64 MiB, and `args` is a Luau table serialized to a JSON object (at most 1 MiB; omitted means `{}`). Use `ctx.open` and output handles for file access; the transform receives only operation, bytes, and JSON, with no game paths or session. Manager uses the core selected for the source game. CLI callers select the installed core with `patch apply --core <plugin-id>`; a recipe cannot select a different core or supply a native library path. Missing cores and unsupported operations abort the transaction with distinct errors.
+- **Strict release matching**: Every catalog entry declares concrete VNDB `releases` (`vn_id`, `release_id`, localized title, edition, optional game version, and non-empty `{path, size, sha256}` source fingerprints). Manager verifies an exact match before creating any writable transaction state.
+- **Safe output modes**: All recipes support both **new-directory output** (default; leaves original files untouched and skips saves) and **in-place overwrite** (transactional `.shinki/backup` rollback on failure).
+- **Resource-only rule**: Recipes adapt resources and configuration profiles—never executable code. Any output EXE must be byte-identical to its source file.
+- **Local recipes**: Unreviewed local `.luau` scripts and ZIP packages (`patch.luau` at root, modules via `ctx.load`, read-only assets via `ctx.open("package", path)`) run in the same sandbox and may optionally include a `<script-stem>.patch.json` sidecar.
+- **Windows note**: Output and transaction folders inherit parent directory permissions; run patches in trusted directories.
 
-For example, Musica's `localize-script-v1` consumes one already-expanded SC script and an ordered v2 translation table. This is the `apply` function body for a local recipe, not a PAZ extraction pipeline:
+### Sandbox APIs (`ctx.download` & `ctx.transform`)
+
+- **`ctx.download(url, sha256, size)`**: Allows HTTPS downloads without credentials (1 B to 1 GiB) with mandatory SHA-256 verification, cached under `.shinki/patch`. Catalog recipes may download only exact `{url, sha256, size}` triples declared in `downloads`.
+- **`ctx.transform(operation, input, args)`**: Runs a single native-format conversion inside the active core (operation token ≤ 64 B ASCII, input/output ≤ 64 MiB, JSON `args` ≤ 1 MiB) without exposing paths or sessions. Missing cores or unsupported operations roll back cleanly.
+- **`ctx.check` / `ctx.fail` / `error`**: Abort and roll back the transaction while reporting diagnostics to Manager. No shell execution, ambient filesystem access, or arbitrary networking is exposed.
+
+Example native transform inside a local `apply` function:
 
 ```lua
 local script = ctx.open("source", "expanded.sc")
@@ -68,19 +68,49 @@ local localized = ctx.transform("localize-script-v1", script:read(0, script:size
 local output = ctx.create("localized.sc")
 output:write(0, localized)
 output:close()
-return {plugin_id = "shinki.emu.musica", configuration = {}}
+return { plugin_id = "shinki.emu.musica", configuration = {} }
 ```
 
-The active v2 catalog no longer advertises `musica-eden-cn`, `musica-ef-first-cn`, `musica-perseus-cn`, or `musica-yorino-cn`. They used removed host bindings for archive mounting, profile normalization, or frontend validation; those multi-file operations do not fit the single-buffer ABI. The experimental Lucifen repack and Yorino Recall/CG local scripts used the same retired interface and are also removed. Published snapshots and the frozen v1 catalog are unchanged.
+## Catalog Recipe Notes
 
-Sakura Moyu recipe version 2 writes native GBK HCB and sets `font_path="font/HanaMinA.ttf"` with required capabilities 192. Use that shipped patch face for dialogue, names, and ruby: its cmap covers all 3,801 non-whitespace characters in the pinned patch's translations, while AaGuiqi, Ryumin, and Yu Mincho have gaps. Their subtitle fonts remain available for the original ASS styles. A version-1 conversion receipt containing `translation_table` and no `font_path` is still an external-table output; reapply the current recipe to the original game and authorized patch in a new directory. Changing encoding or installing a newer core alone does not convert that output. Fonts and translated game data are never redistributed in this repository.
+### Leaf (`whitealbum2-Android`)
 
-Legacy `patches.json` (`patches.v1`) and `patches/catalog.json` are frozen from `legacy/`, with their scripts under generated `patches/legacy/`. They remain usable by old Managers. New Managers consume only `patches-v2.json`; they do not fall back to work-only or multi-category v1 data. Existing core v1 and compatibility v4 catalogs keep their established rules.
+Maintained in [Project-Shinkirou/shinki-leaf](https://github.com/Project-Shinkirou/shinki-leaf).
 
-`ctx.download(url, sha256, size)` accepts HTTPS without credentials, a mandatory SHA256, and size 1..1073741824. It writes only verified hash-named files under game `.shinki/patch`, returns a read-only Source handle, checks cached files again, and removes failed partial downloads. Catalog scripts may download only exact URL/SHA256/size triples in their entry's `downloads`; missing/empty declarations allow none. Local scripts have the same protocol/hash/size restrictions without a catalog allowlist. `ctx.check(label, passed, detail)` reports a check and aborts on failure. `ctx.fail(code, message)` and native Luau `error(message)` abort the transaction; Manager retains the error text and reports rollback. No process execution, ambient filesystem access, or other networking is exposed.
+- [`patches/leaf-special-contents-cn.luau`](patches/leaf-special-contents-cn.luau) ([entry](patches/entries/leaf-special-contents-cn.json)) adapts the *WHITE ALBUM2 EXTENDED EDITION* Special Contents bonus disc (`v16493` / `r54856`).
+- Provide the game folder as `--source` and the folder containing your local `script_cn.pak`, `gcn.pak`, and `fon.pak` as `--patch`. The recipe verifies archives by SHA-256, preserves original base assets, excludes Windows launchers/saves in new-directory mode, and launches directly at scene 4000 (the native title screen requires a graphic absent from both UI banks).
+- Does not apply to *WHITE ALBUM: Memories like Falling Snow* (different PCK format; has an [official Traditional Chinese release](https://store.steampowered.com/app/2432110/WHITE_ALBUM_Memories_like_Falling_Snow/)).
 
-### Contributing via Issues
+```sh
+shinki-emu-manager patch apply \
+  --script patches/leaf-special-contents-cn.luau \
+  --source "$GAME" --patch "$CHINESE_RESOURCES" --output "$NEW_DIRECTORY"
+```
 
-Use the [Compatibility Report](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=compatibility.yml) or [Luau Patch Submission](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=patch.yml) issue form in this repository. Intake validates fields and compiles Luau syntax without running the script, then opens a review PR containing the entry and `patches/<id>.luau`; maintainers approve before merging. No trial mode, synthetic-download fallback, or second executor is present.
+### Ethornell / BGI (`ethornell-rs`)
 
-For Manager bugs, engine issues, or feature requests, use [Project-Shinkirou/ShinkiEMU](https://github.com/Project-Shinkirou/ShinkiEMU/issues/new/choose).
+Requires [Ethornell core `0.1.0-shinki-7`](https://github.com/Project-Shinkirou/ethornell-rs/releases/tag/0.1.0-shinki-7) or newer. Each recipe fetches Noto Sans SC from its pinned upstream commit.
+
+| Recipe | Base Release | Local Translation Input |
+| --- | --- | --- |
+| [H2O – Footprints in the Sand](patches/entries/h2o-footprints-zh-cn.json) | [Japanese Windows DVD](https://vndb.org/r1006) | `syschn.arc`, `prgchn.arc`, `data060.arc`, `grpchn.arc` (plus `OP_CHN.mfl` if present) |
+| [Sakura no Uta](patches/entries/sakura-no-uta-zh-cn.json) | [Japanese Windows DVD 1.01](https://vndb.org/r10022) | Folder containing BGIKit `Script` and `Script.JP` directories |
+| [Wonderful Everyday Full Voice HD](patches/entries/subarashiki-hibi-hd-zh-cn.json) | [Japanese Windows Full Voice HD DVD](https://vndb.org/r56597) | Folder containing `BGI_patch.exe` (read as a resource carrier only) |
+
+### CrySirror QLIE (`crysirror-qlie`)
+
+- [`patches/qlie-silvana-cn.luau`](patches/qlie-silvana-cn.luau) ([entry](patches/entries/qlie-silvana-cn.json)) adapts six *Tsuki ni Yorisou Otome no Sahou* / *Otome Riron* Simplified Chinese releases by reading localization resources from the installed Silvana translation launcher and emitting a native QLIE FilePack overlay. Keep both the original `GameData/*.pack` archives and the local Chinese launcher in the source directory.
+
+### RFVP (`rfvp`)
+
+- **Sakura Moyu v2** ([entry](patches/entries/fvp-sakura-cn.json)): Writes native GBK HCB scripts with `font_path = "font/HanaMinA.ttf"` (`required_capabilities = 192`), covering all 3,801 non-whitespace characters in the pinned translation while preserving ASS subtitle fonts. Earlier v1 outputs using `translation_table` cannot be upgraded in place; reapply v2 to the original game and patch into a fresh directory.
+
+### Retired & Legacy Entries
+
+- `musica-eden-cn`, `musica-ef-first-cn`, `musica-perseus-cn`, `musica-yorino-cn`, and experimental Lucifen/Yorino scripts were retired from `patches-v2.json` after multi-file host bindings were removed in favor of the single-buffer `ctx.transform` ABI.
+- Legacy `patches.json` (`patches.v1`) and `patches/catalog.json` remain frozen under `legacy/` for older Managers; current Managers read only `patches-v2.json`.
+
+## Contributing
+
+- **Compatibility reports & Luau patches**: Submit via the [Compatibility Report](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=compatibility.yml) or [Luau Patch Submission](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=patch.yml) issue forms in this repository. Intake validates fields and compiles Luau syntax without executing scripts, then opens a maintainer-reviewed PR.
+- **Manager / core bugs & feature requests**: Open an issue in [Project-Shinkirou/ShinkiEMU](https://github.com/Project-Shinkirou/ShinkiEMU/issues/new/choose).

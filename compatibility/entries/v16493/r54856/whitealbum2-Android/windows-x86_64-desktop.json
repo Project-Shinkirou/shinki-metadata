@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动失败，open 返回状态 6（LEAF_RUNTIME: cannot open resource file: //?/E:/.../IC/bak.pak (invalid argument)，Windows 扩展路径前缀经斜杠替换后无法打开资源文件）。",
+  "notes": "启动失败：Windows 长路径前缀转换异常导致无法打开资源文件 IC/bak.pak（LEAF_RUNTIME，open 状态 6）。",
   "updated_at_unix_ms": 1796290467636
 }

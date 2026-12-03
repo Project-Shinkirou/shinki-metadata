@@ -7,6 +7,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "少女理论及其之后的周边 Full Voice 简中汉化 v1.0。早期导入的中文资源名和文字编码会影响继续游戏。重新应用修订后的 Luau 配方后，能从快速存档恢复中文版 Bluette ANOTHER 剧情并向后推进。",
+  "notes": "Full Voice 简中汉化 v1.0。使用修订版 Luau 补丁重新导入后，可正常读取快速存档恢复 Bluette ANOTHER 中文剧情并继续推进。",
   "updated_at_unix_ms": 1796309350321
 }

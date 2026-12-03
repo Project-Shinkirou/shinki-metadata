@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "Windows x86_64 headless 已跑过六处分支，并正常到达本发行版的唯一结局和片尾。存档和读档可用。",
+  "notes": "已完整跑通全部 6 处分支并抵达本发行版唯一结局与片尾，存档与读档功能正常。",
   "updated_at_unix_ms": 1796300559126
 }

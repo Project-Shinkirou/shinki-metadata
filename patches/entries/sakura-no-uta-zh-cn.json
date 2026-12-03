@@ -1,8 +1,9 @@
 {
   "id": "sakura-no-uta-zh-cn",
   "title": {
-    "zh-CN": "樱之诗 简体中文剧本适配",
-    "en": "Sakura no Uta Simplified Chinese scenario adaptation"
+    "zh-CN": "樱之诗：简体中文剧本资源适配",
+    "en": "Sakura no Uta — Simplified Chinese Scenario Adaptation",
+    "ja": "サクラノ詩・簡体字中国語シナリオ対応"
   },
   "version": "4.0.0",
   "emulators": [
@@ -12,8 +13,9 @@
   "license": "MIT OR Apache-2.0",
   "authorization_url": null,
   "summary": {
-    "zh-CN": "读取本地 BGIKit 汉化目录中的 Script 与 Script.JP 文本，写入原生 BGI 资源包。全局 GBK 方案已验证进入正篇，里奈线故障点尚未复测。",
-    "en": "Writes scenario text from local BGIKit Script and Script.JP directories into native BGI archives. The game-wide GBK configuration reaches the story. The Rina route failure point has not been retested."
+    "zh-CN": "读取本地 BGIKit 汉化目录中的 Script 与 Script.JP 文本并写入原生 BGI 资源包，同时自动配置 Noto Sans SC 字体与全局 GBK 编码。当前已验证可进入正篇，里奈线既有问题尚未复测；不含任何游戏或汉化文件。",
+    "en": "Converts scenario text from your local BGIKit Script and Script.JP folders into native BGI archives with Noto Sans SC font and game-wide GBK configuration. Verified into the main story (the Rina route issue has not been retested); contains no game or translation files.",
+    "ja": "手元の BGIKit 翻訳フォルダー内の Script / Script.JP をネイティブ BGI アーカイブへ変換し、Noto Sans SC フォントと全体 GBK 設定を自動構成します。本編到達まで確認済み（里奈ルートの既知不具合は未再検証）。ゲーム本体や翻訳ファイルは含みません。"
   },
   "issue_url": null,
   "recipe": {

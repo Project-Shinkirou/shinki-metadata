@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "需在核心配置中设置 profile=cc-steam 及隔离存档目录 save_root（未设 save_root 时 open 报 impacto.argument: A path configuration is required）。配置后可启动进入游戏内系统提示框，但因当前 cc-steam 配置 Save data type is none，固定停留在系统数据加载失败提示界面无法继续；另缺失核心光标/图标资源。",
+  "notes": "需在核心设置中指定 profile=cc-steam 与独立存档目录 save_root。配置后可启动进入系统提示框，但因当前 cc-steam 方案未实现存档后端，固定停留在系统数据加载失败界面且缺少光标图标资源。",
   "updated_at_unix_ms": 1796290467636
 }

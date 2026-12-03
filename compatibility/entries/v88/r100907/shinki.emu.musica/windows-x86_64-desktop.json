@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "需使用 shinki.emu.musica.keys.v2 格式的密钥配置。桌面实机可进入序章并显示雪花特效与中文对话，但存在明显视口错配（800x600 图层仅占 1280x720 画布左上角约 60%），且连续推进数句后触发 SHINKI_EMU_MUSICA_RUNTIME_FIREFLY（ordinal 42 / line 42）脚本执行失败导致会话终止。",
+  "notes": "需配置 shinki.emu.musica.keys.v2 密钥。可进入序章并显示雪花特效与中文对白，但存在画面缩放错位（800x600 图层仅占画布左上角），推进数句后触发脚本异常终止（MUSICA_RUNTIME_FIREFLY）。",
   "updated_at_unix_ms": 1796290467636
 }

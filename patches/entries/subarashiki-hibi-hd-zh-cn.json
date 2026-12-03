@@ -1,8 +1,9 @@
 {
   "id": "subarashiki-hibi-hd-zh-cn",
   "title": {
-    "zh-CN": "素晴日 全语音 HD 版简体中文资源适配",
-    "en": "Wonderful Everyday Full Voice HD Simplified Chinese resources"
+    "zh-CN": "美好的每一天 全语音 HD 版：简体中文汉化资源适配",
+    "en": "Wonderful Everyday Full Voice HD — Simplified Chinese Resource Adaptation",
+    "ja": "素晴らしき日々 フルボイスHD版・簡体字中国語リソース対応"
   },
   "version": "5.0.0",
   "emulators": [
@@ -12,8 +13,9 @@
   "license": "MIT OR Apache-2.0",
   "authorization_url": null,
   "summary": {
-    "zh-CN": "从本地 BGI_patch.exe 读取汉化资源，直接写入原生 BGI 资源包。转换后的剧本使用全局 UTF-8。",
-    "en": "Reads translation resources from your local BGI_patch.exe and writes them directly into native BGI archives. The converted scenarios use game-wide UTF-8."
+    "zh-CN": "从用户本地的 BGI_patch.exe 提取汉化资源并写入原生 BGI 资源包，同时自动配置 Noto Sans SC 字体与全局 UTF-8 编码。仅读取资源不修改可执行代码，不含任何游戏或汉化文件。",
+    "en": "Extracts localization resources from your local BGI_patch.exe into native BGI archives with Noto Sans SC font and game-wide UTF-8 configuration. Reads assets only without modifying executable code; contains no game or translation files.",
+    "ja": "手元の BGI_patch.exe から翻訳リソースを読み取り、ネイティブ BGI アーカイブへ統合して Noto Sans SC フォントと全体 UTF-8 設定を構成します。リソースのみを扱い、ゲーム本体や翻訳ファイルは含みません。"
   },
   "issue_url": null,
   "recipe": {

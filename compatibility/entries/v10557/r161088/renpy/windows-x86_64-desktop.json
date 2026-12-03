@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动失败，shinki_renpy_bridge.py 抛出 RENPY_PYTHON_EXCEPTION（Exception: Module _errorhandling could not be loaded.）。",
+  "notes": "启动失败：内置 Ren'Py 桥接加载 _errorhandling 模块报错（RENPY_PYTHON_EXCEPTION）。",
   "updated_at_unix_ms": 1796290467636
 }

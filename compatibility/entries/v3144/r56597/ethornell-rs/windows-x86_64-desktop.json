@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "Windows x86_64 headless 已跑通柘榴线、希实香结局、Which Dreamed It、向日葵坂、終ノ空II 及 Knockin’ on heaven’s door。原生汉化资源包使用全局 UTF-8。其余分支未验收完毕。",
+  "notes": "配合原生 UTF-8 汉化资源包已通过无头测试跑通柘榴线、希实香结局、Which Dreamed It、向日葵坂、終ノ空II 及 Knockin' on heaven's door，其余分支待验收。",
   "updated_at_unix_ms": 1796300559126
 }

@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动失败，open 返回状态 6（REMINORI_NATIVE: initial script is unavailable；读取 scr.paz 时报 PAZ 偏移范围越界）。",
+  "notes": "启动失败：读取初始脚本 scr.paz 时发生偏移越界（REMINORI_NATIVE，open 状态 6）。",
   "updated_at_unix_ms": 1796290467636
 }

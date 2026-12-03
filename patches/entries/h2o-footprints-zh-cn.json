@@ -1,8 +1,9 @@
 {
   "id": "h2o-footprints-zh-cn",
   "title": {
-    "zh-CN": "H2O ～沙上足迹～ 简体中文资源适配",
-    "en": "H2O – Footprints in the Sand – Simplified Chinese resources"
+    "zh-CN": "H2O ～沙上足迹～：简体中文汉化资源适配",
+    "en": "H2O -FOOTPRINTS IN THE SAND- — Simplified Chinese Resource Adaptation",
+    "ja": "H2O -FOOTPRINTS IN THE SAND-・簡体字中国語リソース対応"
   },
   "version": "3.0.0",
   "emulators": [
@@ -12,8 +13,9 @@
   "license": "MIT OR Apache-2.0",
   "authorization_url": null,
   "summary": {
-    "zh-CN": "将本地 syschn.arc、prgchn.arc、data060.arc 和 grpchn.arc 整合为 BGI 原生资源包。汉化与仍保留日文的附赠剧情统一使用 GBK。",
-    "en": "Integrates local syschn.arc, prgchn.arc, data060.arc and grpchn.arc into native BGI archives. The translation and the Japanese bonus dialogue share game-wide GBK."
+    "zh-CN": "将本地汉化包中的 syschn.arc、prgchn.arc、data060.arc 与 grpchn.arc 整合为 BGI 原生资源包（若存在 OP_CHN.mfl 会一并适配），并自动下载 Noto Sans SC 字体；正篇汉化与附赠日文剧情统一采用 GBK 编码。不含任何游戏或汉化文件。",
+    "en": "Integrates your local Chinese patch archives (syschn.arc, prgchn.arc, data060.arc, grpchn.arc, and optional OP_CHN.mfl) into native BGI archives with Noto Sans SC font setup, using game-wide GBK for both translated and Japanese bonus scenarios. Contains no game or translation files.",
+    "ja": "手元の簡体字中国語パッチ（syschn.arc / prgchn.arc / data060.arc / grpchn.arc、および任意の OP_CHN.mfl）を BGI ネイティブアーカイブへ統合し、Noto Sans SC フォントと全体 GBK 設定を自動構成します。ゲーム本体や翻訳ファイルは含みません。"
   },
   "issue_url": null,
   "recipe": {

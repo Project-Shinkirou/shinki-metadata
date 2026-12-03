@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "Windows x86_64 headless 已跑完早美线及该路线的两个场景选项，并进入后日谈。测试副本跳过了 DVD 检查。其余路线未验收完毕。",
+  "notes": "已跑通早美线及该线两处场景选项并进入后日谈（测试副本跳过 DVD 检查），其余路线尚未验收完毕。",
   "updated_at_unix_ms": 1796300559126
 }

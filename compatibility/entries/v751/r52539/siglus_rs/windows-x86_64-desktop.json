@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "会话启动呈黑屏，收到任意输入即触发 SHINKI_EMU_SIGLUS_ARGUMENT（input returned status 3: invalid or unsupported ABI request）崩溃终止。",
+  "notes": "启动后黑屏，收到任意输入即因输入 ABI 请求不兼容崩溃（SHINKI_EMU_SIGLUS_ARGUMENT，status 3）。",
   "updated_at_unix_ms": 1796290467636
 }

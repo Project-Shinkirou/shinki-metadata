@@ -7,6 +7,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "近月少女的礼仪 2 Full Voice 简中汉化 v1.0，底包 1.3。使用 Luau 导入后显示中文对白和选项，可以快速存档并继续剧情。已进入 Est 线后段和 Rumi 演唱会分支。开发过程中复现过译文编码和从选项存档恢复的问题，修复后可继续推进。全路线验收未达到结局。",
+  "notes": "Full Voice 简中汉化 v1.0（底包 1.3），配合 Luau 补丁可正常显示中文对白与选项，支持快速存档并推进至 Est 线后段与 Rumi 演唱会分支；尚未跑完全路线结局。",
   "updated_at_unix_ms": 1796309350321
 }

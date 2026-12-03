@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "Windows x86_64 headless 已跑到稟、真琴、雫及第四至第六章的结局。本地 UTF-8 汉化在里奈线遇到居中文字坐标错误。全局 GBK 方案已进入正篇，里奈和优美的结局仍待复测。",
+  "notes": "日文版已跑通稟、真琴、雫及第四至六章结局；全局 GBK 汉化方案已验证进入正篇，里奈与优美结局待复测（旧版 UTF-8 汉化在里奈线曾出现居中文字坐标异常）。",
   "updated_at_unix_ms": 1796300559126
 }

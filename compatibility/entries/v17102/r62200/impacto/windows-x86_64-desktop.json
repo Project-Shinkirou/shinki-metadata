@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "当前核心未包含 STEINS;GATE 0 对应的 Lua profile，启动即在 open 阶段报 impacto.argument: A path configuration is required 失败。",
+  "notes": "暂不支持：核心尚未内置《STEINS;GATE 0》对应的 Lua profile，启动即报错（impacto.argument）。",
   "updated_at_unix_ms": 1796290467636
 }

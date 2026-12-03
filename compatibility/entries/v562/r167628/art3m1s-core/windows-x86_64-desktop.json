@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "会话可启动且无报错日志，但始终未产出视频首帧，画面持续纯黑且点击/按键无任何响应。",
+  "notes": "启动后无报错日志，但始终未输出画面首帧，窗口持续黑屏且不响应点击或按键。",
   "updated_at_unix_ms": 1796290467636
 }

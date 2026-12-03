@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "需在核心设置中显式指定文本编码 encoding=shift-jis（默认自动识别报 CMVS_RS_RUNTIME 无法可靠检测启动文本编码）。配置后桌面实机可正常显示品牌 Logo、全高清标题菜单与系统设置，点击「はじめから」可播放开场动画及 BGM/SE，运行过程 0 报错；本次仅验证至开场阶段，未通关全程（退出清理时偶发 close 状态码 6 宿主窗口警告）。",
+  "notes": "需在核心设置中指定文本编码 encoding=shift-jis。配置后可正常显示 Logo、标题菜单、系统设置及开场动画与音画（目前仅测至开场阶段，退出时偶发非致命清理警告）。",
   "updated_at_unix_ms": 1796290467636
 }

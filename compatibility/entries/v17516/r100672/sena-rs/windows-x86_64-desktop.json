@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "桌面实机可正常渲染发行商启动 Logo 并播放 Vorbis 音频，但随后停留在空白黑屏标题界面无法交互；日志显示 TITLE_BASE00 及全部 TITLE_BTN_*.pgd 标题界面资源未找到。",
+  "notes": "可正常播放发行商 Logo 与开场音频，但随后因缺少 TITLE_BASE00 及标题按钮资源（TITLE_BTN_*.pgd）停留在黑屏界面，无法交互。",
   "updated_at_unix_ms": 1796290467636
 }

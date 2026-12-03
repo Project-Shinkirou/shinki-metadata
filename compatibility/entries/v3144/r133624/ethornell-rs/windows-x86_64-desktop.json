@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "Windows x86_64 headless 已跑完 Down the Rabbit-Hole I 的三个结局、Down the Rabbit-Hole II 和希实香结局。本记录对应 Windows 版《素晴らしき日々》正篇。其余分支未验收完毕。",
+  "notes": "已通过无头测试跑通正篇 Down the Rabbit-Hole I（三结局）、Down the Rabbit-Hole II 与希实香结局，其余分支尚未逐一验收。",
   "updated_at_unix_ms": 1796300559126
 }

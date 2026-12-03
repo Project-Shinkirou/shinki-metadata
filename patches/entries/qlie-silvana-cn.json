@@ -1,8 +1,9 @@
 {
   "id": "qlie-silvana-cn",
   "title": {
-    "zh-CN": "QLIE 简中汉化资源适配",
-    "en": "QLIE Simplified Chinese Resource Adaptation"
+    "zh-CN": "QLIE（近月 / 少女理论系列）：简体中文汉化资源适配",
+    "en": "QLIE (Tsuki ni Yorisou / Otome Riron Series) — Simplified Chinese Resource Adaptation",
+    "ja": "QLIE（月に寄りそう乙女の作法 / 乙女理論シリーズ）・簡体字中国語リソース対応"
   },
   "version": "0.1.0",
   "emulators": [
@@ -12,8 +13,9 @@
   "license": "MIT OR Apache-2.0",
   "authorization_url": null,
   "summary": {
-    "zh-CN": "从已安装版本里的本地汉化启动器读取资源，生成 QLIE FilePack 覆盖包，并配置简中字体和混合资源名。游戏目录需同时保留原版资源包和汉化启动器。",
-    "en": "Reads localization resources from your installed copy’s local translation launcher, produces a QLIE FilePack overlay, and configures Simplified Chinese fonts and mixed resource names. Keep both the original archive and the translation launcher in the source game directory."
+    "zh-CN": "从用户本地已安装的 Silvana 汉化启动器提取文本与资源，生成 CrySirror (QLIE) 原生可加载的 FilePack 覆盖包，并自动配置简中字体与混合资源名。请确保游戏目录内同时保留原版资源包与汉化启动器；不含任何游戏或汉化文件。",
+    "en": "Extracts localization assets from your installed Silvana Chinese launcher into a native QLIE FilePack overlay for CrySirror, configuring Simplified Chinese fonts and mixed asset names. Keep both the original game archives and the Chinese launcher in the source directory; contains no game or translation files.",
+    "ja": "手元のインストール環境にある Silvana 簡体字中国語ランチャーからリソースを抽出し、CrySirror (QLIE) 用のネイティブ FilePack オーバーレイを生成してフォントと混在リソース名を自動構成します。元のアーカイブと中国語ランチャーの両方を残したフォルダーを指定してください（ゲーム本体・翻訳ファイルは含みません）。"
   },
   "issue_url": null,
   "recipe": {

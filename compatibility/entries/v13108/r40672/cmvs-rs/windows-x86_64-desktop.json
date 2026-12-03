@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动失败，open 返回状态 8（CMVS_RS_UPSTREAM_NO_MATCH: game data matches no recorded game），上游核心未收录该发行版指纹。",
+  "notes": "暂不支持：上游 cmvs-rs 核心尚未收录该发行版指纹（CMVS_RS_UPSTREAM_NO_MATCH，open 状态 8）。",
   "updated_at_unix_ms": 1796290467636
 }

@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "需在核心设置中开启授权绕过光盘校验开关（skip_disc_check=true；未开启时在品牌 Logo 后报 SHINKI_EMU_ADV32_RUNTIME 光盘检查错误）。开启后桌面实机可正常通过主角姓名确认、进入完整标题菜单，点击 START 后进入序章，樱花湖背景、飘浮特效、日文对话框与底部功能栏均渲染正常，连续推进多句 0 核心报错；本次仅验证至序章，未通关全程。",
+  "notes": "需在核心设置中开启光盘校验兼容开关（skip_disc_check=true）。开启后可正常命名、进入标题与序章，背景特效、日文对话框与功能栏均渲染正常（目前仅测至序章）。",
   "updated_at_unix_ms": 1796290467636
 }

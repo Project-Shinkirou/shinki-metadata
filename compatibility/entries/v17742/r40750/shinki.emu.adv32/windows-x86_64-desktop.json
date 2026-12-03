@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "需在核心设置中开启授权绕过光盘校验开关（skip_disc_check=true；未开启时启动即报 SHINKI_EMU_ADV32_RUNTIME 光盘检查错误）。开启后桌面实机可正常进入完整标题界面，点击 START 进入序章后背景、中文对话与底部功能栏均渲染正常，连续推进多句 0 核心报错；本次仅验证至序章，未通关全程。",
+  "notes": "需在核心设置中开启光盘校验兼容开关（skip_disc_check=true）。开启后可正常进入标题与序章，背景、中文对白与底部功能栏渲染正常且无报错（目前仅测至序章，未通关全程）。",
   "updated_at_unix_ms": 1796290467636
 }

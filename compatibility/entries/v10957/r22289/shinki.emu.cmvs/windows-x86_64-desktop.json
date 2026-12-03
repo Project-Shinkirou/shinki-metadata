@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动失败，open 返回状态 6（SHINKI_EMU_PROFILE_MISSING：缺少该版本配置方案）。",
+  "notes": "启动失败：缺少该发行版对应的配置方案（SHINKI_EMU_PROFILE_MISSING，open 状态 6）。",
   "updated_at_unix_ms": 1796290467636
 }

@@ -8,6 +8,6 @@
   "platform": "windows",
   "architecture": "x86_64",
   "variant": "desktop",
-  "notes": "启动前核心探测不匹配，报 SHINKI_EMU_FAMILY_FRESH_PROBE_NO_MATCH 终止。",
+  "notes": "暂无法识别：核心未能匹配该版本游戏目录（SHINKI_EMU_FAMILY_FRESH_PROBE_NO_MATCH）。",
   "updated_at_unix_ms": 1796290467636
 }
