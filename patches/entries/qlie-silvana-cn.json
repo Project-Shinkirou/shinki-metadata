@@ -1,0 +1,157 @@
+{
+  "id": "qlie-silvana-cn",
+  "title": {
+    "zh-CN": "QLIE 简中汉化资源适配",
+    "en": "QLIE Simplified Chinese Resource Adaptation"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-qlie"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/ShinkiEMU/blob/d56c5e891b85bb29c5b6601ea89bf602c6ac2ba9/Source/Tools/shinki-emu-patch/examples/qlie-overlay/qlie-overlay-local.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": null,
+  "summary": {
+    "zh-CN": "从已安装版本里的本地汉化启动器读取资源，生成 QLIE FilePack 覆盖包，并配置简中字体和混合资源名。游戏目录需同时保留原版资源包和汉化启动器。",
+    "en": "Reads localization resources from your installed copy’s local translation launcher, produces a QLIE FilePack overlay, and configures Simplified Chinese fonts and mixed resource names. Keep both the original archive and the translation launcher in the source game directory."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "qlie-silvana-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r38626",
+      "vn_id": "v10680",
+      "title": {
+        "zh-CN": "近月少女的礼仪",
+        "en": "Tsuki ni Yorisou Otome no Sahou"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.21",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "GameData/data15.pack",
+          "size": 18431065,
+          "sha256": "16634c967c0cea2e9c5c2baceb3d83830c4d130980d855ca408f5469d8f9cc2b"
+        },
+        {
+          "path": "近月少女的礼仪_v1.21.exe",
+          "size": 7522619,
+          "sha256": "a72aa7af0c90f3b56a1d0020a1c25da82b323962f29135ea3c6a9d39e8f1ae86"
+        }
+      ]
+    },
+    {
+      "release_id": "r42516",
+      "vn_id": "v15293",
+      "title": {
+        "zh-CN": "近月少女的礼仪 2",
+        "en": "Tsuki ni Yorisou Otome no Sahou 2"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.0 (Full Voice)",
+      "game_version": "1.3",
+      "fingerprints": [
+        {
+          "path": "GameData/data16.pack",
+          "size": 562722693,
+          "sha256": "1569085877e548fd11d3235bfb2b17afe5742e0a8824aa9e82711ea2f2de853a"
+        },
+        {
+          "path": "近月少女的礼仪2_FV_v1.0.exe",
+          "size": 96115645,
+          "sha256": "2d8fa17996a3ecf562c5ca1350c869939f2b80d290b7237acaab59f6a3137408"
+        }
+      ]
+    },
+    {
+      "release_id": "r58036",
+      "vn_id": "v20623",
+      "title": {
+        "zh-CN": "近月少女的礼仪 2.1",
+        "en": "Tsuki ni Yorisou Otome no Sahou 2.1 ExSxPAR!!"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.1",
+      "game_version": "1",
+      "fingerprints": [
+        {
+          "path": "GameData/data6.pack",
+          "size": 1019544,
+          "sha256": "bcb9976dfd257f76db5aa0acc18c972f0308cf670ac588126abf0be06ae86c36"
+        },
+        {
+          "path": "近月少女的礼仪2.1_v1.1.exe",
+          "size": 6819840,
+          "sha256": "fe0d0ec1c68d9d9b67204ab532627b6f5b3b1040b434ee16469c8d887da87190"
+        }
+      ]
+    },
+    {
+      "release_id": "r58037",
+      "vn_id": "v21501",
+      "title": {
+        "zh-CN": "近月少女的礼仪 2.2",
+        "en": "Tsuki ni Yorisou Otome no Sahou 2.2 AxL+SA!!"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.1",
+      "game_version": "1.2",
+      "fingerprints": [
+        {
+          "path": "GameData/data6.pack",
+          "size": 844040,
+          "sha256": "34b8f0d81c034d5112896098cc22344d47f3e2ae98bdf81490d9f628e2ef478e"
+        },
+        {
+          "path": "近月少女的礼仪2.2_v1.1.exe",
+          "size": 107632329,
+          "sha256": "e8dbc3554fdcc6bb82d556e5d5309eaddce2db0a27cbf59b347c0833ff6799d4"
+        }
+      ]
+    },
+    {
+      "release_id": "r47964",
+      "vn_id": "v12246",
+      "title": {
+        "zh-CN": "少女理论及其周边",
+        "en": "Otome Riron to Sono Shuuhen -Ecole de Paris-"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.0",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "GameData/data11.pack",
+          "size": 4580089,
+          "sha256": "0f698f59ae4bba597865db1c9e0a31862f1e16ebc710fdbaeff3f8a0340479aa"
+        },
+        {
+          "path": "少女理论及其周边_v1.0.exe",
+          "size": 93339414,
+          "sha256": "ca5f800fd24e0ba79aa244a8189ec8d61264bec9b47a1c7dc15f940699a2a5e7"
+        }
+      ]
+    },
+    {
+      "release_id": "r58753",
+      "vn_id": "v18130",
+      "title": {
+        "zh-CN": "少女理论及其之后的周边",
+        "en": "Otome Riron to Sono go no Shuuhen -Belle Époque-"
+      },
+      "edition": "KID Fans Club Simplified Chinese patch v1.0 (Full Voice)",
+      "game_version": "1.0",
+      "fingerprints": [
+        {
+          "path": "GameData/Data6.pack",
+          "size": 1306928,
+          "sha256": "fe55f2f93036285fe6b89d1edaf4edab914aaa2137d18d906c33d4c0847441a3"
+        },
+        {
+          "path": "少女理论及其之后的周边_FV_v1.0.exe",
+          "size": 51579735,
+          "sha256": "99f963cf70226fa28c266225d0dd063dccd2fd89b57ba47bd8c50279654caeea"
+        }
+      ]
+    }
+  ]
+}

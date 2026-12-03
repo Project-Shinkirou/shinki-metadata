@@ -1,0 +1,14 @@
+{
+  "vn_id": "v21501",
+  "release_id": "r58037",
+  "emulator": "crysirror-qlie",
+  "emulator_version": "branch-main-79ead1717033827dd54ae82236610b670aa1b33d0003adcee9cf249ddb4a2158",
+  "manager_version": "0.1.0-beta.12",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "issue": 2,
+  "notes": "近月少女的礼仪 2.2 简中汉化 v1.1，底包 1.2。使用 Luau 导入资源后，Windows x64 headless 从标题进入露米奈后日谈并推进中文对白。部分对白会把字号和颜色标签显示成正文。音频使用空设备，本次范围为启动和剧情开头。",
+  "updated_at_unix_ms": 1796309350321
+}
