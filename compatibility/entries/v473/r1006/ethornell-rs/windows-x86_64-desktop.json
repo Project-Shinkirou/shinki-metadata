@@ -2,7 +2,7 @@
   "vn_id": "v473",
   "release_id": "r1006",
   "emulator": "ethornell-rs",
-  "emulator_version": "branch-main-3a5969a94942e8f2973adeedcc28cf4b267df88e65873ef34f35b7cdec40d54c",
+  "emulator_version": "branch-main-1e33f01fab5408d7b29fdabcbcd857d15bc647a4debeb8d31f033ef553a702a0",
   "manager_version": "0.1.0-beta.12",
   "status": "completable",
   "platform": "windows",

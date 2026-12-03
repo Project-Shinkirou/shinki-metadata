@@ -1,0 +1,27 @@
+{
+  "abi": "shinki.emu.native.c.v3",
+  "display_name": "ethornell-rs",
+  "family_name": "Ethornell / BGI",
+  "identity": {
+    "adapter": {
+      "branch": "shinki",
+      "commit": "15c25b4a86facba70e9816fc98e80b3c29ccec04",
+      "repo": "https://github.com/Project-Shinkirou/ethornell-rs"
+    },
+    "release_sequence": 7,
+    "upstream": {
+      "commit": "39eb8f3ef98001b12a77b3afeed61dabca6e964e",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "repo": "https://github.com/xmoezzz/ethornell-rs"
+    }
+  },
+  "license": "MPL-2.0",
+  "platform": "macos-aarch64",
+  "plugin_id": "ethornell-rs",
+  "release_tag": "0.1.0-shinki-7",
+  "sha256": "2f934fb43fb08a698374493b8cc4556a549abe9ad77fad602e63b049aa2ca7cc",
+  "size": 11753315,
+  "url": "https://github.com/Project-Shinkirou/ethornell-rs/releases/download/0.1.0-shinki-7/shinki-emu-core-ethornell-rs-branch-main-1e33f01fab5408d7b29fdabcbcd857d15bc647a4debeb8d31f033ef553a702a0-macos-aarch64.zip",
+  "version": "branch-main-1e33f01fab5408d7b29fdabcbcd857d15bc647a4debeb8d31f033ef553a702a0"
+}
