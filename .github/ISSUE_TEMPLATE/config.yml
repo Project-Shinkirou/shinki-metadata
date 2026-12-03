@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🐛 Manager Bug Report & Feature Request / 管理器 Bug 与功能建议
+    url: https://github.com/Project-Shinkirou/ShinkiEMU/issues/new/choose
+    about: Report bugs in ShinkiEMU Manager or request new features/engines / 在 ShinkiEMU 主仓反馈程序缺陷或新功能建议
+  - name: 🎮 Compatibility Catalog / 游戏兼容性列表
+    url: https://project-shinkirou.github.io/en/shinkiemu/compatibility/
+    about: Check existing per-game, per-platform compatibility reports before submitting / 提交前先查询作品在各平台的既有兼容性结论
+  - name: 💬 GitHub Discussions (Q&A & Ideas / 问答与交流)
+    url: https://github.com/Project-Shinkirou/ShinkiEMU/discussions
+    about: Ask usage questions, share experiences, or discuss ideas / 提问求助、分享游玩经验或讨论想法
+  - name: 📖 Metadata & Patch Contribution Guide / 元数据与补丁贡献文档
+    url: https://project-shinkirou.github.io/en/shinkiemu/docs/metadata/
+    about: Read schemas, sandbox rules, and review workflow / 查看 Schema、沙箱边界与审核流程
