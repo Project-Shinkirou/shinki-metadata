@@ -1,0 +1,13 @@
+{
+  "vn_id": "v473",
+  "release_id": "r3602",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "回退使用默认 Tayutama2TV 标识打开 Vulkan 1280x720 会话，产出首帧后约 35ms 即自行结束退出（reason=finished），无有效画面显示。",
+  "updated_at_unix_ms": 1796290467636
+}

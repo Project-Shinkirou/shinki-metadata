@@ -1,0 +1,13 @@
+{
+  "vn_id": "v1141",
+  "release_id": "r2181",
+  "emulator": "shinki.emu.lucifen",
+  "emulator_version": "0.1.0-beta.2",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "桌面实机可正常显示品牌 Logo 与完整标题菜单，点击 START 进入序章后背景切换、描边日文 NVL 文本渲染及多句推进均流畅正常，全程 0 报错；本次仅验证至序章，未通关全程。",
+  "updated_at_unix_ms": 1796290467636
+}

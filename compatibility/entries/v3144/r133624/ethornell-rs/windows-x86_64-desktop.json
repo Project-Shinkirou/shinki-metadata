@@ -1,0 +1,13 @@
+{
+  "vn_id": "v3144",
+  "release_id": "r133624",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "回退使用默认 Tayutama2TV 标识打开 Vulkan 1280x720 会话并产出首帧，但持续纯黑屏且无任何界面、文字或输入响应。",
+  "updated_at_unix_ms": 1796290467636
+}

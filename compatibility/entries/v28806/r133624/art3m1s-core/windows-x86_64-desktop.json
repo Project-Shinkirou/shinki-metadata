@@ -1,0 +1,13 @@
+{
+  "vn_id": "v28806",
+  "release_id": "r133624",
+  "emulator": "art3m1s-core",
+  "emulator_version": "tag-v0-4-0-fix-1-c87b7b6ea11825d58a4ecf85678acef808a3c03ddcc9e7518d8bbd1bece5722f",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "会话可启动且无报错日志，但始终未产出视频首帧，画面持续纯黑且点击/按键无任何响应。",
+  "updated_at_unix_ms": 1796290467636
+}

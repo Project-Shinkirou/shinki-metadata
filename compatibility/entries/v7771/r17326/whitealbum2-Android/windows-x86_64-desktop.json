@@ -1,0 +1,13 @@
+{
+  "vn_id": "v7771",
+  "release_id": "r17326",
+  "emulator": "whitealbum2-Android",
+  "emulator_version": "branch-main-4eb4164f7f0721cac222ea169d299bafc05bfa3f78f674991ad7dc7ccbd38471",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动失败，open 返回状态 6（LEAF_RUNTIME: cannot open resource file: //?/E:/.../IC/bak.pak (invalid argument)，Windows 扩展路径前缀经斜杠替换后无法打开资源文件）。",
+  "updated_at_unix_ms": 1796290467636
+}

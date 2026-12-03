@@ -1,0 +1,13 @@
+{
+  "vn_id": "v14018",
+  "release_id": "r61617",
+  "emulator": "impacto",
+  "emulator_version": "tag-0-10-8-930-ddcfb55bd84e3d044a57cd608fd523528e1e9fdec9fd21ea22a947240bde9589",
+  "manager_version": "0.1.0-beta.12",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "需在核心配置中设置 profile=cc-steam 及隔离存档目录 save_root（未设 save_root 时 open 报 impacto.argument: A path configuration is required）。配置后可启动进入游戏内系统提示框，但因当前 cc-steam 配置 Save data type is none，固定停留在系统数据加载失败提示界面无法继续；另缺失核心光标/图标资源。",
+  "updated_at_unix_ms": 1796290467636
+}

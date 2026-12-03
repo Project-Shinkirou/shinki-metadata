@@ -1,0 +1,13 @@
+{
+  "vn_id": "v10597",
+  "release_id": "r21464",
+  "emulator": "shinki.emu.musica",
+  "emulator_version": "0.1.0-beta.6",
+  "manager_version": "0.1.0-beta.12",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "需使用 shinki.emu.musica.keys.v2 格式的密钥配置。桌面实机可完整挂载全部 8 个 PAZ 归档并进入序章显示日文对话框，但仅显示单句后画面常黑屏、缺少背景与稳定输入响应，难以持续正常游玩。",
+  "updated_at_unix_ms": 1796290467636
+}

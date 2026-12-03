@@ -1,0 +1,13 @@
+{
+  "vn_id": "v88",
+  "release_id": "r100907",
+  "emulator": "ReMinori",
+  "emulator_version": "branch-main-7bacc7406d152c1497688f8ecf8edafdda859ad9185b4eddf1d12654b50c7593",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动前核心探测不匹配，报 SHINKI_EMU_FAMILY_FRESH_PROBE_NO_MATCH 终止。",
+  "updated_at_unix_ms": 1796290467636
+}

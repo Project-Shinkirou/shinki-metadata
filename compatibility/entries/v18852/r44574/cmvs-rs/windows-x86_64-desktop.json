@@ -1,0 +1,13 @@
+{
+  "vn_id": "v18852",
+  "release_id": "r44574",
+  "emulator": "cmvs-rs",
+  "emulator_version": "branch-main-83b04beefdd938b09c8fd4ce23bf05b8a415bcb903c7ec729561b4a6e9ecdafa",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "需在核心设置中显式指定文本编码 encoding=shift-jis（默认自动识别报 CMVS_RS_RUNTIME 无法可靠检测启动文本编码）。配置后桌面实机可正常显示品牌 Logo、全高清标题菜单与系统设置，点击「はじめから」可播放开场动画及 BGM/SE，运行过程 0 报错；本次仅验证至开场阶段，未通关全程（退出清理时偶发 close 状态码 6 宿主窗口警告）。",
+  "updated_at_unix_ms": 1796290467636
+}

@@ -1,0 +1,13 @@
+{
+  "vn_id": "v3144",
+  "release_id": "r56597",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "桌面实机（Vulkan）正常通过品牌 Logo 与两屏注意提示进入完整标题界面并播放 BGM，点击 START 可进入正篇正常渲染开场 CG、转场与序章文本；日志含 3 条非致命 runtime graphcall stub 告警（group 0x91 id 0x00/0x0A），未阻断游玩；本次仅验证至序章，未通关全程。",
+  "updated_at_unix_ms": 1796290467636
+}

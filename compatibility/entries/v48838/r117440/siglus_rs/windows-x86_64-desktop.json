@@ -1,0 +1,13 @@
+{
+  "vn_id": "v48838",
+  "release_id": "r117440",
+  "emulator": "siglus_rs",
+  "emulator_version": "tag-1-0-0-b04428ddf18becb4fc62b310bfbf8566eb009891e08c10ecfe75887a30ca1498",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "会话启动呈黑屏，收到任意输入即触发 SHINKI_EMU_SIGLUS_ARGUMENT（input returned status 3: invalid or unsupported ABI request）崩溃终止。",
+  "updated_at_unix_ms": 1796290467636
+}

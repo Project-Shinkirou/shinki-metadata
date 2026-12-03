@@ -1,0 +1,13 @@
+{
+  "vn_id": "v10557",
+  "release_id": "r161088",
+  "emulator": "renpy",
+  "emulator_version": "tag-8-5-3-26051504-8181ffa868979bb42cc58d4efbd20519d8fc76a8b28f41c135b3a76cfbe95cbe",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动失败，shinki_renpy_bridge.py 抛出 RENPY_PYTHON_EXCEPTION（Exception: Module _errorhandling could not be loaded.）。",
+  "updated_at_unix_ms": 1796290467636
+}

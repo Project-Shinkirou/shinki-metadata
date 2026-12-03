@@ -1,0 +1,13 @@
+{
+  "vn_id": "v10957",
+  "release_id": "r126102",
+  "emulator": "shinki.emu.cmvs",
+  "emulator_version": "0.1.0-beta.5",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "桌面实机可正常启动至完整标题菜单，点击「はじめから」进入序章，窗口标题同步更新，全高清背景、对话框、翻页指示及顶部功能栏渲染正常，连续推进多句对话无核心报错；本次仅验证至序章，未通关全程。",
+  "updated_at_unix_ms": 1796290467636
+}

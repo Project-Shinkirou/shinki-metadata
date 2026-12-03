@@ -1,0 +1,13 @@
+{
+  "vn_id": "v18852",
+  "release_id": "r44574",
+  "emulator": "shinki.emu.cmvs",
+  "emulator_version": "0.1.0-beta.5",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动前核心探测不匹配，报 SHINKI_EMU_FAMILY_FRESH_PROBE_NO_MATCH 终止。",
+  "updated_at_unix_ms": 1796290467636
+}

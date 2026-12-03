@@ -1,0 +1,13 @@
+{
+  "vn_id": "v19073",
+  "release_id": "r52360",
+  "emulator": "kirikiroid2-web",
+  "emulator_version": "branch-web-3b1c7290a47f4645e04f51fe6288fadd33378747e8932f9cca3eff794b1703e5",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动失败，open 返回状态 6（KRKR_NATIVE: SHINKI_EMU_KRKR_NATIVE_GAME_ENTRY）。",
+  "updated_at_unix_ms": 1796290467636
+}

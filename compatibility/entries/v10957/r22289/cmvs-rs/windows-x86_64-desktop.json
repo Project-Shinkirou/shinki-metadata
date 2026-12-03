@@ -1,0 +1,13 @@
+{
+  "vn_id": "v10957",
+  "release_id": "r22289",
+  "emulator": "cmvs-rs",
+  "emulator_version": "branch-main-83b04beefdd938b09c8fd4ce23bf05b8a415bcb903c7ec729561b4a6e9ecdafa",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动失败，open 返回状态 8（CMVS_RS_UPSTREAM_NO_MATCH: game data matches no recorded game），上游核心未收录该发行版指纹。",
+  "updated_at_unix_ms": 1796290467636
+}

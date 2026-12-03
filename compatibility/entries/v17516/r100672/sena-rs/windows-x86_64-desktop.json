@@ -1,0 +1,13 @@
+{
+  "vn_id": "v17516",
+  "release_id": "r100672",
+  "emulator": "sena-rs",
+  "emulator_version": "branch-main-87ab2a05998a7cadec7532a37917fc829d7cf462c28c329fc69c15884470dcc0",
+  "manager_version": "0.1.0-beta.12",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "桌面实机可正常渲染发行商启动 Logo 并播放 Vorbis 音频，但随后停留在空白黑屏标题界面无法交互；日志显示 TITLE_BASE00 及全部 TITLE_BTN_*.pgd 标题界面资源未找到。",
+  "updated_at_unix_ms": 1796290467636
+}

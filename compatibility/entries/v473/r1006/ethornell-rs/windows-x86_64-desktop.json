@@ -1,0 +1,13 @@
+{
+  "vn_id": "v473",
+  "release_id": "r1006",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动即弹出原生异常对话框（Ethornell 1.622, sysprg.arc:msgwndctrl._bp#instance=20, IP $00013C6E, Instruction $90，涉及未实现的 runtime graphcall stub），无法进入游戏。",
+  "updated_at_unix_ms": 1796290467636
+}

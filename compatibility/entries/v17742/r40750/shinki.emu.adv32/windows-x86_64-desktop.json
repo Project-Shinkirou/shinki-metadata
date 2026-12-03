@@ -1,0 +1,13 @@
+{
+  "vn_id": "v17742",
+  "release_id": "r40750",
+  "emulator": "shinki.emu.adv32",
+  "emulator_version": "0.1.0-beta.2",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "需在核心设置中开启授权绕过光盘校验开关（skip_disc_check=true；未开启时启动即报 SHINKI_EMU_ADV32_RUNTIME 光盘检查错误）。开启后桌面实机可正常进入完整标题界面，点击 START 进入序章后背景、中文对话与底部功能栏均渲染正常，连续推进多句 0 核心报错；本次仅验证至序章，未通关全程。",
+  "updated_at_unix_ms": 1796290467636
+}

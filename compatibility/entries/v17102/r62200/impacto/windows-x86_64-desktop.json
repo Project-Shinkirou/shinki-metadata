@@ -1,0 +1,13 @@
+{
+  "vn_id": "v17102",
+  "release_id": "r62200",
+  "emulator": "impacto",
+  "emulator_version": "tag-0-10-8-930-ddcfb55bd84e3d044a57cd608fd523528e1e9fdec9fd21ea22a947240bde9589",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "当前核心未包含 STEINS;GATE 0 对应的 Lua profile，启动即在 open 阶段报 impacto.argument: A path configuration is required 失败。",
+  "updated_at_unix_ms": 1796290467636
+}

@@ -1,0 +1,13 @@
+{
+  "vn_id": "v1286",
+  "release_id": "r96958",
+  "emulator": "ReMinori",
+  "emulator_version": "branch-main-7bacc7406d152c1497688f8ecf8edafdda859ad9185b4eddf1d12654b50c7593",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动失败，open 返回状态 6（REMINORI_NATIVE: initial script is unavailable；读取 scr.paz 时报 PAZ 偏移范围越界）。",
+  "updated_at_unix_ms": 1796290467636
+}

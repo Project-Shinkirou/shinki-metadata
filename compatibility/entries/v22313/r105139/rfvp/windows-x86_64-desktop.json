@@ -1,0 +1,13 @@
+{
+  "vn_id": "v22313",
+  "release_id": "r105139",
+  "emulator": "rfvp",
+  "emulator_version": "tag-0-7-0-a36d77d08618f0f35d0dafb9c8acfca19defd97ed630bf3c3a3da362fac43ca9",
+  "manager_version": "0.1.0-beta.12",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "桌面实机可正常渲染动态樱花标题画面，点击 NEW GAME 进入序章后背景动画、花瓣特效、描边日文文本及右下角功能面板均正常显示并可连续推进；日志中存在若干非致命 rfvp 动作/特效系统调用参数告警，未影响序章体验；本次仅验证至序章，未通关全程。",
+  "updated_at_unix_ms": 1796290467636
+}

@@ -1,0 +1,13 @@
+{
+  "vn_id": "v15637",
+  "release_id": "r35215",
+  "emulator": "shinki.emu.musica",
+  "emulator_version": "0.1.0-beta.6",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "使用 shinki.emu.musica.keys.v2 配置可完整挂载全部 8 个 PAZ 归档且无报错日志，但会话启动后持续纯黑屏，点击或按键均无任何画面输出。",
+  "updated_at_unix_ms": 1796290467636
+}

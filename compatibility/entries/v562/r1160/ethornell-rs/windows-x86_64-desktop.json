@@ -1,0 +1,13 @@
+{
+  "vn_id": "v562",
+  "release_id": "r1160",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-ba0bbae677329ed1aa92ffc83754fb6931af9cb23abbb1f9fc046733095818dd",
+  "manager_version": "0.1.0-beta.12",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "目录含非日文路径字符时创建 UserData 目录失败（路径被转为 HTML 实体转义导致 CreateDirectory 返回 false 并警告无法创建数据目录），约 40ms 即退出。",
+  "updated_at_unix_ms": 1796290467636
+}
