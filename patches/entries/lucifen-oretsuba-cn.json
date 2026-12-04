@@ -1,0 +1,58 @@
+{
+  "id": "lucifen-oretsuba-cn",
+  "title": {
+    "zh-CN": "我们没有翅膀：简体中文资源适配",
+    "en": "Ore-tachi ni Tsubasa wa Nai — Simplified Chinese Resource Adaptation",
+    "ja": "俺たちに翼はない・簡体字中国語リソース対応"
+  },
+  "version": "0.2.0",
+  "emulators": ["shinki.emu.lucifen"],
+  "source_url": "https://github.com/Project-Shinkirou/ShinkiEMU/blob/863f938977534bfd748ae8b910a53277fe7520e6/Tools/Research/lucifen-oretsuba-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": null,
+  "summary": {
+    "zh-CN": "把本地汉化目录中的 SCRIPT_CHS、SYS 和 DATA 资源写回 Lucifen 原生 LPK 包，并配置 GBK 编码。需要保留日文初回限定版的原始资源包及 ORE_TUBA.EXE。配方不运行汉化启动器，不包含或下载游戏和汉化资源。",
+    "en": "Repacks your local SCRIPT_CHS, SYS and DATA translation resources into native Lucifen LPK archives and configures GBK text. Keep the Japanese Limited Edition archives and ORE_TUBA.EXE. The recipe never runs the translation launcher and contains or downloads no game or translation files.",
+    "ja": "手元の SCRIPT_CHS、SYS、DATA にある簡体字中国語リソースを Lucifen 標準の LPK に再格納し、文字コードを GBK に設定します。日本語初回限定版のアーカイブと ORE_TUBA.EXE が必要です。翻訳ランチャーは実行せず、ゲームや翻訳データの同梱・ダウンロードも行いません。"
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "lucifen-oretsuba-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r2181",
+      "vn_id": "v1141",
+      "title": {
+        "zh-CN": "我们没有翅膀 初回限定版",
+        "en": "Ore-tachi ni Tsubasa wa Nai -Limited Edition-",
+        "ja": "俺たちに翼はない -Limited Edition-"
+      },
+      "edition": "Japanese Windows DVD Limited Edition",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "ORE_TUBA.EXE",
+          "size": 1101824,
+          "sha256": "b269980423e9c85281046e358804b0d66d86001084bae23f5ac75b30ae9d8a4b"
+        },
+        {
+          "path": "SCRIPT.LPK",
+          "size": 8580821,
+          "sha256": "578cd025c12d81bf094d99ece5ec87495b35143cc939e3136442fcd9b5505f3f"
+        },
+        {
+          "path": "SYS.LPK",
+          "size": 115566688,
+          "sha256": "d08649a4d11f923c912615737473ee96033872e7668ed1dd6ae7f04e29c72155"
+        },
+        {
+          "path": "DATA.LPK",
+          "size": 208840794,
+          "sha256": "0a51156efbf789bf5da1ec80412e6c1658a8b2ebc61e144401f89c2c576bbc9d"
+        }
+      ]
+    }
+  ]
+}
