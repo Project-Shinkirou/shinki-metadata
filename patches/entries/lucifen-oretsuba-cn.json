@@ -1,9 +1,9 @@
 {
   "id": "lucifen-oretsuba-cn",
   "title": {
-    "zh-CN": "我们没有翅膀：简体中文资源适配",
-    "en": "Ore-tachi ni Tsubasa wa Nai — Simplified Chinese Resource Adaptation",
-    "ja": "俺たちに翼はない・簡体字中国語リソース対応"
+    "zh-CN": "我们没有翅膀：r150462 简体中文资源适配",
+    "en": "Ore-tachi ni Tsubasa wa Nai — r150462 Simplified Chinese Resource Adaptation",
+    "ja": "俺たちに翼はない・r150462 簡体字中国語リソース対応"
   },
   "version": "0.2.0",
   "emulators": ["shinki.emu.lucifen"],
@@ -11,9 +11,9 @@
   "license": "MIT OR Apache-2.0",
   "authorization_url": null,
   "summary": {
-    "zh-CN": "把本地汉化目录中的 SCRIPT_CHS、SYS 和 DATA 资源写回 Lucifen 原生 LPK 包，并配置 GBK 编码。需要保留日文初回限定版的原始资源包及 ORE_TUBA.EXE。配方不运行汉化启动器，不包含或下载游戏和汉化资源。",
-    "en": "Repacks your local SCRIPT_CHS, SYS and DATA translation resources into native Lucifen LPK archives and configures GBK text. Keep the Japanese Limited Edition archives and ORE_TUBA.EXE. The recipe never runs the translation launcher and contains or downloads no game or translation files.",
-    "ja": "手元の SCRIPT_CHS、SYS、DATA にある簡体字中国語リソースを Lucifen 標準の LPK に再格納し、文字コードを GBK に設定します。日本語初回限定版のアーカイブと ORE_TUBA.EXE が必要です。翻訳ランチャーは実行せず、ゲームや翻訳データの同梱・ダウンロードも行いません。"
+    "zh-CN": "将 VNDB r150462 完整汉化补丁的简体中文资源（本地 SCRIPT_CHS、SYS、DATA）写入 Lucifen 原生 LPK 包，并配置 GBK 编码。输入须为日文初回限定版 r2181 的原始资源包及 ORE_TUBA.EXE。配方不运行汉化启动器，不包含或下载游戏和汉化资源。",
+    "en": "Repacks local SCRIPT_CHS, SYS and DATA resources from the completed Simplified Chinese patch (VNDB r150462) into native Lucifen LPK archives and configures GBK. The input is the original archives and ORE_TUBA.EXE from the Japanese Limited Edition (r2181). The recipe never runs the translation launcher or includes or downloads game or translation files.",
+    "ja": "簡体字中国語化パッチの完成版（VNDB r150462）に含まれる手元の SCRIPT_CHS、SYS、DATA を Lucifen 標準の LPK に再格納し、文字コードを GBK に設定します。入力には日本語初回限定版（r2181）のオリジナルアーカイブと ORE_TUBA.EXE が必要です。翻訳ランチャーは実行せず、ゲームや翻訳データの同梱・ダウンロードも行いません。"
   },
   "issue_url": null,
   "recipe": {
