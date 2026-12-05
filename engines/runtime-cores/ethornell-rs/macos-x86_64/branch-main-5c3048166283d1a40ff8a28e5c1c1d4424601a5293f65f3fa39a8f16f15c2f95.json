@@ -1,0 +1,37 @@
+{
+  "plugin_id": "ethornell-rs",
+  "version": "branch-main-5c3048166283d1a40ff8a28e5c1c1d4424601a5293f65f3fa39a8f16f15c2f95",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/ethornell-rs/releases/download/0.1.0-shinki-8/shinki-emu-core-ethornell-rs-branch-main-5c3048166283d1a40ff8a28e5c1c1d4424601a5293f65f3fa39a8f16f15c2f95-macos-x86_64.zip",
+  "size": 12711899,
+  "sha256": "ad574c02f2b8d2a9bfee50c0596d90775405cda10e71dfdd6b2003e83dd07541",
+  "license": "MPL-2.0",
+  "release_tag": "0.1.0-shinki-8",
+  "runtime": {
+    "display_name": "ethornell-rs",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "ethornell-rs",
+        "family_id": "ethornell"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/ethornell-rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/ethornell-rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "39eb8f3ef98001b12a77b3afeed61dabca6e964e"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/ethornell-rs",
+      "branch": "shinki",
+      "commit": "ed0db1a1b596b532a09d89e73605df89ce0c58d2"
+    },
+    "release_sequence": 8
+  }
+}
