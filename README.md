@@ -1,6 +1,6 @@
 # ShinkiEMU Metadata
 
-`Project-Shinkirou/shinki-metadata` is the single source of truth for the public ShinkiEMU metadata catalog published at `https://project-shinkirou.github.io/data/shinkiemu/v1/`.
+`Project-Shinkirou/shinki-metadata` is the source of the public ShinkiEMU snapshots at [`/data/shinkiemu/v1/`](https://project-shinkirou.github.io/data/shinkiemu/v1/) and [`/data/shinkiemu/v2/`](https://project-shinkirou.github.io/data/shinkiemu/v2/).
 
 - **License**: Metadata entries are **CC0-1.0**; Luau patch recipes are **MIT OR Apache-2.0** (see [LICENSE](LICENSE)).
 - **No game assets**: This repository never hosts game scripts, decrypted keys, commercial fonts, or fan-translation payloads.
@@ -10,7 +10,9 @@
 | Path | Purpose |
 | --- | --- |
 | `compatibility/entries/<vid>/<rid>/<core>/<platform>-<arch>-<variant>.json` | Per-release playtest compatibility reports |
-| `engines/cores/<core>/<platform>/<version>.json` | Published native core release metadata |
+| `engines/cores/<core>/<platform>/<version>.json` | Published native core releases for the v1 snapshot |
+| `engines/runtime-cores/<core>/<platform>/<version>.json` | Self-describing native core releases for the v2 snapshot |
+| `engines/producers/<core>.json` | Reviewed official repository for each v2 package ID |
 | `engines/presets/<vid>/<rid>/<core>.json` | Optional per-release core presets |
 | `patches/entries/<id>.json` | Release-bound Luau patch catalog entries (`shinki.emu.patches.v2`) |
 | `patches/<id>.luau` & `patches/common/*.luau` | Reviewed Luau patch recipes and shared helper modules |
@@ -29,15 +31,17 @@ cargo xtask metadata validate --root <shinki-metadata>
 
 # Build a deterministic public snapshot with SHA-256 index
 cargo xtask metadata build --root <shinki-metadata> --out <new-dir>
+cargo xtask metadata build-runtime --root <shinki-metadata> --out <another-new-dir>
 ```
 
-Official intake, validation, and snapshot builds accept only registered core IDs (including multi-engine logical core IDs) from [`build/cores.toml`](https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/build/cores.toml) in `Project-Shinkirou/ShinkiEMU`. Generated snapshots are build outputs, not source files.
+Intake accepts historical IDs from the [official build inventory](https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/build/cores.toml) and IDs declared in verified official runtime release records. Generated snapshots are build outputs, not source files.
 
 ## Core Catalog Versioning
 
 - **`cores-v3.json`**: Includes both dedicated per-core repository releases and immutable legacy monorepo releases. Emitted automatically whenever a separate-repository release is present.
 - **`cores-v2.json` / `cores.json`**: Kept monorepo-only (v1 without typed identities) so older Managers remain compatible.
 - **Repository binding**: Each separate core release URL—and its upstream adapter repository when present—must point to the exact `Project-Shinkirou` repository designated for that `plugin_id`. Published tags, asset URLs, and hashes must remain immutable.
+- **v2 snapshot**: `cores.json` uses `shinki.emu.core_repository.v2` and includes only v2 packages. A maintainer must review producer assignments separately from release submissions. The release branch may add package records, not assign or change an owner.
 
 ## Luau Patch Recipes (`patches.v2`)
 

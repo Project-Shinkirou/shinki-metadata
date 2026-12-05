@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           root="$PWD"
-          (cd .work/shinkiemu && cargo xtask metadata intake --kind "$KIND" --repo "$GH_REPO" --event "$root/.work/intake-event.json" --out "$root/.work/intake")
+          (cd .work/shinkiemu && cargo xtask metadata intake --root "$root" --kind "$KIND" --repo "$GH_REPO" --event "$root/.work/intake-event.json" --out "$root/.work/intake")
           branch="metadata/issue-$NUMBER"
           jq -e '.paths | type == "array" and length > 0' .work/intake/approval.json
           jq -r '.paths[]' .work/intake/approval.json > .work/generated-paths.txt
@@ -192,12 +192,12 @@ jobs:
             if [[ "$reserved" == false && ( "$path" == README.md || "$path" == compatibility/*.md || "$path" == .github/* || "$path" == .gitignore || "$path" == .gitattributes ) ]]; then
               continue
             fi
-            if [[ "$head" == metadata/release-core-* && "$path" != engines/cores/*.json ]]; then
+            if [[ "$head" == metadata/release-core-* && "$path" != engines/cores/*.json && "$path" != engines/runtime-cores/*.json ]]; then
               printf 'Unexpected release catalog change: %q\n' "$path"
               exit 1
             fi
             case "$path" in
-              compatibility/entries/*.json|patches/entries/*.json|patches/*.luau|engines/cores/*.json|engines/presets/*.json|intake/*.json|schema/*.json) ;;
+              compatibility/entries/*.json|patches/entries/*.json|patches/*.luau|engines/cores/*.json|engines/runtime-cores/*.json|engines/producers/*.json|engines/presets/*.json|intake/*.json|schema/*.json) ;;
               *) printf 'Unexpected metadata review path: %q\n' "$path"; exit 1;;
             esac
             if git cat-file -e "FETCH_HEAD:$path"; then
@@ -221,7 +221,7 @@ jobs:
             test "$(cat .work/live.sha256)" = "$(jq -r .body_sha256 "$binding")"
             kind=$(jq -r 'if any(.labels[]; .name == "compat:accepted") then "compatibility" else "patch" end' .work/live.json)
             jq '{issue:.}' .work/live.json > .work/reviewed-event.json
-            (cd .work/shinkiemu && cargo xtask metadata intake --kind "$kind" --repo "$GH_REPO" --event "$root/.work/reviewed-event.json" --out "$root/.work/reviewed")
+            (cd .work/shinkiemu && cargo xtask metadata intake --root "$root" --kind "$kind" --repo "$GH_REPO" --event "$root/.work/reviewed-event.json" --out "$root/.work/reviewed")
             cmp "$binding" .work/reviewed/approval.json
             jq -r '.paths[]' "$binding" > .work/approved-paths.txt
             while IFS= read -r path; do
