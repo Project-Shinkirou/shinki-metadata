@@ -1,0 +1,37 @@
+{
+  "plugin_id": "impacto",
+  "version": "tag-0-10-8-930-2157747dfe0ca022aeb860ef011a38679e8629912a287248a6abbc0921c13698",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "windows-x86_64",
+  "url": "https://github.com/Project-Shinkirou/impacto/releases/download/0.10.8.930-shinki-9/shinki-emu-core-impacto-tag-0-10-8-930-2157747dfe0ca022aeb860ef011a38679e8629912a287248a6abbc0921c13698-windows-x86_64.zip",
+  "size": 100461228,
+  "sha256": "0469e0154dea932d8399497aacf1ec0c2dda7551b0c24a8ca1f982cf236c44a7",
+  "license": "ISC",
+  "release_tag": "0.10.8.930-shinki-9",
+  "runtime": {
+    "display_name": "impacto",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "impacto",
+        "family_id": "mages"
+      }
+    ],
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "repo": "https://github.com/Project-Shinkirou/impacto",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/CommitteeOfZero/impacto",
+      "ref_kind": "tag",
+      "ref_name": "0.10.8.930",
+      "commit": "3706ddd89d4ad4aed0e32e127355c4251f22e574"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/impacto",
+      "branch": "shinki",
+      "commit": "9ff3fb77135379fa02fad15670f4d36aad64f9d3"
+    },
+    "release_sequence": 9
+  }
+}
