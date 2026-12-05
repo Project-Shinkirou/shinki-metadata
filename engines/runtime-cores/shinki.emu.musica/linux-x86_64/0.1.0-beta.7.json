@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.musica",
+  "version": "0.1.0-beta.7",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "linux-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-musica/releases/download/0.1.0-beta.7/shinki-emu-core-shinki-emu-musica-0.1.0-beta.7-linux-x86_64.zip",
+  "size": 37483425,
+  "sha256": "a90fb4c4199f728078d7681b136125a0a6fba7092a435dc33b4caeafa7a4d8e3",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.0-beta.7",
+  "runtime": {
+    "display_name": "Shinki Musica",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.musica",
+        "family_id": "musica"
+      }
+    ],
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-musica"
+}
