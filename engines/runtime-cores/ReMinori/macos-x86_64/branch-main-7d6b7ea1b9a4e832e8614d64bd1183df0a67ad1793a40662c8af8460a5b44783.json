@@ -1,0 +1,37 @@
+{
+  "plugin_id": "ReMinori",
+  "version": "branch-main-7d6b7ea1b9a4e832e8614d64bd1183df0a67ad1793a40662c8af8460a5b44783",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/ReMinori/releases/download/0.1.0-shinki-2/shinki-emu-core-reminori-branch-main-7d6b7ea1b9a4e832e8614d64bd1183df0a67ad1793a40662c8af8460a5b44783-macos-x86_64.zip",
+  "size": 2719775,
+  "sha256": "73233f80296c0c8e739bba01984b91e32d0a4747951299f09cc9042e907251da",
+  "license": "AGPL-3.0-only",
+  "release_tag": "0.1.0-shinki-2",
+  "runtime": {
+    "display_name": "ReMinori",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "ReMinori",
+        "family_id": "musica"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/ReMinori",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/luoyily/ReMinori",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "79b00990324404bfbd496e7fa76c690cf040f744"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/ReMinori",
+      "branch": "shinki",
+      "commit": "bd543ccd8516dfd47a887ec2e6dbf45297126109"
+    },
+    "release_sequence": 2
+  }
+}
