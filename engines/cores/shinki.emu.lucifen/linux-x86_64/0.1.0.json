@@ -1,0 +1,13 @@
+{
+  "abi": "shinki.emu.native.c.v3",
+  "display_name": "Shinki Lucifen",
+  "family_name": "Lucifen",
+  "license": "MIT OR Apache-2.0",
+  "platform": "linux-x86_64",
+  "plugin_id": "shinki.emu.lucifen",
+  "release_tag": "0.1.0",
+  "sha256": "7fd1850b991a31fd6b8ed7cc4396a8f2a653dac768ae127a37f2739971b65872",
+  "size": 85811148,
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-lucifen/releases/download/0.1.0/shinki-emu-core-shinki-emu-lucifen-0.1.0-linux-x86_64.zip",
+  "version": "0.1.0"
+}
