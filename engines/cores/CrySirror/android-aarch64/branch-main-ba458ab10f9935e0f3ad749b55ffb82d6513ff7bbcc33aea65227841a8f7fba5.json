@@ -1,0 +1,27 @@
+{
+  "abi": "shinki.emu.native.c.v3",
+  "display_name": "CrySirror",
+  "family_name": "CrySirror",
+  "identity": {
+    "adapter": {
+      "branch": "codex/shinkiemu-all-engines",
+      "commit": "89f4f48dd9a6ea3d2451debd3b178e375c39bfc1",
+      "repo": "https://github.com/Project-Shinkirou/CrySirror"
+    },
+    "release_sequence": 2,
+    "upstream": {
+      "commit": "f15fe4f1d84a921350b6ede15b718c940c54f922",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "repo": "https://github.com/xmoezzz/CrySirror"
+    }
+  },
+  "license": "MPL-2.0",
+  "platform": "android-aarch64",
+  "plugin_id": "CrySirror",
+  "release_tag": "0.2.0-shinki-2",
+  "sha256": "d0d7da5491fc6ad7faafbc3b58da614a4c61401babc9cf4bd12cec8b9f1472f4",
+  "size": 93495643,
+  "url": "https://github.com/Project-Shinkirou/CrySirror/releases/download/0.2.0-shinki-2/shinki-emu-core-crysirror-branch-main-ba458ab10f9935e0f3ad749b55ffb82d6513ff7bbcc33aea65227841a8f7fba5-android-aarch64.zip",
+  "version": "branch-main-ba458ab10f9935e0f3ad749b55ffb82d6513ff7bbcc33aea65227841a8f7fba5"
+}
