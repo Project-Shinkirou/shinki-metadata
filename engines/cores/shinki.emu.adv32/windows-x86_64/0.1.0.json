@@ -1,0 +1,13 @@
+{
+  "abi": "shinki.emu.native.c.v3",
+  "display_name": "Shinki ADV32",
+  "family_name": "ADV32",
+  "license": "MIT OR Apache-2.0",
+  "platform": "windows-x86_64",
+  "plugin_id": "shinki.emu.adv32",
+  "release_tag": "0.1.0",
+  "sha256": "2adefac9f7f778762f4f5e0e6187f066a175be27b72fc95083a12a0481c8341b",
+  "size": 93417989,
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-adv32/releases/download/0.1.0/shinki-emu-core-shinki-emu-adv32-0.1.0-windows-x86_64.zip",
+  "version": "0.1.0"
+}
