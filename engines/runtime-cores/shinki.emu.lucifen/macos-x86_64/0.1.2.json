@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.lucifen",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-lucifen/releases/download/0.1.2/shinki-emu-core-shinki-emu-lucifen-0.1.2-macos-x86_64.zip",
+  "size": 88920229,
+  "sha256": "8c8f3a688d3547413bfca39fdddd268f53b1af2548b5b1319581675af8157802",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki Lucifen",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.lucifen",
+        "family_id": "lucifen"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-lucifen"
+}

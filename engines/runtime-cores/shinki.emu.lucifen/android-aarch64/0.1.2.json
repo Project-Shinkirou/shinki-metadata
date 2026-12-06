@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.lucifen",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-lucifen/releases/download/0.1.2/shinki-emu-core-shinki-emu-lucifen-0.1.2-android-aarch64.zip",
+  "size": 88339151,
+  "sha256": "d0a10b8798bbfc98f223c2704d315295bc0fbbbb67afa9a365a219f882bf8e09",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki Lucifen",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.lucifen",
+        "family_id": "lucifen"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-lucifen"
+}
