@@ -1,0 +1,165 @@
+{
+  "plugin_id": "CrySirror",
+  "version": "branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/CrySirror/releases/download/0.2.0-shinki-4/shinki-emu-core-crysirror-branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf-android-x86_64.zip",
+  "size": 98842644,
+  "sha256": "396cd64a88f32902366d13e0b2aa647238cd37b8763f28991fc750f62fd5f862",
+  "license": "MPL-2.0",
+  "release_tag": "0.2.0-shinki-4",
+  "runtime": {
+    "display_name": "CrySirror",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "crysirror-adv32",
+        "family_id": "adv32"
+      },
+      {
+        "plugin_id": "crysirror-amanatsu",
+        "family_id": "amanatsu"
+      },
+      {
+        "plugin_id": "crysirror-avg32",
+        "family_id": "avg32"
+      },
+      {
+        "plugin_id": "crysirror-catsystem2",
+        "family_id": "catsystem2"
+      },
+      {
+        "plugin_id": "crysirror-cm3d2",
+        "family_id": "cm3d2"
+      },
+      {
+        "plugin_id": "crysirror-cmvs",
+        "family_id": "cmvs"
+      },
+      {
+        "plugin_id": "crysirror-cocos2d-x",
+        "family_id": "cocos2d-x"
+      },
+      {
+        "plugin_id": "crysirror-com3d2",
+        "family_id": "com3d2"
+      },
+      {
+        "plugin_id": "crysirror-cvns",
+        "family_id": "cvns"
+      },
+      {
+        "plugin_id": "crysirror-ethornell",
+        "family_id": "ethornell"
+      },
+      {
+        "plugin_id": "crysirror-exhibit",
+        "family_id": "exhibit"
+      },
+      {
+        "plugin_id": "crysirror-flash",
+        "family_id": "flash"
+      },
+      {
+        "plugin_id": "crysirror-fvp",
+        "family_id": "fvp"
+      },
+      {
+        "plugin_id": "crysirror-krkr",
+        "family_id": "krkr"
+      },
+      {
+        "plugin_id": "crysirror-majiro",
+        "family_id": "majiro"
+      },
+      {
+        "plugin_id": "crysirror-malie",
+        "family_id": "malie"
+      },
+      {
+        "plugin_id": "crysirror-musica",
+        "family_id": "musica"
+      },
+      {
+        "plugin_id": "crysirror-n-system",
+        "family_id": "n-system"
+      },
+      {
+        "plugin_id": "crysirror-n2system",
+        "family_id": "n2system"
+      },
+      {
+        "plugin_id": "crysirror-naughty-dog",
+        "family_id": "naughty-dog"
+      },
+      {
+        "plugin_id": "crysirror-onscripter",
+        "family_id": "onscripter"
+      },
+      {
+        "plugin_id": "crysirror-qlie",
+        "family_id": "qlie"
+      },
+      {
+        "plugin_id": "crysirror-reallive",
+        "family_id": "reallive"
+      },
+      {
+        "plugin_id": "crysirror-renpy",
+        "family_id": "renpy"
+      },
+      {
+        "plugin_id": "crysirror-rscript",
+        "family_id": "rscript"
+      },
+      {
+        "plugin_id": "crysirror-siglus",
+        "family_id": "siglus"
+      },
+      {
+        "plugin_id": "crysirror-softpal",
+        "family_id": "softpal"
+      },
+      {
+        "plugin_id": "crysirror-sugarpot",
+        "family_id": "sugarpot"
+      },
+      {
+        "plugin_id": "crysirror-system-nnn",
+        "family_id": "system-nnn"
+      },
+      {
+        "plugin_id": "crysirror-system4",
+        "family_id": "system4"
+      },
+      {
+        "plugin_id": "crysirror-tyranoscript",
+        "family_id": "tyranoscript"
+      },
+      {
+        "plugin_id": "crysirror-unity",
+        "family_id": "unity"
+      },
+      {
+        "plugin_id": "crysirror-willplus",
+        "family_id": "willplus"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/CrySirror",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/CrySirror",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "f15fe4f1d84a921350b6ede15b718c940c54f922"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/CrySirror",
+      "branch": "codex/shinkiemu-all-engines",
+      "commit": "cc634a2f530d2b3ef3b794d85c25fb525378eeae"
+    },
+    "release_sequence": 4
+  }
+}
