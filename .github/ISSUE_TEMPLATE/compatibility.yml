@@ -23,28 +23,12 @@ body:
       placeholder: "r1234"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: emulator
     attributes:
       label: Core
-      description: "Exact core ID used for testing / 测试使用的精确核心 ID / テストに使用したコア ID"
-      options:
-        - rfvp
-        - siglus_rs
-        - art3m1s-core
-        - shinki.emu.musica
-        - sena-rs
-        - kirikiroid2-web
-        - ethornell-rs
-        - shinki.emu.adv32
-        - shinki.emu.lucifen
-        - shinki.emu.cmvs
-        - cmvs-rs
-        - ReMinori
-        - impacto
-        - renpy
-        - krkr2
-        - whitealbum2-Android
+      description: "Exact core ID used for testing (auto-filled by Manager, e.g. crysirror-siglus, rfvp, siglus_rs, art3m1s-core, ethornell-rs, shinki.emu.musica, ReMinori) / 测试使用的精确核心 ID（Manager 自动填充，如 crysirror-siglus、rfvp） / テストに使用した正確なコア ID（Manager が自動入力）"
+      placeholder: "crysirror-siglus"
     validations:
       required: true
   - type: input
@@ -63,39 +47,28 @@ body:
       placeholder: "0.1.0-beta.8"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: platform
     attributes:
       label: Platform
-      description: "Target OS / 测试操作系统 / テスト対象 OS"
-      options:
-        - windows
-        - linux
-        - macos
-        - android
-        - ios
-        - ohos
+      description: "Target OS: windows | linux | macos | android | ios | ohos (auto-filled by Manager) / 测试操作系统（Manager 自动填充） / テスト対象 OS（Manager が自動入力）"
+      placeholder: "windows"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: architecture
     attributes:
       label: Architecture
-      description: "CPU architecture / CPU 架构 / CPU アーキテクチャ"
-      options:
-        - x86_64
-        - aarch64
+      description: "CPU architecture: x86_64 | aarch64 (auto-filled by Manager) / CPU 架构（Manager 自动填充） / CPU アーキテクチャ（Manager が自動入力）"
+      placeholder: "x86_64"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: variant
     attributes:
       label: Variant
-      description: "Desktop for PC; device or simulator for mobile / PC 选 desktop，移动端按真机或模拟器选择 / PC は desktop、モバイルは実機・シミュレーターを選択"
-      options:
-        - desktop
-        - device
-        - simulator
+      description: "Build variant: desktop | device | simulator (auto-filled by Manager) / 变体（PC 为 desktop，移动端为 device 或 simulator，Manager 自动填充） / バリアント（Manager が自動入力）"
+      placeholder: "desktop"
     validations:
       required: true
   - type: dropdown
