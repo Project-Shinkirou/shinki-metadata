@@ -1,0 +1,14 @@
+{
+  "vn_id": "v1141",
+  "release_id": "r150462",
+  "emulator": "shinki.emu.lucifen",
+  "status": "completable",
+  "notes": "使用 r2181 日文初回限定版资源和本地 r150462 汉化资源，经 lucifen-oretsuba-cn 配方生成独立游戏目录并启用 GBK。Windows x86_64 验证中文标题、设置、START、中文字幕 OP1、对话和两条首选分支。快速存档可从另一会话读回，并完成一段 18 分钟的快进回放。OP1 和隔离测试中的 OP2 均验证了画面及 Windows 原生音频会话输出。与 r2181 比较的 412 个可执行 SOB 模块，忽略指向数据区的重定位后指令区一致。运行测试未覆盖所有路线和结局。",
+  "emulator_version": "0.1.3",
+  "manager_version": "0.3.0",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "issue": 34,
+  "updated_at_unix_ms": 1796649916000
+}
