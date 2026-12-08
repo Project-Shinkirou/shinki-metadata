@@ -1,0 +1,13 @@
+{
+  "vn_id": "v3194",
+  "release_id": "r6267",
+  "emulator": "shinki.emu.lucifen",
+  "emulator_version": "0.1.5",
+  "manager_version": "0.1.0",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "日文初回限定版 DVD，使用 ShinkiEMU headless、独立游戏副本和空音频设备。本地 Lucifen 0.1.5 构建从开场播放到标题，启用跳过旧版系统控件。另用独立用例核对第四条主线的解锁与点击、34_1 的结尾及片尾名单滚动。完整流程、实际扬声器输出和同一存档重启动作未在 Windows 验证。",
+  "updated_at_unix_ms": 1796741437012
+}
