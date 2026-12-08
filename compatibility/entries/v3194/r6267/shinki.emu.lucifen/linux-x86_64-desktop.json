@@ -1,0 +1,13 @@
+{
+  "vn_id": "v3194",
+  "release_id": "r6267",
+  "emulator": "shinki.emu.lucifen",
+  "emulator_version": "0.1.5",
+  "manager_version": "0.1.0",
+  "status": "completable",
+  "platform": "linux",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "日文初回限定版 DVD，OT_AFTER.EXE 与 SCRIPT.LPK 为 2010 年 7 月版本。Linux x86_64 使用 ShinkiEMU headless、独立游戏副本和空音频设备，走过开场、四条主线及附加结局。正常启动和加速分段回放合计覆盖 172 个场景、55 个选项输入，片尾名单完成并返回。完整回放使用 Lucifen 提交 ba66771 与 Roukaku 306c416，后续本地 0.1.5 构建走过标题并进入第一条主线。使用跳过旧版系统控件选项启动。实际扬声器输出和同一存档连续通关后重启未验证。",
+  "updated_at_unix_ms": 1796741437010
+}
