@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.cmvs",
+  "version": "0.1.0-beta.8",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-cmvs/releases/download/0.1.0-beta.8/shinki-emu-core-shinki-emu-cmvs-0.1.0-beta.8-macos-x86_64.zip",
+  "size": 23844331,
+  "sha256": "6ca37ea28ca2f5fddfcec775820eb2b6bf073ad5cad0c3347d950bc25771ed66",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.0-beta.8",
+  "runtime": {
+    "display_name": "Shinki CMVS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.cmvs",
+        "family_id": "cmvs"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-cmvs"
+}

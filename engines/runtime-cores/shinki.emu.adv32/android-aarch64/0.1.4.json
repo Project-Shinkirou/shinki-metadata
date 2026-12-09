@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.adv32",
+  "version": "0.1.4",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-adv32/releases/download/0.1.4/shinki-emu-core-shinki-emu-adv32-0.1.4-android-aarch64.zip",
+  "size": 85507363,
+  "sha256": "65b94a5a8e43acc4537e73883f0e3a7605956efb5fde2b42ad4b097c0cc40572",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.4",
+  "runtime": {
+    "display_name": "Shinki ADV32",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.adv32",
+        "family_id": "adv32"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-adv32"
+}
