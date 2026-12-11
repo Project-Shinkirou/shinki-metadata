@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.lucifen",
+  "version": "0.1.8",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-lucifen/releases/download/0.1.8/shinki-emu-core-shinki-emu-lucifen-0.1.8-android-x86_64.zip",
+  "size": 24496832,
+  "sha256": "5d35df986b006670c1c0ee9737337cca8bfe523f4ba4cd6ed9d57d376e146920",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.8",
+  "runtime": {
+    "display_name": "Shinki Lucifen",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.lucifen",
+        "family_id": "lucifen"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-lucifen"
+}

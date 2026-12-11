@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.adv32",
+  "version": "0.1.7",
+  "abi": "shinki.emu.native.c.v3",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-adv32/releases/download/0.1.7/shinki-emu-core-shinki-emu-adv32-0.1.7-macos-x86_64.zip",
+  "size": 24801341,
+  "sha256": "ab805c2e4c948fa9e41f2e87572df84bf2ff1c83cd945122731c3e4e6f1eb176",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.7",
+  "runtime": {
+    "display_name": "Shinki ADV32",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.adv32",
+        "family_id": "adv32"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-adv32"
+}
