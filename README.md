@@ -118,3 +118,18 @@ Requires [Ethornell core `0.1.0-shinki-7`](https://github.com/Project-Shinkirou/
 
 - **Compatibility reports & Luau patches**: Submit via the [Compatibility Report](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=compatibility.yml) or [Luau Patch Submission](https://github.com/Project-Shinkirou/shinki-metadata/issues/new?template=patch.yml) issue forms in this repository. Intake validates fields and compiles Luau syntax without executing scripts, then opens a maintainer-reviewed PR.
 - **Manager / core bugs & feature requests**: Open an issue in [Project-Shinkirou/ShinkiEMU](https://github.com/Project-Shinkirou/ShinkiEMU/issues/new/choose).
+
+## Automatic runtime catalog updates
+
+[Refresh runtime core catalog](.github/workflows/refresh-core-catalog.yml) checks the
+registered repositories in `engines/producers/` every 30 minutes and can also run
+manually from Actions. It considers published releases, including prereleases for
+Shinki CMVS and Musica. iOS and OpenHarmony packages are signed-host build inputs
+and stay outside the downloadable catalog.
+
+The refresh uses the public release asset size and SHA-256, checks each new ZIP
+with pinned CoreKit tooling, and compares its runtime manifest with the producer
+file at the resolved release tag. It keeps existing records intact and opens one
+validated review PR at a time. The repository must allow Actions to create pull
+requests. Merging the PR updates the metadata revision picked up by the portal's
+existing deployment workflow.

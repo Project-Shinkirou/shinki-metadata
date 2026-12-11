@@ -1,0 +1,95 @@
+name: Refresh runtime core catalog
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: refresh-runtime-core-catalog
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check for an update awaiting review
+        id: queue
+        shell: bash
+        run: |
+          set -euo pipefail
+          pending=$(gh pr list --base main --state open --limit 100 --json headRefName \
+            --jq 'any(.[]; .headRefName | startswith("metadata/core-catalog-refresh-"))')
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.queue.outputs.pending == 'false'
+        with:
+          repository: Project-Shinkirou/ShinkiEMU-CoreKit
+          ref: 3dfd0f7fe25442eb27e7e34f5e776e9ab066a7ae
+          path: .work/corekit
+          persist-credentials: false
+      - name: Detect and verify published core packages
+        if: steps.queue.outputs.pending == 'false'
+        id: catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/refresh-core-catalog.py --root . --corekit .work/corekit
+          git add -- engines/runtime-cores/
+          if ! git diff --cached --quiet; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.catalog.outputs.changed == 'true'
+        with:
+          repository: Project-Shinkirou/ShinkiEMU
+          ref: main
+          path: .work/shinkiemu
+          submodules: true
+          persist-credentials: false
+      - name: Validate and build the candidate catalog
+        if: steps.catalog.outputs.changed == 'true'
+        working-directory: .work/shinkiemu
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo xtask metadata validate --root "$GITHUB_WORKSPACE"
+          cargo xtask metadata build-runtime --root "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/catalog"
+      - name: Open the catalog review PR
+        if: steps.catalog.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git diff --cached --check
+          git diff --cached --name-status | awk '$1 != "A" { exit 1 }'
+          branch="metadata/core-catalog-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m "chore(catalog): add verified core releases"
+          sha=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$branch"
+          jq -n --arg sha "$sha" '{name:"metadata-review",head_sha:$sha,status:"completed",conclusion:"success",output:{title:"Runtime core catalog verified",summary:"Producer tags, public asset digests, package manifests and metadata build verified."}}' \
+            | gh api --method POST "repos/$GH_REPO/check-runs" --input -
+          {
+            echo "Add runtime catalog entries from registered producer releases."
+            echo
+            echo "Verified upstream tags, asset SHA-256 digests, embedded manifests and the runtime metadata build."
+            echo
+            echo '~~~text'
+            git diff-tree --no-commit-id --name-only -r HEAD
+            echo '~~~'
+          } > "$RUNNER_TEMP/catalog-pr.txt"
+          gh pr create --base main --head "$branch" --title "chore(catalog): add verified core releases" \
+            --body-file "$RUNNER_TEMP/catalog-pr.txt"

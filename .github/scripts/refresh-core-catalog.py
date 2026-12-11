@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Add verified runtime catalog records from registered producers' public releases."""
+
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import quote
+import zipfile
+
+
+GITHUB = "https://github.com/"
+REPO = re.compile(r"Project-Shinkirou/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
+TOKEN = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,127}")
+SHA = re.compile(r"[0-9a-f]{64}")
+PRERELEASE_CORES = {"shinki.emu.cmvs", "shinki.emu.musica"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def github(path, paginated=False):
+    flags = ["--paginate", "--slurp"] if paginated else []
+    return json.loads(subprocess.check_output(["gh", "api", *flags, path], timeout=60))
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def semver(version):
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-([a-zA-Z0-9.-]+))?(?:\+[a-zA-Z0-9.-]+)?", version)
+    require(match, f"invalid product version: {version}")
+    major, minor, patch, prerelease = match.groups()
+    identifiers = tuple(
+        (0, int(part)) if part.isdigit() else (1, part)
+        for part in prerelease.split(".")
+    ) if prerelease else ()
+    return int(major), int(minor), int(patch), prerelease is None, identifiers
+
+
+def release_order(row):
+    if "identity" in row:
+        return row["identity"]["release_sequence"]
+    return semver(row["version"])
+
+
+def safe_component(value):
+    return TOKEN.fullmatch(value) and ".." not in value and not value.endswith(".")
+
+
+def assets_for(release, repo, plugin):
+    tag = release["tag_name"]
+    slug = plugin.lower().replace(".", "-").replace("_", "-")
+    assets = {}
+    for asset in release["assets"]:
+        for target, platform in PLATFORMS.items():
+            name = asset["name"]
+            prefix = f"shinki-emu-core-{slug}-"
+            suffix = f"-{platform}.zip"
+            if not (name.startswith(prefix) and name.endswith(suffix)):
+                continue
+            version = name.removeprefix(prefix).removesuffix(suffix)
+            require(safe_component(tag) and safe_component(version) and platform not in assets,
+                    f"{repo}/{tag}: unsafe or duplicate catalog asset {name}")
+            expected_url = f"{GITHUB}{repo}/releases/download/{tag}/{name}"
+            digest = asset.get("digest") or ""
+            require(asset["state"] == "uploaded" and asset["browser_download_url"] == expected_url
+                    and 0 < asset["size"] <= MAX_ARCHIVE and digest.startswith("sha256:")
+                    and SHA.fullmatch(digest.removeprefix("sha256:")),
+                    f"{repo}/{tag}: incomplete GitHub asset metadata for {name}")
+            assets[platform] = (target, version, name, expected_url, asset["size"], digest.removeprefix("sha256:"))
+    require(len({asset[1] for asset in assets.values()}) <= 1,
+            f"{repo}/{tag}: package versions differ across targets")
+    return assets
+
+
+def tagged_commit(repo, tag):
+    obj = github(f"repos/{repo}/git/ref/tags/{quote(tag, safe='')}")["object"]
+    for _ in range(8):
+        if obj["type"] != "tag":
+            break
+        obj = github(f"repos/{repo}/git/tags/{obj['sha']}")["object"]
+    require(obj["type"] == "commit" and re.fullmatch(r"[0-9a-f]{40}", obj["sha"]),
+            f"{repo}/{tag}: tag must resolve to a commit")
+    return obj["sha"]
+
+
+def read_package(repo, commit, plugin, asset, folder):
+    target, version, name, url, size, digest = asset
+    path = folder / name
+    subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+                    "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "15",
+                    "--max-time", "180", "--retry", "2", "--retry-max-time", "240",
+                    "--max-filesize", str(size), "--output", str(path), url],
+                   check=True, timeout=300)
+    with path.open("rb") as source:
+        require(path.stat().st_size == size and hashlib.file_digest(source, "sha256").hexdigest() == digest,
+                f"{name}: download differs from GitHub size or digest")
+    with zipfile.ZipFile(path) as package:
+        info = package.getinfo("core.json")
+        require(info.file_size <= MAX_MANIFEST, f"{name}: oversized package manifest")
+        raw = package.read(info)
+    manifest = json.loads(raw)
+    receipt = dict(repo=f"{GITHUB}{repo}", commit=commit, plugin_id=plugin, target=target,
+                   version=version, manifest_sha256=hashlib.sha256(raw).hexdigest(),
+                   archive=dict(name=name, size=size, sha256=digest))
+    (folder / "core.json").write_bytes(raw)
+    (folder / "receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
+    verify_standalone(folder, plugin, target)
+    return manifest
+
+
+def runtime_for_target(spec, target):
+    context = spec["android_context"]
+    if isinstance(context, dict):
+        if target.endswith("-android"):
+            require(target in context, f"runtime descriptor does not cover {target}")
+        context = context.get(target, "optional")
+    elif not target.endswith("-android"):
+        context = "optional"
+    return {**spec, "target": target, "android_context": context}
+
+
+def verified_rows(repo, plugin, release, assets, license_id):
+    tag = release["tag_name"]
+    commit = tagged_commit(repo, tag)
+    require(f"{GITHUB}{repo}/tree/{commit}" in (release["body"] or ""),
+            f"{repo}/{tag}: release does not identify the tagged producer commit")
+    blob = github(f"repos/{repo}/contents/.shinki/runtime.json?ref={commit}")
+    defined = json.loads(base64.b64decode(blob["content"]))
+    rows = []
+    for platform, asset in sorted(assets.items()):
+        target, version, _, url, size, digest = asset
+        with tempfile.TemporaryDirectory(prefix="core-catalog-") as directory:
+            manifest = read_package(repo, commit, plugin, asset, Path(directory))
+        require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
+                f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
+        row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
+                   url=url, size=size, sha256=digest, license=license_id, release_tag=tag,
+                   runtime=manifest["runtime"], repo=f"{GITHUB}{repo}")
+        if "identity" in manifest:
+            row["identity"] = manifest["identity"]
+        rows.append(row)
+    require(all(row.get("identity") == rows[0].get("identity") for row in rows),
+            f"{repo}/{tag}: package identities differ across targets")
+    current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+    require(not current["draft"] and current["published_at"]
+            and current["id"] == release["id"] and current["prerelease"] == release["prerelease"]
+            and assets_for(current, repo, plugin) == assets and tagged_commit(repo, tag) == commit,
+            f"{repo}/{tag}: release changed during verification")
+    return rows
+
+
+def discover(root, assignment):
+    plugin = assignment.stem
+    assigned_url = read_json(assignment)["repo"]
+    repo = assigned_url.removeprefix(GITHUB)
+    require(assigned_url.startswith(GITHUB) and safe_component(plugin)
+            and REPO.fullmatch(repo) and ".." not in repo
+            and not repo.lower().endswith(".git"), f"invalid producer assignment {assignment}")
+    runtime = [read_json(path) for path in (root / "runtime-cores" / plugin).glob("*/*.json")]
+    legacy = [read_json(path) for path in (root / "cores" / plugin).glob("*/*.json")]
+
+    pages = github(f"repos/{repo}/releases?per_page=100", paginated=True)
+    published = (release for page in pages for release in page
+                 if not release["draft"] and release["published_at"]
+                 and (not release["prerelease"] or plugin in PRERELEASE_CORES))
+    for release in sorted(published, key=lambda item: (item["published_at"], item["id"]), reverse=True):
+        assets = assets_for(release, repo, plugin)
+        if assets:
+            break
+    else:
+        return []
+
+    tag = release["tag_name"]
+    require({row["platform"] for row in runtime} <= assets.keys(),
+            f"{repo}/{tag}: missing an existing runtime platform")
+    existing = {(row["platform"], row["version"]): row for row in runtime}
+    for platform, (_, version, _, url, size, digest) in assets.items():
+        old = existing.get((platform, version))
+        if old:
+            require((old["release_tag"], old["url"], old["size"], old["sha256"]) == (tag, url, size, digest),
+                    f"{repo}/{tag}/{platform}: published asset differs from catalog")
+    if all((platform, asset[1]) in existing for platform, asset in assets.items()):
+        print(f"{plugin}: {tag} already cataloged", flush=True)
+        return []
+
+    if not runtime and any(row.get("release_tag") == tag for row in legacy):
+        print(f"{plugin}: {tag} remains in legacy catalog", flush=True)
+        return []
+    licenses = {row["license"] for row in runtime or legacy}
+    require(len(licenses) == 1, f"{repo}/{tag}: needs a reviewed catalog license")
+
+    rows = verified_rows(repo, plugin, release, assets, next(iter(licenses)))
+    if runtime:
+        fork = "identity" in runtime[0]
+        require(all(("identity" in row) == fork for row in runtime + rows),
+                f"{repo}/{tag}: catalog identity format changed")
+        if release_order(rows[0]) < max(map(release_order, runtime)):
+            print(f"{plugin}: ignoring older release {tag}", flush=True)
+            return []
+    return [row for row in rows if (row["platform"], row["version"]) not in existing]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True, help="shinki-metadata checkout")
+    parser.add_argument("--corekit", type=Path, required=True, help="trusted pinned CoreKit checkout")
+    args = parser.parse_args()
+    sys.path.insert(0, str(args.corekit.resolve() / "tools" / "core-ci"))
+    global MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS, SCHEMA_V2, verify_standalone
+    from stage_core import MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS
+    from core_runtime import SCHEMA_V2
+    from verify_core_asset import verify_standalone
+
+    engines = args.root / "engines"
+    assignments = sorted((engines / "producers").glob("*.json"))
+    require(assignments, "no producer assignments found")
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        rows = [row for found in workers.map(partial(discover, engines), assignments) for row in found]
+    for row in rows:
+        path = engines / "runtime-cores" / row["plugin_id"] / row["platform"] / (row["version"] + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+        print(f"Added {row['plugin_id']} {row['release_tag']} {row['platform']}")
+    print(f"{len(rows)} new runtime catalog records")
+
+
+if __name__ == "__main__":
+    main()

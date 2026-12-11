@@ -185,7 +185,7 @@ jobs:
           git diff --name-only --no-renames -z origin/main...FETCH_HEAD > .work/paths.txt
           reserved=false
           case "$head" in
-            metadata/issue-*|metadata/release-core-*) reserved=true ;;
+            metadata/issue-*|metadata/release-core-*|metadata/core-catalog-refresh-*) reserved=true ;;
           esac
           # Use trusted tooling only; Luau submissions are compiled, never executed.
           while IFS= read -r -d '' path; do
@@ -194,6 +194,10 @@ jobs:
             fi
             if [[ "$head" == metadata/release-core-* && "$path" != engines/cores/*.json && "$path" != engines/runtime-cores/*.json ]]; then
               printf 'Unexpected release catalog change: %q\n' "$path"
+              exit 1
+            fi
+            if [[ "$head" == metadata/core-catalog-refresh-* && "$path" != engines/runtime-cores/*.json ]]; then
+              printf 'Unexpected runtime catalog change: %q\n' "$path"
               exit 1
             fi
             case "$path" in
