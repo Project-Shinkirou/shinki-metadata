@@ -122,7 +122,7 @@ Requires [Ethornell core `0.1.0-shinki-7`](https://github.com/Project-Shinkirou/
 ## Automatic runtime catalog updates
 
 [Refresh runtime core catalog](.github/workflows/refresh-core-catalog.yml) checks the
-registered repositories in `engines/producers/` every 30 minutes and can also run
+registered repositories in `engines/producers/` daily at 21:13 UTC and can also run
 manually from Actions. It considers published releases, including prereleases for
 Shinki CMVS and Musica. iOS and OpenHarmony packages are signed-host build inputs
 and stay outside the downloadable catalog.
