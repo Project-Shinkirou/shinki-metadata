@@ -161,6 +161,17 @@ def verified_rows(repo, plugin, release, assets, license_id):
     return rows
 
 
+def eligible_release(plugin, release):
+    if release["draft"] or not release["published_at"]:
+        return False
+    if plugin == "crysirror-nightly":
+        return release["prerelease"] and bool(re.fullmatch(
+            r"nightly-[1-9][0-9]*-[0-9a-f]{12}", release["tag_name"]))
+    if plugin == "CrySirror" and release["tag_name"].startswith("nightly-"):
+        return False
+    return not release["prerelease"] or plugin in PRERELEASE_CORES
+
+
 def discover(root, assignment):
     plugin = assignment.stem
     assigned_url = read_json(assignment)["repo"]
@@ -173,8 +184,7 @@ def discover(root, assignment):
 
     pages = github(f"repos/{repo}/releases?per_page=100", paginated=True)
     published = (release for page in pages for release in page
-                 if not release["draft"] and release["published_at"]
-                 and (not release["prerelease"] or plugin in PRERELEASE_CORES))
+                 if eligible_release(plugin, release))
     for release in sorted(published, key=lambda item: (item["published_at"], item["id"]), reverse=True):
         assets = assets_for(release, repo, plugin)
         if assets:
@@ -199,9 +209,17 @@ def discover(root, assignment):
         print(f"{plugin}: {tag} remains in legacy catalog", flush=True)
         return []
     licenses = {row["license"] for row in runtime or legacy}
+    if plugin == "crysirror-nightly" and not licenses:
+        licenses.add("MPL-2.0")
     require(len(licenses) == 1, f"{repo}/{tag}: needs a reviewed catalog license")
 
     rows = verified_rows(repo, plugin, release, assets, next(iter(licenses)))
+    if plugin == "crysirror-nightly":
+        identity = rows[0]["identity"]
+        adapter = identity["adapter"]
+        require(adapter["branch"] == "nightly" and
+                tag == f"nightly-{identity['release_sequence']}-{adapter['commit'][:12]}",
+                f"{repo}/{tag}: unexpected nightly identity")
     if runtime:
         fork = "identity" in runtime[0]
         require(all(("identity" in row) == fork for row in runtime + rows),
