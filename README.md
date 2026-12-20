@@ -133,3 +133,21 @@ file at the resolved release tag. It keeps existing records intact and opens one
 validated review PR at a time. The repository must allow Actions to create pull
 requests. Merging the PR updates the metadata revision picked up by the portal's
 existing deployment workflow.
+
+## ABI v4 preview review
+
+The scheduled refresh keeps the pinned v3 verifier and ignores releases marked
+`<!-- shinki-emu-channel: abi4-preview -->`, even for products that usually
+accept prereleases. Deploy this filter before any producer adopts preview
+publication. Keep the official v3 feed and existing release records intact.
+
+To inspect previews, use a reviewed v4 CoreKit checkout and a new file outside
+this checkout. The command verifies releases and writes a review report only.
+
+```sh
+python3 -B .github/scripts/refresh-core-catalog.py --root . --corekit ../CoreKit --abi4-preview-output ../abi4-review.json
+```
+
+The report is not a subscription. Do not copy it into the v3 runtime tree or
+publish it at the v2 feed URL. A separate reviewed feed and consumer selection
+are required before automatic delivery. Existing nightly selection is separate.

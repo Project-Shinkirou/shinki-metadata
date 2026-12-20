@@ -20,6 +20,7 @@ GITHUB = "https://github.com/"
 REPO = re.compile(r"Project-Shinkirou/[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
 TOKEN = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,127}")
 SHA = re.compile(r"[0-9a-f]{64}")
+PREVIEW = "<!-- shinki-emu-channel: abi4-preview -->"
 PRERELEASE_CORES = {"shinki.emu.cmvs", "shinki.emu.musica"}
 
 
@@ -131,7 +132,7 @@ def runtime_for_target(spec, target):
     return {**spec, "target": target, "android_context": context}
 
 
-def verified_rows(repo, plugin, release, assets, license_id):
+def verified_rows(repo, plugin, release, assets, license_id, preview=False):
     tag = release["tag_name"]
     commit = tagged_commit(repo, tag)
     require(f"{GITHUB}{repo}/tree/{commit}" in (release["body"] or ""),
@@ -143,6 +144,8 @@ def verified_rows(repo, plugin, release, assets, license_id):
         target, version, _, url, size, digest = asset
         with tempfile.TemporaryDirectory(prefix="core-catalog-") as directory:
             manifest = read_package(repo, commit, plugin, asset, Path(directory))
+        require(manifest["abi"] == ("shinki.emu.native.c.v4" if preview else "shinki.emu.native.c.v3"),
+                f"{repo}/{tag}/{platform}: unexpected ABI for channel")
         require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
                 f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
         row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
@@ -154,15 +157,21 @@ def verified_rows(repo, plugin, release, assets, license_id):
     require(all(row.get("identity") == rows[0].get("identity") for row in rows),
             f"{repo}/{tag}: package identities differ across targets")
     current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
-    require(not current["draft"] and current["published_at"]
+    require(eligible_release(plugin, current, preview)
             and current["id"] == release["id"] and current["prerelease"] == release["prerelease"]
             and assets_for(current, repo, plugin) == assets and tagged_commit(repo, tag) == commit,
             f"{repo}/{tag}: release changed during verification")
     return rows
 
 
-def eligible_release(plugin, release):
+def eligible_release(plugin, release, preview=False):
     if release["draft"] or not release["published_at"]:
+        return False
+    marked = PREVIEW in (release.get("body") or "")
+    if preview:
+        return (marked and release["prerelease"] and plugin != "crysirror-nightly"
+                and not release["tag_name"].startswith("nightly-"))
+    if marked:
         return False
     if plugin == "crysirror-nightly":
         return release["prerelease"] and bool(re.fullmatch(
@@ -172,7 +181,7 @@ def eligible_release(plugin, release):
     return not release["prerelease"] or plugin in PRERELEASE_CORES
 
 
-def discover(root, assignment):
+def discover(root, assignment, preview=False):
     plugin = assignment.stem
     assigned_url = read_json(assignment)["repo"]
     repo = assigned_url.removeprefix(GITHUB)
@@ -184,7 +193,7 @@ def discover(root, assignment):
 
     pages = github(f"repos/{repo}/releases?per_page=100", paginated=True)
     published = (release for page in pages for release in page
-                 if eligible_release(plugin, release))
+                 if eligible_release(plugin, release, preview))
     for release in sorted(published, key=lambda item: (item["published_at"], item["id"]), reverse=True):
         assets = assets_for(release, repo, plugin)
         if assets:
@@ -195,6 +204,11 @@ def discover(root, assignment):
     tag = release["tag_name"]
     require({row["platform"] for row in runtime} <= assets.keys(),
             f"{repo}/{tag}: missing an existing runtime platform")
+    # Use the reviewed platform coverage and license, never compare across ABI version streams.
+    if preview:
+        licenses = {row["license"] for row in runtime or legacy}
+        require(len(licenses) == 1, f"{repo}/{tag}: need one reviewed catalog license")
+        return verified_rows(repo, plugin, release, assets, licenses.pop(), preview=True)
     existing = {(row["platform"], row["version"]): row for row in runtime}
     for platform, (_, version, _, url, size, digest) in assets.items():
         old = existing.get((platform, version))
@@ -234,18 +248,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="shinki-metadata checkout")
     parser.add_argument("--corekit", type=Path, required=True, help="trusted pinned CoreKit checkout")
+    parser.add_argument("--abi4-preview-output", type=Path,
+                        help="write verified ABI v4 candidates outside the checkout, never to the live catalog")
     args = parser.parse_args()
+    preview = args.abi4_preview_output is not None
+    if preview:
+        require(not args.abi4_preview_output.resolve().is_relative_to(args.root.resolve()),
+                "preview output must be outside the metadata checkout")
     sys.path.insert(0, str(args.corekit.resolve() / "tools" / "core-ci"))
     global MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS, SCHEMA_V2, verify_standalone
-    from stage_core import MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS
+    from stage_core import ABI, MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS
     from core_runtime import SCHEMA_V2
     from verify_core_asset import verify_standalone
 
+    require(ABI == ("shinki.emu.native.c.v4" if preview else "shinki.emu.native.c.v3"),
+            "wrong CoreKit verifier for requested channel")
     engines = args.root / "engines"
     assignments = sorted((engines / "producers").glob("*.json"))
     require(assignments, "no producer assignments found")
     with ThreadPoolExecutor(max_workers=4) as workers:
-        rows = [row for found in workers.map(partial(discover, engines), assignments) for row in found]
+        rows = [row for found in workers.map(partial(discover, engines, preview=preview), assignments) for row in found]
+    if preview:
+        with args.abi4_preview_output.open("x", encoding="utf-8", newline="\n") as output:
+            json.dump(rows, output, ensure_ascii=False, indent=2)
+            output.write("\n")
+        print(f"{len(rows)} ABI v4 candidates for review only")
+        return
     for row in rows:
         path = engines / "runtime-cores" / row["plugin_id"] / row["platform"] / (row["version"] + ".json")
         path.parent.mkdir(parents=True, exist_ok=True)
