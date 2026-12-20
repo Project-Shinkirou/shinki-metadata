@@ -171,7 +171,8 @@ def eligible_release(plugin, release, preview=False):
     if preview:
         return (marked and release["prerelease"] and plugin != "crysirror-nightly"
                 and not release["tag_name"].startswith("nightly-"))
-    if marked:
+    # Release notes can be edited. Reserve the ABI 4 product suffix even if the marker is lost.
+    if marked or re.search(r"-abi4(?:[.+-]|$)", release["tag_name"]):
         return False
     if plugin == "crysirror-nightly":
         return release["prerelease"] and bool(re.fullmatch(

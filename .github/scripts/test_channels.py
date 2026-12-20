@@ -1,4 +1,4 @@
-"""Check release routing for the two packages sharing one producer."""
+"""Check shared producer and cross-ABI release routing before package selection."""
 import runpy
 import json
 import sys
@@ -70,3 +70,45 @@ class Channels(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 invoke("--abi4-preview-output", str(output))
             self.assertFalse(live.exists())
+
+    def test_new_preview_does_not_mask_legacy_product_prerelease(self):
+        for slug, old in (("musica", "0.1.0-beta.9"), ("cmvs", "0.1.0-beta.11")):
+            with self.subTest(slug=slug), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                plugin = "shinki.emu." + slug
+                repo = "Project-Shinkirou/shinki-emu-" + slug
+                url = "https://github.com/" + repo
+                assignment = root / (plugin + ".json")
+                assignment.write_text(json.dumps({"repo": url}))
+                legacy = root / "cores" / plugin / "windows-x86_64"
+                legacy.mkdir(parents=True)
+                (legacy / "old.json").write_text('{"license":"GPL-3.0-only"}')
+
+                def release(tag, day, body):
+                    name = f"shinki-emu-core-shinki-emu-{slug}-{tag}-windows-x86_64.zip"
+                    asset = dict(name=name, state="uploaded", size=42, digest="sha256:" + "a" * 64,
+                                 browser_download_url=f"{url}/releases/download/{tag}/{name}")
+                    return dict(id=day, tag_name=tag, prerelease=True, draft=False, body=body,
+                                published_at=f"2026-12-{day}T00:00:00Z", assets=[asset])
+
+                v3 = release(old, 18, "Legacy product prerelease")
+                v4 = release("0.2.0-abi4.1", 20, "<!-- shinki-emu-channel: abi4-preview -->")
+                discover = script["discover"]
+                calls = []
+
+                def verify(owner, package, selected, assets, license_id, preview=False):
+                    self.assertEqual((owner, package), (repo, plugin))
+                    calls.append((preview, selected["tag_name"], assets["windows-x86_64"][2]))
+                    return [dict(platform="windows-x86_64", version=selected["tag_name"])]
+
+                with patch.dict(discover.__globals__, github=lambda *a, **k: [[v4, v3]],
+                                PLATFORMS={"x86_64-pc-windows-msvc": "windows-x86_64"},
+                                MAX_ARCHIVE=100, verified_rows=verify):
+                    discover(root, assignment)
+                    discover(root, assignment, preview=True)
+                    v4["body"] = ""
+                    discover(root, assignment)
+                    self.assertEqual(discover(root, assignment, preview=True), [])
+                self.assertEqual(calls, [(False, old, v3["assets"][0]["name"]),
+                                         (True, "0.2.0-abi4.1", v4["assets"][0]["name"]),
+                                         (False, old, v3["assets"][0]["name"])])
