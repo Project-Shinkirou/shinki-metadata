@@ -18,7 +18,7 @@ The index envelope remains shinki.emu.metadata.index.v1. The cores.json schema
 is shinki.emu.core_repository.v3. Each entry has platform, architecture,
 variant, target, abi_layout and release. The nested release contains the
 original package identity, runtime, tag, repo, URL, size, SHA-256 and ABI.
-The browser variant requires layout 53484b4900040001. Native records carry
+The browser variant requires layout 53484b4900040002. Native records carry
 null for the browser layout. New versions append slots. To roll back, restore
 the reviewed metadata revision and paired portal pin and reverify the original
 immutable assets. No ZIP belongs in this repository.

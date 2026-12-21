@@ -220,7 +220,7 @@ def tagged_commit(repo, tag):
     return obj["sha"]
 
 
-def read_package(repo, commit, plugin, asset, folder):
+def read_package(repo, commit, plugin, asset, folder, *, legacy=False):
     target, version, name, url, size, digest = asset
     path = folder / name
     subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
@@ -236,6 +236,10 @@ def read_package(repo, commit, plugin, asset, folder):
         require(info.file_size <= MAX_MANIFEST, f"{name}: oversized package manifest")
         raw = package.read(info)
     manifest = json.loads(raw)
+    # Route only after authenticating the archive digest. No ABI-v4 data
+    # enters the legacy catalog. The v3 catalog verifies it independently.
+    if legacy and manifest.get("abi") == "shinki.emu.native.c.v4":
+        return None
     receipt = dict(repo=f"{GITHUB}{repo}", commit=commit, plugin_id=plugin, target=target,
                    version=version, manifest_sha256=hashlib.sha256(raw).hexdigest(),
                    archive=dict(name=name, size=size, sha256=digest))
@@ -267,7 +271,9 @@ def verified_rows(repo, plugin, release, assets, license_id):
     for platform, asset in sorted(assets.items()):
         target, version, _, url, size, digest = asset
         with tempfile.TemporaryDirectory(prefix="core-catalog-") as directory:
-            manifest = read_package(repo, commit, plugin, asset, Path(directory))
+            manifest = read_package(repo, commit, plugin, asset, Path(directory), legacy=True)
+        if manifest is None:
+            return []
         require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
                 f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
         row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
@@ -339,6 +345,9 @@ def discover(root, assignment):
     require(len(licenses) == 1, f"{repo}/{tag}: needs a reviewed catalog license")
 
     rows = verified_rows(repo, plugin, release, assets, next(iter(licenses)))
+    if not rows:
+        print(f"{plugin}: {tag} belongs to the ABI-v4 catalog", flush=True)
+        return []
     if plugin == "crysirror-nightly":
         identity = rows[0]["identity"]
         adapter = identity["adapter"]

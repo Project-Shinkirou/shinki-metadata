@@ -4,7 +4,7 @@ import json
 import re
 
 SCHEMA = "shinki.emu.core_repository.v3"
-LAYOUT = "53484b4900040001"
+LAYOUT = "53484b4900040002"
 ABI = "shinki.emu.native.c.v4"
 WEB = {"wasm32-unknown-unknown", "wasm32-unknown-emscripten"}
 

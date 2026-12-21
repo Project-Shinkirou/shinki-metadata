@@ -1,5 +1,8 @@
 """Offline catalog fixture. Does not call the public release verifier."""
+import hashlib
 import json
+import zipfile
+from unittest.mock import Mock, patch
 import runpy
 from pathlib import Path
 import tempfile
@@ -9,6 +12,26 @@ from catalog_v3 import archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_layout2_is_never_ingested_by_the_legacy_verifier(self):
+        read = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))["read_package"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "example.zip"
+            with zipfile.ZipFile(path, "w") as package:
+                package.writestr("core.json", json.dumps({"abi": ABI}))
+            data = path.read_bytes()
+            asset = ("x86_64-pc-windows-msvc", "1.0.0", path.name, "https://example.invalid",
+                     len(data), hashlib.sha256(data).hexdigest())
+            verify = Mock()
+            args = ("org/repo", "a"*40, "fixture", asset, path.parent)
+            with patch.dict(read.__globals__, MAX_MANIFEST=4096, verify_standalone=verify), patch("subprocess.run"):
+                self.assertIsNone(read(*args, legacy=True))
+                verify.assert_not_called()
+                self.assertEqual(read(*args)["abi"], ABI)
+                verify.assert_called_once()
+                path.write_bytes(data + b"x")
+                with self.assertRaisesRegex(ValueError, "digest"):
+                    read(*args, legacy=True)
+
     def test_channel_boundaries(self):
         api = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))
         release = dict(tag_name="1.2.3", immutable=True, published_at="2026", draft=False,
