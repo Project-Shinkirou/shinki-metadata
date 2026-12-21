@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Project-Shinkirou/ShinkiEMU
-          ref: main
+          ref: 8789e795d85f4f0ac260787e45ec350f39ef8cac
           path: .work/shinkiemu
           persist-credentials: false
       - run: rustup show
@@ -154,11 +154,18 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Project-Shinkirou/ShinkiEMU
-          ref: main
+          ref: 8789e795d85f4f0ac260787e45ec350f39ef8cac
           path: .work/shinkiemu
           persist-credentials: false
       - run: rustup show
         working-directory: .work/shinkiemu
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'metadata/core-catalog-refresh-')
+        with:
+          repository: Project-Shinkirou/ShinkiEMU-CoreKit
+          ref: ca6117985e6e0e673e00e8f2fff3c017cdf68318
+          path: .work/corekit
+          persist-credentials: false
       - name: Validate main branch
         if: github.event_name == 'push'
         shell: bash
@@ -196,6 +203,17 @@ jobs:
               printf 'Unexpected release catalog change: %q\n' "$path"
               exit 1
             fi
+            if [[ "$head" == metadata/core-catalog-refresh-* && "$path" == engines/catalog-v3/*.json ]]; then
+              # V3 is append-only. Reverify additions with the trusted main scripts below.
+              test "$head_repo" = "$GH_REPO"
+              [[ "$path" =~ ^engines/catalog-v3/[A-Za-z0-9._-]+/[A-Za-z0-9_-]+/[A-Za-z0-9.+_-]+\.json$ ]]
+              [[ "$path" != *..* ]]
+              test ! -e "$path"
+              test "$(git ls-tree FETCH_HEAD -- "$path" | cut -d ' ' -f 1)" = 100644
+              mkdir -p "$(dirname "$path")"
+              git show "FETCH_HEAD:$path" > "$path"
+              continue
+            fi
             if [[ "$head" == metadata/core-catalog-refresh-* && "$path" != engines/runtime-cores/*.json ]]; then
               printf 'Unexpected runtime catalog change: %q\n' "$path"
               exit 1
@@ -214,6 +232,9 @@ jobs:
             fi
           done < .work/paths.txt
           (cd .work/shinkiemu && cargo xtask metadata validate --root "$root")
+          if [[ "$head" == metadata/core-catalog-refresh-* && -d engines/catalog-v3 ]]; then
+            python3 -B .github/scripts/refresh-core-catalog.py --root . --corekit .work/corekit --stage-v3 "$RUNNER_TEMP/review-v3"
+          fi
           if [[ "$head" == metadata/issue-* ]]; then
             issue=${head#metadata/issue-}
             [[ "$issue" =~ ^[0-9]+$ ]]
