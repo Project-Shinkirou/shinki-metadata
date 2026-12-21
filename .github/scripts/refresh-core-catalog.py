@@ -285,7 +285,7 @@ def main():
     require(assignments, "no producer assignments found")
     if args.stage_v3 or args.refresh_v3:
         from stage_core import WEB_TARGETS
-        from catalog_v3 import stage
+        from catalog_v3 import archived_assets, stage
         if args.stage_v3:
             commit = subprocess.check_output(["git", "-C", args.root, "rev-parse", "HEAD"], text=True).strip()
             stage(args.root, args.stage_v3, commit, PLATFORMS | WEB_TARGETS,
@@ -296,11 +296,13 @@ def main():
             assigned = read_json(assignment)["repo"]
             repo = assigned.removeprefix(GITHUB)
             require(REPO.fullmatch(repo) and assigned == GITHUB + repo, "invalid assignment")
+            history = [read_json(path) for path in (engines / "runtime-cores" / plugin).glob("*/*.json")]
             for page in github(f"repos/{repo}/releases?per_page=100", paginated=True):
                 for release in page:
                     if not (eligible_release(plugin, release) and release.get("immutable") is True):
                         continue
-                    if not assets_for(release, repo, plugin):
+                    candidates = assets_for(release, repo, plugin)
+                    if not candidates or archived_assets(release, candidates, history):
                         continue
                     for row in public_v3(args.root, plugin, assigned, release["tag_name"]):
                         path = engines / "catalog-v3" / plugin / row["platform"] / (row["version"] + ".json")

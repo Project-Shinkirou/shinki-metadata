@@ -4,10 +4,20 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog_v3 import ABI, encode, sha, snapshot, stage
+from catalog_v3 import archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_legacy_receipts_cannot_be_relabelled(self):
+        row = dict(platform="windows-x86_64", abi="shinki.emu.native.c.v3", release_tag="old",
+                   version="1.0.0", runtime=dict(target="x86_64-pc-windows-msvc"), url="old", size=1, sha256="a"*64)
+        assets = {row["platform"]: (row["runtime"]["target"], row["version"], "fixture", "old", 1, row["sha256"])}
+        release = dict(tag_name="old", assets=[])
+        self.assertTrue(archived_assets(release, assets, [row]))
+        with self.assertRaisesRegex(ValueError, "historical asset changed"):
+            archived_assets(release, assets, [dict(row, size=2)])
+        self.assertFalse(archived_assets(release, assets, [dict(row, abi=ABI)]))
+
     def test_mixed_and_rollback(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

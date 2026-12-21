@@ -1,7 +1,6 @@
 """Project the registered releases into a target-aware, append-only catalog."""
 import hashlib
 import json
-from pathlib import Path
 import re
 
 SCHEMA = "shinki.emu.core_repository.v3"
@@ -16,6 +15,25 @@ def encode(obj):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def archived_assets(release, assets, history):
+    """Only an exact historical match may be skipped before ABI-v4 verification."""
+    if any(a["name"].endswith("-web-wasm32.zip") for a in release["assets"]):
+        return False
+    archived = {r["platform"]: r for r in history
+                if r["abi"] == "shinki.emu.native.c.v3" and r["release_tag"] == release["tag_name"]}
+    if not archived:
+        return False
+    if archived.keys() != assets.keys():
+        raise ValueError("historical release target set changed")
+    for platform, row in archived.items():
+        target, version, _, url, size, digest = assets[platform]
+        if (target, version, url, size, digest) != (
+            row["runtime"]["target"], row["version"], row["url"], row["size"], row["sha256"]
+        ):
+            raise ValueError("historical asset changed")
+    return True
 
 
 def record(row):
@@ -56,6 +74,8 @@ def stage(root, output, commit, platforms, verify_release):
         row = json.loads(path.read_bytes())
         plugin, platform, version = path.parent.parent.name, path.parent.name, path.stem
         assigned = json.loads((engines / "producers" / (plugin + ".json")).read_bytes())["repo"]
+        # Reject misplaced ABI-v3 records before any network access or mirror write.
+        record(row)
         target = row["runtime"]["target"]
         if (plugin, platform, version, assigned, platforms[target]) != (
             row["plugin_id"], row["platform"], row["version"], row["repo"], platform
