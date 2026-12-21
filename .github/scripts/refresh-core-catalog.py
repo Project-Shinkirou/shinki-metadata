@@ -63,7 +63,7 @@ def has_web(release):
 
 
 def stable_v3(plugin, release):
-    return (release.get("immutable") is True and not release["prerelease"]
+    return (not release["prerelease"]
             and "<!-- shinki-emu-channel: abi4-preview -->" not in (release.get("body") or "")
             and eligible_release(plugin, release))
 
@@ -101,6 +101,15 @@ def assets_for(release, repo, plugin, web_target=None):
 
 def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
     tag = release["tag_name"]
+    def ids(record):
+        selected = {asset[2] for asset in assets.values()}
+        pairs = [(a["name"], a.get("id")) for a in record["assets"] if a["name"] in selected]
+        values = [i for _, i in pairs]
+        require(type(record.get("id")) is int and record["id"] > 0 and
+                all(type(i) is int and i > 0 for i in values) and
+                len(set(values)) == len(pairs) == len(selected), "invalid release or asset IDs")
+        return sorted(pairs)
+    original_ids = ids(release)
     commit = tagged_commit(repo, tag)
     require(f"{GITHUB}{repo}/tree/{commit}" in (release["body"] or ""),
             f"{repo}/{tag}: release does not identify the tagged producer commit")
@@ -131,6 +140,7 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
             f"{repo}/{tag}: package identities differ across targets")
     current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
     require(stable_v3(plugin, current)
+            and current["tag_name"] == tag and ids(current) == original_ids
             and current["id"] == release["id"] and current["prerelease"] == release["prerelease"]
             and assets_for(current, repo, plugin, web_target) == assets and tagged_commit(repo, tag) == commit,
             f"{repo}/{tag}: release changed during verification")
@@ -142,8 +152,8 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
     repo = assigned.removeprefix(GITHUB)
     require(REPO.fullmatch(repo) and assigned == GITHUB + repo and safe_component(tag), "invalid source")
     release = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
-    require(release.get("immutable") is True and release["tag_name"] == tag and
-            stable_v3(plugin, release), "expected immutable public release")
+    require(release["tag_name"] == tag and
+            stable_v3(plugin, release), "expected published stable release")
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}

@@ -7,7 +7,7 @@ either wasm32-unknown-unknown or wasm32-unknown-emscripten. The Runner submits
 a standalone ZIP and receipt to the same tagged release job as native targets.
 
 Run the existing refresh-core-catalog.py with --refresh-v3, --root and
---corekit on the reviewed revisions. Only immutable published Releases may
+--corekit on the reviewed revisions. Only verified published stable Releases may
 supply entries under engines/catalog-v3/<plugin>/<platform>/<version>.json.
 Never promote an Actions archive. The --stage-v3 output directory contains the
 core index, content-addressed Web mirrors and reviewed browser reports. The
@@ -21,7 +21,7 @@ original package identity, runtime, tag, repo, URL, size, SHA-256 and ABI.
 The browser variant requires layout 53484b4900040002. Native records carry
 null for the browser layout. New versions append slots. To roll back, restore
 the reviewed metadata revision and paired portal pin and reverify the original
-immutable assets. No ZIP belongs in this repository.
+assets by digest. The GitHub immutable flag is optional. Recheck release and asset IDs, tag, source commit, length and SHA-256 before staging. No ZIP belongs in this repository.
 
 Web compatibility uses the v5 report form with web, wasm32 and browser. The
 notes field contains JSON with kind authorized-work, target, browser,

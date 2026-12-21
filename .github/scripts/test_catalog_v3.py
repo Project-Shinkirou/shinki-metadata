@@ -38,9 +38,42 @@ class Catalog(unittest.TestCase):
                        prerelease=False, body="", assets=[dict(name="fixture-web-wasm32.zip")])
         self.assertEqual(api["assets_for"](release, "repo", "fixture"), {})
         self.assertTrue(api["stable_v3"]("fixture", release))
+        self.assertTrue(api["stable_v3"]("fixture", release | dict(immutable=False)))
         for change in (dict(body="<!-- shinki-emu-channel: abi4-preview -->"), dict(draft=True),
-                       dict(prerelease=True), dict(immutable=False), dict(published_at=None)):
+                       dict(prerelease=True), dict(published_at=None)):
             self.assertFalse(api["stable_v3"]("shinki.emu.cmvs", release | change))
+
+    def test_mutable_release_reread(self):
+        import base64
+        api = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))
+        verify = api["verified_v3_rows"]
+        repo = "Project-Shinkirou/fixture"
+        tag = "1.0.0"
+        commit = "a" * 40
+        target, platform = "x86_64-pc-windows-msvc", "windows-x86_64"
+        verify.__globals__.update(PLATFORMS={target: platform}, MAX_ARCHIVE=1024)
+        name = f"shinki-emu-core-fixture-{tag}-{platform}.zip"
+        url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
+        asset = dict(id=2, name=name, state="uploaded", browser_download_url=url,
+                     size=10, digest="sha256:" + "b"*64)
+        release = dict(id=1, immutable=False, tag_name=tag, published_at="2026",
+                       draft=False, prerelease=False, assets=[asset],
+                       body=f"https://github.com/{repo}/tree/{commit}")
+        assets = api["assets_for"](release, repo, "fixture")
+        self.assertEqual(len(assets), 1)
+        def run(current):
+            with patch.dict(verify.__globals__, tagged_commit=lambda *_: commit,
+                            github=Mock(side_effect=[dict(content=base64.b64encode(b"{}")), current]),
+                            runtime_for_target=lambda *_: {}, SCHEMA_V2="fixture",
+                            read_package=lambda *_: dict(abi=ABI, schema="fixture", runtime={})):
+                return verify(repo, "fixture", release, assets, "MIT")
+        self.assertEqual(run(release)[0]["sha256"], "b"*64)
+        for change in (dict(id=9), dict(draft=True), dict(tag_name="different"),
+                       dict(assets=[asset | dict(id=9)]),
+                       dict(assets=[asset | dict(digest="sha256:"+"c"*64)]),
+                       dict(assets=[asset | dict(browser_download_url="wrong")])):
+            with self.assertRaises(ValueError):
+                run(release | change)
 
     def test_legacy_receipts_cannot_be_relabelled(self):
         row = dict(platform="windows-x86_64", abi="shinki.emu.native.c.v3", release_tag="old",
