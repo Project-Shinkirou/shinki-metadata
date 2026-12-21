@@ -51,7 +51,7 @@ body:
     id: platform
     attributes:
       label: Platform
-      description: "Target OS: windows | linux | macos | android | ios | ohos (auto-filled by Manager) / 测试操作系统（Manager 自动填充） / テスト対象 OS（Manager が自動入力）"
+      description: "Target OS: windows | linux | macos | android | ios | ohos | web (auto-filled by Manager) / 测试操作系统（Manager 自动填充） / テスト対象 OS（Manager が自動入力）"
       placeholder: "windows"
     validations:
       required: true
@@ -59,7 +59,7 @@ body:
     id: architecture
     attributes:
       label: Architecture
-      description: "CPU architecture: x86_64 | aarch64 (auto-filled by Manager) / CPU 架构（Manager 自动填充） / CPU アーキテクチャ（Manager が自動入力）"
+      description: "CPU architecture: x86_64 | aarch64 | wasm32 (auto-filled by Manager) / CPU 架构（Manager 自动填充） / CPU アーキテクチャ（Manager が自動入力）"
       placeholder: "x86_64"
     validations:
       required: true
@@ -67,7 +67,7 @@ body:
     id: variant
     attributes:
       label: Variant
-      description: "Build variant: desktop | device | simulator (auto-filled by Manager) / 变体（PC 为 desktop，移动端为 device 或 simulator，Manager 自动填充） / バリアント（Manager が自動入力）"
+      description: "Build variant: desktop | device | simulator | browser (auto-filled by Manager) / 变体（PC 为 desktop，移动端为 device 或 simulator，Manager 自动填充） / バリアント（Manager が自動入力）"
       placeholder: "desktop"
     validations:
       required: true
@@ -88,7 +88,9 @@ body:
     id: notes
     attributes:
       label: Notes / reproduction
-      description: "Briefly describe what you tested (title, gameplay, video/audio, save/load, issues observed) / 简述测试范围（标题、剧情推进、音画/视频、存读档及发现的问题） / テスト範囲と確認した挙動を簡潔に記入"
       placeholder: "Booted to title screen, played through prologue, video playback and save/load worked smoothly."
+      description: |
+        Web only, verified authorized works (no fixtures): {"kind":"authorized-work","browser":"Chrome 145","isolation":"COOP+COEP","target":"wasm32-unknown-unknown","evidence":"test details"}
+        Briefly describe what you tested (title, gameplay, video/audio, save/load, issues observed) / 简述测试范围（标题、剧情推进、音画/视频、存读档及发现的问题） / テスト範囲と確認した挙動を簡潔に記入
     validations:
       required: true

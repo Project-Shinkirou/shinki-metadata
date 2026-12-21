@@ -1,0 +1,59 @@
+"""Offline catalog fixture. Does not call the public release verifier."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from catalog_v3 import ABI, encode, sha, snapshot, stage
+
+
+class Catalog(unittest.TestCase):
+    def test_mixed_and_rollback(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            plugin = "example"
+            repo = "https://github.com/Project-Shinkirou/example"
+            registry = root / "engines/producers"
+            registry.mkdir(parents=True)
+            (registry / "example.json").write_bytes(encode(dict(repo=repo)))
+            old = root / "v2.json"
+            old.write_bytes(b"legacy")
+            platforms = {"x86_64-pc-windows-msvc": "windows-x86_64", "wasm32-unknown-emscripten": "web-wasm32"}
+            out = root / "v3"
+            history = {}
+            def build(version):
+                rows = []
+                history[version] = rows
+                for target, platform in platforms.items():
+                    row = dict(plugin_id=plugin, repo=repo, version=version, release_tag=version,
+                               platform=platform, abi=ABI, runtime=dict(target=target))
+                    path = root / "engines/catalog-v3" / plugin / platform / (version + ".json")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(encode(row))
+                    rows.append(row)
+                stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+                data, index = [(out / name).read_bytes() for name in ("cores.json", "index.json")]
+                self.assertEqual(sha(data), json.loads(index)["files"][0]["sha256"])
+                return data, index
+            data, index = build("1.0.0")
+            self.assertEqual(len(json.loads(build("2.0.0")[0])["entries"]), 4)
+            rollback = out / "snapshots" / sha(index)
+            self.assertEqual((rollback / "cores.json").read_bytes(), data)
+            self.assertEqual((rollback / "index.json").read_bytes(), index)
+            self.assertEqual(old.read_bytes(), b"legacy")
+            with self.assertRaises(ValueError):
+                stage(root, out, "1" * 40, platforms, lambda *args: [])
+            report = root / "compatibility/entries/v1/r1/example/web-wasm32-browser.json"
+            report.parent.mkdir(parents=True)
+            report.write_bytes(encode(dict(platform="web", notes=json.dumps(dict(kind="synthetic")))))
+            with self.assertRaisesRegex(ValueError, "work evidence"):
+                stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+            with self.assertRaises(ValueError):
+                snapshot(history["1.0.0"] * 2, "1" * 40)
+            history["1.0.0"][0]["abi"] = "legacy"
+            with self.assertRaises(ValueError):
+                snapshot(history["1.0.0"], "1" * 40)
+
+
+if __name__ == "__main__":
+    unittest.main()

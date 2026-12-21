@@ -4,7 +4,7 @@
       "additionalProperties": false,
       "properties": {
         "architecture": {
-          "pattern": "^(x86_64|aarch64)$",
+          "pattern": "^(x86_64|aarch64|wasm32)$",
           "type": "string"
         },
         "emulator": {
@@ -43,7 +43,7 @@
           ]
         },
         "platform": {
-          "pattern": "^(windows|linux|macos|android|ios|ohos)$",
+          "pattern": "^(windows|linux|macos|android|ios|ohos|web)$",
           "type": "string"
         },
         "release_id": {
@@ -59,7 +59,7 @@
           "type": "integer"
         },
         "variant": {
-          "pattern": "^(desktop|device|simulator)$",
+          "pattern": "^(desktop|device|simulator|browser)$",
           "type": "string"
         },
         "vn_id": {

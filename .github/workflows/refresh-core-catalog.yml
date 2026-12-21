@@ -37,6 +37,13 @@ jobs:
         with:
           repository: Project-Shinkirou/ShinkiEMU-CoreKit
           ref: a496a3a2f99cd6d396c98daabd473e347ce0f407
+          path: .work/legacy-corekit
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        if: steps.queue.outputs.pending == 'false'
+        with:
+          repository: Project-Shinkirou/ShinkiEMU-CoreKit
+          ref: e77ffe0f778d60777cb76a5b8117395c64909a63
           path: .work/corekit
           persist-credentials: false
       - name: Detect and verify published core packages
@@ -45,8 +52,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 .github/scripts/refresh-core-catalog.py --root . --corekit .work/corekit
+          python3 .github/scripts/refresh-core-catalog.py --root . --corekit .work/legacy-corekit
+          python3 -B .github/scripts/refresh-core-catalog.py --root . --corekit .work/corekit --refresh-v3
           git add -- engines/runtime-cores/
+          if test -d engines/catalog-v3; then
+            python3 -B .github/scripts/refresh-core-catalog.py --root . --corekit .work/corekit --stage-v3 "$RUNNER_TEMP/catalog-v3"
+            git add -- engines/catalog-v3/
+          fi
           if ! git diff --cached --quiet; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
