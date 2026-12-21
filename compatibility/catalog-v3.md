@@ -29,3 +29,5 @@ isolation and evidence. Reviewers must check authorization and evidence at
 the referenced issue. A declaration alone cannot establish authorization.
 Synthetic lifecycle results stay in test logs. Run python3 -B
 .github/scripts/test_catalog_v3.py for offline selection and rollback tests.
+
+During discovery, exact ABI v3 archive records from both earlier catalogs are excluded. For unmatched native releases, verify the GitHub size and digest before reading the ABI. Only an entirely ABI v3 release can be skipped. Mixed or unknown ABIs fail verification. This classification never admits a package.

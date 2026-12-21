@@ -201,12 +201,15 @@ def main_v3():
         repo = assigned.removeprefix(GITHUB)
         require(REPO.fullmatch(repo) and assigned == GITHUB + repo, "invalid assignment")
         history = [read_json(path) for path in (engines / "runtime-cores" / plugin).glob("*/*.json")]
+        previous = [read_json(path) for path in (engines / "cores" / plugin).glob("*/*.json")]
         for page in github(f"repos/{repo}/releases?per_page=100", paginated=True):
             for release in page:
                 if not stable_v3(plugin, release):
                     continue
                 candidates = assets_for(release, repo, plugin)
-                if not has_web(release) and (not candidates or archived_assets(release, candidates, history)):
+                if not has_web(release) and (not candidates or archived_assets(release, candidates, history)
+                                              or archived_assets(release, candidates, previous, pre_runtime=True)
+                                              or legacy_only(candidates)):
                     continue
                 for row in public_v3(args.root, plugin, assigned, release["tag_name"]):
                     path = engines / "catalog-v3" / plugin / row["platform"] / (row["version"] + ".json")
@@ -230,7 +233,18 @@ def tagged_commit(repo, tag):
     return obj["sha"]
 
 
-def read_package(repo, commit, plugin, asset, folder, *, legacy=False):
+def legacy_only(assets):
+    """Discovery only. Authenticate every archive before ignoring an unindexed v3 release."""
+    for index, asset in enumerate(assets.values()):
+        with tempfile.TemporaryDirectory(prefix="catalog-abi-") as tmp:
+            _, manifest = download_manifest(asset, Path(tmp))
+        if index == 0 and manifest.get("abi") == "shinki.emu.native.c.v4":
+            return False  # Public verification still checks every target and the source.
+        require(manifest.get("abi") == "shinki.emu.native.c.v3", "unknown or mixed release ABI")
+    return True
+
+
+def download_manifest(asset, folder):
     target, version, name, url, size, digest = asset
     path = folder / name
     subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
@@ -245,7 +259,12 @@ def read_package(repo, commit, plugin, asset, folder, *, legacy=False):
         info = package.getinfo("core.json")
         require(info.file_size <= MAX_MANIFEST, f"{name}: oversized package manifest")
         raw = package.read(info)
-    manifest = json.loads(raw)
+    return raw, json.loads(raw)
+
+
+def read_package(repo, commit, plugin, asset, folder, *, legacy=False):
+    target, version, name, url, size, digest = asset
+    raw, manifest = download_manifest(asset, folder)
     # Route only after authenticating the archive digest. No ABI-v4 data
     # enters the legacy catalog. The v3 catalog verifies it independently.
     if legacy and manifest.get("abi") == "shinki.emu.native.c.v4":

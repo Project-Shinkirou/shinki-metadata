@@ -85,6 +85,26 @@ class Catalog(unittest.TestCase):
             archived_assets(release, assets, [dict(row, size=2)])
         self.assertFalse(archived_assets(release, assets, [dict(row, abi=ABI)]))
 
+    def test_pre_runtime_archives_and_unindexed_releases(self):
+        old = "shinki.emu.native.c.v3"
+        row = dict(platform="windows-x86_64", abi=old, release_tag="old",
+                   version="1.0.0", url="old", size=1, sha256="a"*64)
+        assets = {row["platform"]: ("x86_64-pc-windows-msvc", row["version"], "fixture",
+                                     "old", 1, row["sha256"])}
+        release = dict(tag_name="old", assets=[])
+        self.assertTrue(archived_assets(release, assets, [row], pre_runtime=True))
+        with self.assertRaisesRegex(ValueError, "historical asset changed"):
+            archived_assets(release, assets, [dict(row, sha256="b"*64)], pre_runtime=True)
+        legacy = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))["legacy_only"]
+        def classify(*abis):
+            with patch.dict(legacy.__globals__, download_manifest=Mock(
+                    side_effect=[(b"", dict(abi=abi)) for abi in abis])):
+                return legacy(dict(enumerate(abis)))
+        self.assertTrue(classify(old, old))
+        self.assertFalse(classify(ABI))
+        with self.assertRaisesRegex(ValueError, "unknown or mixed"):
+            classify(old, ABI)
+
     def test_mixed_and_rollback(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

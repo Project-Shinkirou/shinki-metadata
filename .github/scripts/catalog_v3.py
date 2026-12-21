@@ -17,7 +17,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def archived_assets(release, assets, history):
+def archived_assets(release, assets, history, *, pre_runtime=False):
     """Only an exact historical match may be skipped before ABI-v4 verification."""
     if any(a["name"].endswith("-web-wasm32.zip") for a in release["assets"]):
         return False
@@ -30,7 +30,8 @@ def archived_assets(release, assets, history):
     for platform, row in archived.items():
         target, version, _, url, size, digest = assets[platform]
         if (target, version, url, size, digest) != (
-            row["runtime"]["target"], row["version"], row["url"], row["size"], row["sha256"]
+            target if pre_runtime and "runtime" not in row else row["runtime"]["target"],
+            row["version"], row["url"], row["size"], row["sha256"]
         ):
             raise ValueError("historical asset changed")
     return True
