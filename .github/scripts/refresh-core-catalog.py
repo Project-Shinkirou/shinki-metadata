@@ -58,7 +58,19 @@ def safe_component(value):
     return TOKEN.fullmatch(value) and ".." not in value and not value.endswith(".")
 
 
+def has_web(release):
+    return any(a["name"].endswith("-web-wasm32.zip") for a in release["assets"])
+
+
+def stable_v3(plugin, release):
+    return (release.get("immutable") is True and not release["prerelease"]
+            and "<!-- shinki-emu-channel: abi4-preview -->" not in (release.get("body") or "")
+            and eligible_release(plugin, release))
+
+
 def assets_for(release, repo, plugin, web_target=None):
+    if web_target is None and has_web(release):
+        return {}  # Never import the native subset of a joint release into v2.
     tag = release["tag_name"]
     slug = plugin.lower().replace(".", "-").replace("_", "-")
     assets = {}
@@ -85,6 +97,116 @@ def assets_for(release, repo, plugin, web_target=None):
     require(len({asset[1] for asset in assets.values()}) <= 1,
             f"{repo}/{tag}: package versions differ across targets")
     return assets
+
+
+def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
+    tag = release["tag_name"]
+    commit = tagged_commit(repo, tag)
+    require(f"{GITHUB}{repo}/tree/{commit}" in (release["body"] or ""),
+            f"{repo}/{tag}: release does not identify the tagged producer commit")
+    blob = github(f"repos/{repo}/contents/.shinki/runtime.json?ref={commit}")
+    defined = json.loads(base64.b64decode(blob["content"]))
+    rows = []
+    for platform, asset in sorted(assets.items()):
+        target, version, _, url, size, digest = asset
+        with tempfile.TemporaryDirectory(prefix="core-catalog-") as directory:
+            manifest = read_package(repo, commit, plugin, asset, Path(directory))
+            if mirror is not None and target == web_target:
+                mirror.mkdir(parents=True, exist_ok=True)
+                dest = mirror / (digest + ".zip")
+                if dest.exists():
+                    require(hashlib.sha256(dest.read_bytes()).hexdigest() == digest, "mirror collision")
+                else:
+                    dest.write_bytes((Path(directory) / asset[2]).read_bytes())
+        require(manifest["abi"] == "shinki.emu.native.c.v4", "expected ABI v4 release")
+        require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
+                f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
+        row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
+                   url=url, size=size, sha256=digest, license=license_id, release_tag=tag,
+                   runtime=manifest["runtime"], repo=f"{GITHUB}{repo}")
+        if "identity" in manifest:
+            row["identity"] = manifest["identity"]
+        rows.append(row)
+    require(all(row.get("identity") == rows[0].get("identity") for row in rows),
+            f"{repo}/{tag}: package identities differ across targets")
+    current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+    require(stable_v3(plugin, current)
+            and current["id"] == release["id"] and current["prerelease"] == release["prerelease"]
+            and assets_for(current, repo, plugin, web_target) == assets and tagged_commit(repo, tag) == commit,
+            f"{repo}/{tag}: release changed during verification")
+    return rows
+
+
+def public_v3(root, plugin, assigned, tag, mirror=None):
+    from stage_core import WEB_TARGETS
+    repo = assigned.removeprefix(GITHUB)
+    require(REPO.fullmatch(repo) and assigned == GITHUB + repo and safe_component(tag), "invalid source")
+    release = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+    require(release.get("immutable") is True and release["tag_name"] == tag and
+            stable_v3(plugin, release), "expected immutable public release")
+    engines = root / "engines"
+    licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
+                for path in (engines / base / plugin).glob("*/*.json")}
+    require(len(licenses) == 1, "reviewed license required")
+    web = None
+    if has_web(release):
+        commit = tagged_commit(repo, tag)
+        blob = github(f"repos/{repo}/contents/.shinki/web-target.json?ref={commit}")
+        web = json.loads(base64.b64decode(blob["content"]))["target"]
+        require(web in WEB_TARGETS, "unsupported Web target")
+    assets = assets_for(release, repo, plugin, web)
+    require(assets and (web is None or "web-wasm32" in assets), "missing release assets")
+    require(all(asset[1] == tag for asset in assets.values()) or not plugin.startswith("shinki.emu."),
+            "product version differs from release tag")
+    return verified_v3_rows(repo, plugin, release, assets, next(iter(licenses)), web, mirror)
+
+
+def main_v3():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True, help="shinki-metadata checkout")
+    parser.add_argument("--corekit", type=Path, required=True, help="trusted pinned CoreKit checkout")
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--stage-v3", type=Path)
+    modes.add_argument("--refresh-v3", action="store_true")
+    args = parser.parse_args()
+    sys.path.insert(0, str(args.corekit.resolve() / "tools" / "core-ci"))
+    global MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS, SCHEMA_V2, verify_standalone
+    from stage_core import MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS
+    from core_runtime import SCHEMA_V2
+    from verify_core_asset import verify_standalone
+
+    engines = args.root / "engines"
+    assignments = sorted((engines / "producers").glob("*.json"))
+    require(assignments, "no producer assignments found")
+    from stage_core import WEB_TARGETS
+    from catalog_v3 import archived_assets, stage
+    if args.stage_v3:
+        commit = subprocess.check_output(["git", "-C", args.root, "rev-parse", "HEAD"], text=True).strip()
+        stage(args.root, args.stage_v3, commit, PLATFORMS | WEB_TARGETS,
+              partial(public_v3, args.root, mirror=args.stage_v3 / "assets"))
+        return
+    for assignment in assignments:
+        plugin = assignment.stem
+        assigned = read_json(assignment)["repo"]
+        repo = assigned.removeprefix(GITHUB)
+        require(REPO.fullmatch(repo) and assigned == GITHUB + repo, "invalid assignment")
+        history = [read_json(path) for path in (engines / "runtime-cores" / plugin).glob("*/*.json")]
+        for page in github(f"repos/{repo}/releases?per_page=100", paginated=True):
+            for release in page:
+                if not stable_v3(plugin, release):
+                    continue
+                candidates = assets_for(release, repo, plugin)
+                if not has_web(release) and (not candidates or archived_assets(release, candidates, history)):
+                    continue
+                for row in public_v3(args.root, plugin, assigned, release["tag_name"]):
+                    path = engines / "catalog-v3" / plugin / row["platform"] / (row["version"] + ".json")
+                    path.parent.mkdir(exist_ok=True, parents=True)
+                    if path.exists():
+                        require(read_json(path) == row, "published slot changed")
+                    else:
+                        with path.open("x", encoding="utf-8") as stream:
+                            json.dump(row, stream, indent=2)
+    return
 
 
 def tagged_commit(repo, tag):
@@ -134,7 +256,7 @@ def runtime_for_target(spec, target):
     return {**spec, "target": target, "android_context": context}
 
 
-def verified_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
+def verified_rows(repo, plugin, release, assets, license_id):
     tag = release["tag_name"]
     commit = tagged_commit(repo, tag)
     require(f"{GITHUB}{repo}/tree/{commit}" in (release["body"] or ""),
@@ -146,13 +268,6 @@ def verified_rows(repo, plugin, release, assets, license_id, web_target=None, mi
         target, version, _, url, size, digest = asset
         with tempfile.TemporaryDirectory(prefix="core-catalog-") as directory:
             manifest = read_package(repo, commit, plugin, asset, Path(directory))
-            if mirror is not None and target == web_target:
-                mirror.mkdir(parents=True, exist_ok=True)
-                dest = mirror / (digest + ".zip")
-                if dest.exists():
-                    require(hashlib.sha256(dest.read_bytes()).hexdigest() == digest, "mirror collision")
-                else:
-                    dest.write_bytes((Path(directory) / asset[2]).read_bytes())
         require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
                 f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
         row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
@@ -166,7 +281,7 @@ def verified_rows(repo, plugin, release, assets, license_id, web_target=None, mi
     current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
     require(not current["draft"] and current["published_at"]
             and current["id"] == release["id"] and current["prerelease"] == release["prerelease"]
-            and assets_for(current, repo, plugin, web_target) == assets and tagged_commit(repo, tag) == commit,
+            and assets_for(current, repo, plugin) == assets and tagged_commit(repo, tag) == commit,
             f"{repo}/{tag}: release changed during verification")
     return rows
 
@@ -196,9 +311,6 @@ def discover(root, assignment):
     published = (release for page in pages for release in page
                  if eligible_release(plugin, release))
     for release in sorted(published, key=lambda item: (item["published_at"], item["id"]), reverse=True):
-        # A joint release is owned by v3. Never feed its native subset to v2.
-        if any(a["name"].endswith("-web-wasm32.zip") for a in release["assets"]):
-            continue
         assets = assets_for(release, repo, plugin)
         if assets:
             break
@@ -243,36 +355,10 @@ def discover(root, assignment):
     return [row for row in rows if (row["platform"], row["version"]) not in existing]
 
 
-def public_v3(root, plugin, assigned, tag, mirror=None):
-    from stage_core import WEB_TARGETS
-    repo = assigned.removeprefix(GITHUB)
-    require(REPO.fullmatch(repo) and assigned == GITHUB + repo and safe_component(tag), "invalid source")
-    release = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
-    require(release.get("immutable") is True and release["tag_name"] == tag and
-            eligible_release(plugin, release), "expected immutable public release")
-    engines = root / "engines"
-    licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
-                for path in (engines / base / plugin).glob("*/*.json")}
-    require(len(licenses) == 1, "reviewed license required")
-    web = None
-    if any(a["name"].endswith("-web-wasm32.zip") for a in release["assets"]):
-        commit = tagged_commit(repo, tag)
-        blob = github(f"repos/{repo}/contents/.shinki/web-target.json?ref={commit}")
-        web = json.loads(base64.b64decode(blob["content"]))["target"]
-        require(web in WEB_TARGETS, "unsupported Web target")
-    assets = assets_for(release, repo, plugin, web)
-    require(assets and (web is None or "web-wasm32" in assets), "missing release assets")
-    require(all(asset[1] == tag for asset in assets.values()) or not plugin.startswith("shinki.emu."),
-            "product version differs from release tag")
-    return verified_rows(repo, plugin, release, assets, next(iter(licenses)), web, mirror)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True, help="shinki-metadata checkout")
     parser.add_argument("--corekit", type=Path, required=True, help="trusted pinned CoreKit checkout")
-    parser.add_argument("--stage-v3", type=Path)
-    parser.add_argument("--refresh-v3", action="store_true")
     args = parser.parse_args()
     sys.path.insert(0, str(args.corekit.resolve() / "tools" / "core-ci"))
     global MAX_ARCHIVE, MAX_MANIFEST, PLATFORMS, SCHEMA_V2, verify_standalone
@@ -283,36 +369,6 @@ def main():
     engines = args.root / "engines"
     assignments = sorted((engines / "producers").glob("*.json"))
     require(assignments, "no producer assignments found")
-    if args.stage_v3 or args.refresh_v3:
-        from stage_core import WEB_TARGETS
-        from catalog_v3 import archived_assets, stage
-        if args.stage_v3:
-            commit = subprocess.check_output(["git", "-C", args.root, "rev-parse", "HEAD"], text=True).strip()
-            stage(args.root, args.stage_v3, commit, PLATFORMS | WEB_TARGETS,
-                  partial(public_v3, args.root, mirror=args.stage_v3 / "assets"))
-            return
-        for assignment in assignments:
-            plugin = assignment.stem
-            assigned = read_json(assignment)["repo"]
-            repo = assigned.removeprefix(GITHUB)
-            require(REPO.fullmatch(repo) and assigned == GITHUB + repo, "invalid assignment")
-            history = [read_json(path) for path in (engines / "runtime-cores" / plugin).glob("*/*.json")]
-            for page in github(f"repos/{repo}/releases?per_page=100", paginated=True):
-                for release in page:
-                    if not (eligible_release(plugin, release) and release.get("immutable") is True):
-                        continue
-                    candidates = assets_for(release, repo, plugin)
-                    if not candidates or archived_assets(release, candidates, history):
-                        continue
-                    for row in public_v3(args.root, plugin, assigned, release["tag_name"]):
-                        path = engines / "catalog-v3" / plugin / row["platform"] / (row["version"] + ".json")
-                        path.parent.mkdir(exist_ok=True, parents=True)
-                        if path.exists():
-                            require(read_json(path) == row, "published slot changed")
-                        else:
-                            with path.open("x", encoding="utf-8") as stream:
-                                json.dump(row, stream, indent=2)
-        return
     with ThreadPoolExecutor(max_workers=4) as workers:
         rows = [row for found in workers.map(partial(discover, engines), assignments) for row in found]
     for row in rows:
@@ -325,4 +381,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if any(arg.split("=")[0] in {"--stage-v3", "--refresh-v3"} for arg in sys.argv[1:]):
+        main_v3()
+    else:
+        main()

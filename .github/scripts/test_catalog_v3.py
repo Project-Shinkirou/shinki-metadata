@@ -1,5 +1,6 @@
 """Offline catalog fixture. Does not call the public release verifier."""
 import json
+import runpy
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,6 +9,16 @@ from catalog_v3 import archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_channel_boundaries(self):
+        api = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))
+        release = dict(tag_name="1.2.3", immutable=True, published_at="2026", draft=False,
+                       prerelease=False, body="", assets=[dict(name="fixture-web-wasm32.zip")])
+        self.assertEqual(api["assets_for"](release, "repo", "fixture"), {})
+        self.assertTrue(api["stable_v3"]("fixture", release))
+        for change in (dict(body="<!-- shinki-emu-channel: abi4-preview -->"), dict(draft=True),
+                       dict(prerelease=True), dict(immutable=False), dict(published_at=None)):
+            self.assertFalse(api["stable_v3"]("shinki.emu.cmvs", release | change))
+
     def test_legacy_receipts_cannot_be_relabelled(self):
         row = dict(platform="windows-x86_64", abi="shinki.emu.native.c.v3", release_tag="old",
                    version="1.0.0", runtime=dict(target="x86_64-pc-windows-msvc"), url="old", size=1, sha256="a"*64)
