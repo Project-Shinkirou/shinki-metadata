@@ -120,16 +120,16 @@ def verify_cmvs_allocation(repo, plugin, tag, commit, identity):
             }, "incorrect cmvs-rs fork snapshot allocation")
 
 
-ARTEMIS_TAG = "snapshot-eead53799b3a-shinki-16"
+ARTEMIS_TAG = "snapshot-eead53799b3a-shinki-17"
 ARTEMIS_SOURCE = "eead53799b3add392d8acd7a6f15a26e59147330"
-ARTEMIS_ADAPTER = "6e41f4c7bc3c0e31c0f9ee84635242e2b26c44e3"
+ARTEMIS_ADAPTER = "662ba51a248079b46b9175d4debf8cacd1781c30"
 
 
 def verify_artemis_allocation(repo, plugin, tag, commit, identity):
     # Other producers retain their own release policies. This allocation cannot be borrowed.
     if tag != ARTEMIS_TAG and commit != ARTEMIS_ADAPTER and not (
             plugin == "art3m1s-core" and identity and
-            (identity.get("release_sequence") == 16 or
+            (identity.get("release_sequence") == 17 or
              identity.get("upstream", {}).get("commit") == ARTEMIS_SOURCE)):
         return
     require(repo == "Project-Shinkirou/art3m1s-core" and plugin == "art3m1s-core"
@@ -137,7 +137,7 @@ def verify_artemis_allocation(repo, plugin, tag, commit, identity):
                 "upstream": dict(repo=GITHUB + "Alphaly2K/art3m1s-core", ref_kind="branch",
                                  ref_name="master", commit=ARTEMIS_SOURCE),
                 "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=ARTEMIS_ADAPTER),
-                "release_sequence": 16,
+                "release_sequence": 17,
             }, "incorrect art3m1s-core fork snapshot allocation")
 
 

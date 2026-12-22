@@ -11,12 +11,12 @@ class Allocation(unittest.TestCase):
         tag, commit = m["ARTEMIS_TAG"], m["ARTEMIS_ADAPTER"]
         src = dict(repo="https://github.com/Alphaly2K/art3m1s-core", ref_kind="branch",
                    ref_name="master", commit=m["ARTEMIS_SOURCE"])
-        identity = dict(upstream=src, release_sequence=16,
+        identity = dict(upstream=src, release_sequence=17,
                         adapter=dict(repo="https://github.com/" + repo, branch="shinki", commit=commit))
         check(repo, "art3m1s-core", tag, commit, identity)
         for owner, name, ref, sha, record in [
             ("Project-Shinkirou/other", "other", tag, commit, identity),
-            (repo, "art3m1s-core", "0.4.0-fix.1-shinki-16", commit, identity),
+            (repo, "art3m1s-core", "0.4.0-fix.1-shinki-17", commit, identity),
             (repo, "art3m1s-core", tag, "0"*40, identity),
             (repo, "art3m1s-core", tag, commit, None),
             (repo, "art3m1s-core", tag, commit, dict(identity, upstream=dict(src, commit="0"*40))),
