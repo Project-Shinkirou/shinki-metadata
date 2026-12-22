@@ -99,16 +99,16 @@ def assets_for(release, repo, plugin, web_target=None):
     return assets
 
 
-CMVS_TAG = "snapshot-7887d98425ad-shinki-5"
+CMVS_TAG = "snapshot-7887d98425ad-shinki-6"
 CMVS_SOURCE = "7887d98425ad15e22f993111d293fbc7a41ab54c"
-CMVS_ADAPTER = "b6b8e76a154f2e4d1681eef6d98732e6d7f9b599"
+CMVS_ADAPTER = "fa6cc348112cb7ab89fd393dc8c8b3cabf008f6d"
 
 
 def verify_cmvs_allocation(repo, plugin, tag, commit, identity):
     # Other producers retain their own release policies. This allocation cannot be borrowed.
     if tag != CMVS_TAG and commit != CMVS_ADAPTER and not (
             plugin == "cmvs-rs" and identity and
-            (identity.get("release_sequence") == 5 or
+            (identity.get("release_sequence") == 6 or
              identity.get("upstream", {}).get("commit") == CMVS_SOURCE)):
         return
     require(repo == "Project-Shinkirou/cmvs-rs" and plugin == "cmvs-rs"
@@ -116,8 +116,29 @@ def verify_cmvs_allocation(repo, plugin, tag, commit, identity):
                 "upstream": dict(repo=GITHUB + "Shizuku-in/cmvs-rs", ref_kind="branch",
                                  ref_name="main", commit=CMVS_SOURCE),
                 "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=CMVS_ADAPTER),
-                "release_sequence": 5,
+                "release_sequence": 6,
             }, "incorrect cmvs-rs fork snapshot allocation")
+
+
+ARTEMIS_TAG = "snapshot-eead53799b3a-shinki-16"
+ARTEMIS_SOURCE = "eead53799b3add392d8acd7a6f15a26e59147330"
+ARTEMIS_ADAPTER = "6e41f4c7bc3c0e31c0f9ee84635242e2b26c44e3"
+
+
+def verify_artemis_allocation(repo, plugin, tag, commit, identity):
+    # Other producers retain their own release policies. This allocation cannot be borrowed.
+    if tag != ARTEMIS_TAG and commit != ARTEMIS_ADAPTER and not (
+            plugin == "art3m1s-core" and identity and
+            (identity.get("release_sequence") == 16 or
+             identity.get("upstream", {}).get("commit") == ARTEMIS_SOURCE)):
+        return
+    require(repo == "Project-Shinkirou/art3m1s-core" and plugin == "art3m1s-core"
+            and tag == ARTEMIS_TAG and commit == ARTEMIS_ADAPTER and identity == {
+                "upstream": dict(repo=GITHUB + "Alphaly2K/art3m1s-core", ref_kind="branch",
+                                 ref_name="master", commit=ARTEMIS_SOURCE),
+                "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=ARTEMIS_ADAPTER),
+                "release_sequence": 16,
+            }, "incorrect art3m1s-core fork snapshot allocation")
 
 
 def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
@@ -157,6 +178,7 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
         if "identity" in manifest:
             row["identity"] = manifest["identity"]
         verify_cmvs_allocation(repo, plugin, tag, commit, row.get("identity"))
+        verify_artemis_allocation(repo, plugin, tag, commit, row.get("identity"))
         rows.append(row)
     require(all(row.get("identity") == rows[0].get("identity") for row in rows),
             f"{repo}/{tag}: package identities differ across targets")
