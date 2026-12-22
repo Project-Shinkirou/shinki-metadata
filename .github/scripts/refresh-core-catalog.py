@@ -99,6 +99,27 @@ def assets_for(release, repo, plugin, web_target=None):
     return assets
 
 
+CMVS_TAG = "snapshot-7887d98425ad-shinki-5"
+CMVS_SOURCE = "7887d98425ad15e22f993111d293fbc7a41ab54c"
+CMVS_ADAPTER = "b6b8e76a154f2e4d1681eef6d98732e6d7f9b599"
+
+
+def verify_cmvs_allocation(repo, plugin, tag, commit, identity):
+    # Other producers retain their own release policies. This allocation cannot be borrowed.
+    if tag != CMVS_TAG and commit != CMVS_ADAPTER and not (
+            plugin == "cmvs-rs" and identity and
+            (identity.get("release_sequence") == 5 or
+             identity.get("upstream", {}).get("commit") == CMVS_SOURCE)):
+        return
+    require(repo == "Project-Shinkirou/cmvs-rs" and plugin == "cmvs-rs"
+            and tag == CMVS_TAG and commit == CMVS_ADAPTER and identity == {
+                "upstream": dict(repo=GITHUB + "Shizuku-in/cmvs-rs", ref_kind="branch",
+                                 ref_name="main", commit=CMVS_SOURCE),
+                "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=CMVS_ADAPTER),
+                "release_sequence": 5,
+            }, "incorrect cmvs-rs fork snapshot allocation")
+
+
 def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
     tag = release["tag_name"]
     def ids(record):
@@ -135,6 +156,7 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
                    runtime=manifest["runtime"], repo=f"{GITHUB}{repo}")
         if "identity" in manifest:
             row["identity"] = manifest["identity"]
+        verify_cmvs_allocation(repo, plugin, tag, commit, row.get("identity"))
         rows.append(row)
     require(all(row.get("identity") == rows[0].get("identity") for row in rows),
             f"{repo}/{tag}: package identities differ across targets")
