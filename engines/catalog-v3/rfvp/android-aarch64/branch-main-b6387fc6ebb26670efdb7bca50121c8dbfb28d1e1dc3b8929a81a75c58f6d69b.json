@@ -1,0 +1,37 @@
+{
+  "plugin_id": "rfvp",
+  "version": "branch-main-b6387fc6ebb26670efdb7bca50121c8dbfb28d1e1dc3b8929a81a75c58f6d69b",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/rfvp/releases/download/0.7.0-shinki-7/shinki-emu-core-rfvp-branch-main-b6387fc6ebb26670efdb7bca50121c8dbfb28d1e1dc3b8929a81a75c58f6d69b-android-aarch64.zip",
+  "size": 24939502,
+  "sha256": "3d3ed2f392502ecc1a1c0cd4f01f7639fa412a61804cb36bb62e4850e80679b6",
+  "license": "MPL-2.0",
+  "release_tag": "0.7.0-shinki-7",
+  "runtime": {
+    "display_name": "RFVP",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "rfvp",
+        "family_id": "fvp"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/rfvp",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/rfvp",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "1f0c2795f26e3a7d705980f7de2a8891a513281c"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/rfvp",
+      "branch": "shinki",
+      "commit": "9c4bfc773009fbfb97942030dac1d9bbbfb182e5"
+    },
+    "release_sequence": 7
+  }
+}

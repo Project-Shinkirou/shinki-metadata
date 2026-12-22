@@ -1,0 +1,37 @@
+{
+  "plugin_id": "art3m1s-core",
+  "version": "branch-master-6f8a4bab9d414f21a738a49cc83718e26ab3c66d3b658110adf1fd9e19c36346",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/art3m1s-core/releases/download/snapshot-eead53799b3a-shinki-17/shinki-emu-core-art3m1s-core-branch-master-6f8a4bab9d414f21a738a49cc83718e26ab3c66d3b658110adf1fd9e19c36346-android-x86_64.zip",
+  "size": 19496932,
+  "sha256": "b3c4d0bc926ad055f3b54a87e8cbde4f5e4f2f382a69e858ed09f02127d9e65e",
+  "license": "MPL-2.0",
+  "release_tag": "snapshot-eead53799b3a-shinki-17",
+  "runtime": {
+    "display_name": "Art3m1s",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "art3m1s-core",
+        "family_id": "artemis"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/Alphaly2K/art3m1s-core",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "commit": "eead53799b3add392d8acd7a6f15a26e59147330"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
+      "branch": "shinki",
+      "commit": "662ba51a248079b46b9175d4debf8cacd1781c30"
+    },
+    "release_sequence": 17
+  }
+}

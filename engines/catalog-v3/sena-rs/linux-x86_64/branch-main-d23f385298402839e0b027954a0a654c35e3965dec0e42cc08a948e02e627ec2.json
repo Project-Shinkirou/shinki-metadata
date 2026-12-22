@@ -1,0 +1,37 @@
+{
+  "plugin_id": "sena-rs",
+  "version": "branch-main-d23f385298402839e0b027954a0a654c35e3965dec0e42cc08a948e02e627ec2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "linux-x86_64",
+  "url": "https://github.com/Project-Shinkirou/sena-rs/releases/download/0.1.0-shinki-5/shinki-emu-core-sena-rs-branch-main-d23f385298402839e0b027954a0a654c35e3965dec0e42cc08a948e02e627ec2-linux-x86_64.zip",
+  "size": 11476647,
+  "sha256": "01ccfe993611eb428a516d398a07fe3abe6ead1f1a183ad80b8d06e0aa8b2e26",
+  "license": "MPL-2.0 AND LGPL-2.1-or-later",
+  "release_tag": "0.1.0-shinki-5",
+  "runtime": {
+    "display_name": "Sena",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "sena-rs",
+        "family_id": "softpal"
+      }
+    ],
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "repo": "https://github.com/Project-Shinkirou/sena-rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/sena-rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "5ea58b0a02bd591b0267c8b48b6969147c76ccd3"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/sena-rs",
+      "branch": "shinki",
+      "commit": "97302d80689e60102f16628f3ef98a7f0b78fc97"
+    },
+    "release_sequence": 5
+  }
+}

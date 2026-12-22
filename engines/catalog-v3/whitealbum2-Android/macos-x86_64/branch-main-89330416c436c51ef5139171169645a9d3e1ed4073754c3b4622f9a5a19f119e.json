@@ -1,0 +1,37 @@
+{
+  "plugin_id": "whitealbum2-Android",
+  "version": "branch-main-89330416c436c51ef5139171169645a9d3e1ed4073754c3b4622f9a5a19f119e",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-leaf/releases/download/0.3.3-native-development-shinki-6/shinki-emu-core-whitealbum2-android-branch-main-89330416c436c51ef5139171169645a9d3e1ed4073754c3b4622f9a5a19f119e-macos-x86_64.zip",
+  "size": 11246120,
+  "sha256": "d4f35478853222ba2b755ff5d73f2baa72c5bb2ba92fbbe75a76c9d6f1265013",
+  "license": "MIT",
+  "release_tag": "0.3.3-native-development-shinki-6",
+  "runtime": {
+    "display_name": "Leaf native (experimental)",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "whitealbum2-Android",
+        "family_id": "leaf"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-leaf",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/dorakyuraduang/whitealbum2-Android",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "bf4c1b400962baff13213395f23c668dff7fa60c"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-leaf",
+      "branch": "main",
+      "commit": "093725ab2e317f9b118d914f4e54cabfa1bd3c53"
+    },
+    "release_sequence": 6
+  }
+}

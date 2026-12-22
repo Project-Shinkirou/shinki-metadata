@@ -1,0 +1,37 @@
+{
+  "plugin_id": "cmvs-rs",
+  "version": "branch-main-d27281dfe7287f50de7862f2acae37e36d04f8c56dc7aa3405ed79043dbbaa01",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-aarch64",
+  "url": "https://github.com/Project-Shinkirou/cmvs-rs/releases/download/snapshot-7887d98425ad-shinki-6/shinki-emu-core-cmvs-rs-branch-main-d27281dfe7287f50de7862f2acae37e36d04f8c56dc7aa3405ed79043dbbaa01-macos-aarch64.zip",
+  "size": 2654889,
+  "sha256": "e216b06686f7759158b54760f598989a80d987ee9d8dade015e563a59f85e90c",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "snapshot-7887d98425ad-shinki-6",
+  "runtime": {
+    "display_name": "cmvs-rs",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "cmvs-rs",
+        "family_id": "cmvs"
+      }
+    ],
+    "target": "aarch64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/cmvs-rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/Shizuku-in/cmvs-rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "7887d98425ad15e22f993111d293fbc7a41ab54c"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/cmvs-rs",
+      "branch": "shinki",
+      "commit": "fa6cc348112cb7ab89fd393dc8c8b3cabf008f6d"
+    },
+    "release_sequence": 6
+  }
+}
