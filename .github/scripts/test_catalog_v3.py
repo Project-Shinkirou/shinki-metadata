@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog_v3 import archived_assets, ABI, encode, sha, snapshot, stage
+from catalog_v3 import WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
@@ -124,6 +124,15 @@ class Catalog(unittest.TestCase):
                 for target, platform in platforms.items():
                     row = dict(plugin_id=plugin, repo=repo, version=version, release_tag=version,
                                platform=platform, abi=ABI, runtime=dict(target=target))
+                    if platform == "web-wasm32":
+                        digest = row["sha256"] = sha(version.encode())
+                        key = (plugin, version, digest)
+                        with self.assertRaises(ValueError):
+                            record(row)
+                        WEB_PROFILES[key] = "browser" if version == "1.0.0" else "browser-portable-v1"
+                        self.addCleanup(WEB_PROFILES.pop, key)
+                        with self.assertRaises(ValueError):
+                            record(dict(row, sha256="0" * 64))
                     path = root / "engines/catalog-v3" / plugin / platform / (version + ".json")
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(encode(row))
@@ -133,7 +142,10 @@ class Catalog(unittest.TestCase):
                 self.assertEqual(sha(data), json.loads(index)["files"][0]["sha256"])
                 return data, index
             data, index = build("1.0.0")
-            self.assertEqual(len(json.loads(build("2.0.0")[0])["entries"]), 4)
+            entries = json.loads(build("2.0.0")[0])["entries"]
+            self.assertEqual(len(entries), 4)
+            self.assertEqual({e["variant"] for e in entries if e["platform"] == "web"},
+                             {"browser", "browser-portable-v1"})
             rollback = out / "snapshots" / sha(index)
             self.assertEqual((rollback / "cores.json").read_bytes(), data)
             self.assertEqual((rollback / "index.json").read_bytes(), index)

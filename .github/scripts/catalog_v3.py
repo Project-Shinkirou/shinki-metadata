@@ -37,9 +37,19 @@ def archived_assets(release, assets, history, *, pre_runtime=False):
     return True
 
 
+# Review the host contract alongside each verified Web asset. No implicit legacy fallback.
+WEB_PROFILES = {
+    ("shinki.emu.lucifen", "0.1.10", "8b9bfff17e516e7b3f09f3e9b8cf3960c74a72e804fde2408e1ca52f0d297577"): "browser",
+}
+
+
 def record(row):
     platform, arch = row["platform"].split("-", 1)
-    variant = {"android": "device", "web": "browser"}.get(platform, "desktop")
+    variant = "device" if platform == "android" else "desktop"
+    if platform == "web":
+        variant = WEB_PROFILES.get((row["plugin_id"], row["version"], row.get("sha256")))
+        if variant not in ("browser", "browser-portable-v1"):
+            raise ValueError("unreviewed Web host profile")
     target = row["runtime"]["target"]
     if row["abi"] != ABI or (target in WEB) != (platform == "web"):
         raise ValueError("incompatible release")
