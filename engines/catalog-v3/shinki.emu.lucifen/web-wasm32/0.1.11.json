@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.lucifen",
+  "version": "0.1.11",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-lucifen/releases/download/0.1.11/shinki-emu-core-shinki-emu-lucifen-0.1.11-web-wasm32.zip",
+  "size": 33051438,
+  "sha256": "d2de6053beeaefe305a020c0ebdff5f877436d6243a8da59979eaf6fe9470eb6",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.11",
+  "runtime": {
+    "display_name": "Shinki Lucifen",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.lucifen",
+        "family_id": "lucifen"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-lucifen"
+}
