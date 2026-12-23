@@ -207,6 +207,10 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(tagged_commit(repo, tag) == "5e2ddd0ece15c2f1d0083a8f8b37495fd6a3cdb8",
                 "unreviewed NP2kai source")
         licenses.add("GPL-3.0-only with upstream component notices")
+    if not licenses and (plugin, repo, tag) == ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-3"):
+        require(tagged_commit(repo, tag) == "29866a59252baeeda576d953541ec9af041216dc",
+                "unreviewed PPSSPP source")
+        licenses.add("GPL-2.0-or-later")
     require(len(licenses) == 1, "reviewed license required")
     web = None
     if has_web(release):
