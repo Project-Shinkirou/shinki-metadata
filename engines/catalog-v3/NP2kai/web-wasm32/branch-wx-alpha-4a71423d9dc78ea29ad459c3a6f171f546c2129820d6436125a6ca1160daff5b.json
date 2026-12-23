@@ -1,0 +1,37 @@
+{
+  "plugin_id": "NP2kai",
+  "version": "branch-wx-alpha-4a71423d9dc78ea29ad459c3a6f171f546c2129820d6436125a6ca1160daff5b",
+  "abi": "shinki.emu.native.c.v4",
+  "runtime": {
+    "display_name": "Neko Project II kai",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "NP2kai",
+        "family_id": "pc98"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/AZO234/NP2kai",
+      "ref_kind": "branch",
+      "ref_name": "wx_alpha",
+      "commit": "5939e0c6d5985c4c08fc70f289a83290e5d3e6f7"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/NP2kai",
+      "branch": "shinki/formal-pc98",
+      "commit": "5e2ddd0ece15c2f1d0083a8f8b37495fd6a3cdb8"
+    },
+    "release_sequence": 3
+  },
+  "repo": "https://github.com/Project-Shinkirou/NP2kai",
+  "release_tag": "0.86.0-shinki-3",
+  "platform": "web-wasm32",
+  "license": "GPL-3.0-only with upstream component notices",
+  "url": "https://github.com/Project-Shinkirou/NP2kai/releases/download/0.86.0-shinki-3/shinki-emu-core-np2kai-branch-wx-alpha-4a71423d9dc78ea29ad459c3a6f171f546c2129820d6436125a6ca1160daff5b-web-wasm32.zip",
+  "size": 1884560,
+  "sha256": "7dd2289e5b42c846b87b2b873f9844de85d634d77b57a3c6efa2884c2072666f"
+}

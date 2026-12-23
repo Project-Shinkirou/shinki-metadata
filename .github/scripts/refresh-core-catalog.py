@@ -201,6 +201,12 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}
+    # NP2kai first shipped on v3. Both linked packages include the GPL-only
+    # SDK and component notices. Do not invent a legacy release for this pin.
+    if not licenses and (plugin, repo, tag) == ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-3"):
+        require(tagged_commit(repo, tag) == "5e2ddd0ece15c2f1d0083a8f8b37495fd6a3cdb8",
+                "unreviewed NP2kai source")
+        licenses.add("GPL-3.0-only with upstream component notices")
     require(len(licenses) == 1, "reviewed license required")
     web = None
     if has_web(release):
