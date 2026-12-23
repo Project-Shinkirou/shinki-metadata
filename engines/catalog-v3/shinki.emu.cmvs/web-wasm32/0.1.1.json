@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.cmvs",
+  "version": "0.1.1",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-cmvs/releases/download/0.1.1/shinki-emu-core-shinki-emu-cmvs-0.1.1-web-wasm32.zip",
+  "size": 15989192,
+  "sha256": "3d7ea9a7072f0730fb717f8c66edf7fe9bfff8cfdb6aab5cdbd68cbf10c0790e",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.1",
+  "runtime": {
+    "display_name": "Shinki CMVS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.cmvs",
+        "family_id": "cmvs"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-cmvs"
+}
