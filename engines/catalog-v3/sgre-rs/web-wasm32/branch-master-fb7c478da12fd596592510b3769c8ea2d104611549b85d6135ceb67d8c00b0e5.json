@@ -1,0 +1,37 @@
+{
+  "plugin_id": "sgre-rs",
+  "version": "branch-master-fb7c478da12fd596592510b3769c8ea2d104611549b85d6135ceb67d8c00b0e5",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/sgre-rs/releases/download/0.1.1/shinki-emu-core-sgre-rs-branch-master-fb7c478da12fd596592510b3769c8ea2d104611549b85d6135ceb67d8c00b0e5-web-wasm32.zip",
+  "size": 4308962,
+  "sha256": "d9f5fc2288940f7c383ada7440e6244880cdac0c4c21a47f7fc3995c900ab5ff",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.1",
+  "runtime": {
+    "android_context": "optional",
+    "display_name": "Kaleido ADV Workshop",
+    "implementations": [
+      {
+        "family_id": "kaleido",
+        "plugin_id": "sgre-rs"
+      }
+    ],
+    "target": "wasm32-unknown-unknown"
+  },
+  "repo": "https://github.com/Project-Shinkirou/sgre-rs",
+  "identity": {
+    "adapter": {
+      "branch": "shinki",
+      "commit": "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
+      "repo": "https://github.com/Project-Shinkirou/sgre-rs"
+    },
+    "release_sequence": 1,
+    "upstream": {
+      "commit": "bdf1bf4206e6d847f25f4cfd6a900171f488c39d",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "repo": "https://github.com/AlpaGit/sgre-rs"
+    }
+  }
+}

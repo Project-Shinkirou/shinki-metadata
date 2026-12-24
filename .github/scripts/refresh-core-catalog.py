@@ -201,6 +201,10 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}
+    if not licenses and (plugin, repo, tag) == ("sgre-rs", "Project-Shinkirou/sgre-rs", "0.1.1"):
+        require(tagged_commit(repo, tag) == "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
+                "unreviewed Kaleido source")
+        licenses.add("GPL-3.0-only")
     # NP2kai first shipped on v3. Both linked packages include the GPL-only
     # SDK and component notices. Do not invent a legacy release for this pin.
     if not licenses and (plugin, repo, tag) == ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-3"):
@@ -266,6 +270,11 @@ def main_v3():
         for page in github(f"repos/{repo}/releases?per_page=100", paginated=True):
             for release in page:
                 if not stable_v3(plugin, release):
+                    continue
+                # The first standalone build predates producer registration. Its
+                # non-catalog Web ZIP also ends in -web-wasm32.zip.
+                if (plugin, repo, release["tag_name"], release.get("id")) == (
+                        "sgre-rs", "Project-Shinkirou/sgre-rs", "v0.1.0", 495743457):
                     continue
                 candidates = assets_for(release, repo, plugin)
                 if not has_web(release) and (not candidates or archived_assets(release, candidates, history)
