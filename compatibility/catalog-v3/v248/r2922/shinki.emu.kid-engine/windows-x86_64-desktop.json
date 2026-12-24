@@ -1,0 +1,13 @@
+{
+  "vn_id": "v248",
+  "release_id": "r2922",
+  "emulator": "shinki.emu.kid-engine",
+  "emulator_version": "0.1.0",
+  "manager_version": "0.1.0-dev.80c9f5ad",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on extracted ULJM-05433 1.01 with an English patch of unverified revision. Only the patched sample was tested. Checked story, ordinary save/load and settings restart. Earlier builds reached multiple endings. Two script members reference 145 out-of-range dialogue entries. Affected routes and unpatched Japanese behavior are unverified. Local Windows x64 Manager replay with clocked null audio. Physical output unverified.",
+  "updated_at_unix_ms": 1798133368746
+}

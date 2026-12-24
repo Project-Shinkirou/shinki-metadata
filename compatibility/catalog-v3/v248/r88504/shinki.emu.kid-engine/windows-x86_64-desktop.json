@@ -1,0 +1,13 @@
+{
+  "vn_id": "v248",
+  "release_id": "r88504",
+  "emulator": "shinki.emu.kid-engine",
+  "emulator_version": "0.1.0",
+  "manager_version": "0.1.0-dev.80c9f5ad",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on the 2008 compact redistribution of the Simplified Chinese Windows edition. Both standard and Direct3D paths reached dialogue, choices and save/reload. Earlier builds reached endings. Some background, calendar and title images are missing. Tested transcoded BGM only, not retail CD audio. Local Windows x64 Manager replay with clocked null audio. Physical output unverified.",
+  "updated_at_unix_ms": 1798133368748
+}

@@ -206,6 +206,11 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
                 "unreviewed Kaleido source")
         licenses.add("GPL-3.0-only")
     if not licenses and (plugin, repo, tag) == (
+            "shinki.emu.kid-engine", "Project-Shinkirou/shinki-emu-kid-engine", "0.1.0"):
+        require(tagged_commit(repo, tag) == "c620b75268914ccf464d3fafc27ebd6b246eaf79",
+                "unreviewed KID source")
+        licenses.add("GPL-3.0-only")
+    if not licenses and (plugin, repo, tag) == (
             "shinki.emu.hunex-ps", "Project-Shinkirou/shinki-emu-hunex-ps", "0.1.0"):
         require(tagged_commit(repo, tag) == "5362be74431f93a2ffe864c7474e120b365bf44b",
                 "unreviewed HuneX PS source")

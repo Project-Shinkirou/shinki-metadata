@@ -1,0 +1,13 @@
+{
+  "vn_id": "v17",
+  "release_id": "r2921",
+  "emulator": "shinki.emu.kid-engine",
+  "emulator_version": "0.1.0",
+  "manager_version": "0.1.0-dev.80c9f5ad",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on extracted Japanese PSP Premium Edition ULJM-05437 1.01. Checked story, settings, ordinary save/restart, choice branches, opening skip and two movie completions. Earlier builds reached endings. Layer and menu presentation still differ. No full audiovisual or all-route certification. Local Windows x64 Manager replay with clocked null audio. Physical output unverified.",
+  "updated_at_unix_ms": 1798133368744
+}
