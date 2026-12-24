@@ -205,6 +205,14 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(tagged_commit(repo, tag) == "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
                 "unreviewed Kaleido source")
         licenses.add("GPL-3.0-only")
+    # FlyingShine DSF first shipped as an ABI-v4-only product in the v3 catalog.
+    if not licenses and (plugin, repo, tag) == (
+            "shinki.emu.flyingshine-dsf",
+            "Project-Shinkirou/shinki-emu-flyingshine-dsf",
+            "0.1.0"):
+        require(tagged_commit(repo, tag) == "131150d002951a677e1a3b48c27b76ecbfc8f4a2",
+                "unreviewed FlyingShine source")
+        licenses.add("GPL-3.0-only")
     # NP2kai first shipped on v3. Both linked packages include the GPL-only
     # SDK and component notices. Do not invent a legacy release for this pin.
     if not licenses and (plugin, repo, tag) == ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-3"):
