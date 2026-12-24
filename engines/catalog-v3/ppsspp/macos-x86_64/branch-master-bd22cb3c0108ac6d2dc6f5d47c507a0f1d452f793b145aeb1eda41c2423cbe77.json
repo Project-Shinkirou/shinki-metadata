@@ -1,0 +1,37 @@
+{
+  "plugin_id": "ppsspp",
+  "version": "branch-master-bd22cb3c0108ac6d2dc6f5d47c507a0f1d452f793b145aeb1eda41c2423cbe77",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/ppsspp/releases/download/2.0.1-shinki-5/shinki-emu-core-ppsspp-branch-master-bd22cb3c0108ac6d2dc6f5d47c507a0f1d452f793b145aeb1eda41c2423cbe77-macos-x86_64.zip",
+  "size": 17433412,
+  "sha256": "7f4364f2eca24bb93e05b8df660a722559d9abafea3632082c3722022d2bd593",
+  "license": "GPL-3.0-only with upstream component notices",
+  "release_tag": "2.0.1-shinki-5",
+  "runtime": {
+    "display_name": "PPSSPP",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "ppsspp",
+        "family_id": "psp"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/ppsspp",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/hrydgard/ppsspp",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "commit": "679e3400feaf937c77f2c831a3267e81f3a117c4"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/ppsspp",
+      "branch": "shinki/apple-layout2",
+      "commit": "8c7b934c546d7dfb748292fdab3e707f78d4adf5"
+    },
+    "release_sequence": 5
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "plugin_id": "NP2kai",
+  "version": "branch-wx-alpha-371ddb7bd9a6b8460bfd78f491154a808d4772121d56e570d72ef2046c7a88ef",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/NP2kai/releases/download/0.86.0-shinki-5/shinki-emu-core-np2kai-branch-wx-alpha-371ddb7bd9a6b8460bfd78f491154a808d4772121d56e570d72ef2046c7a88ef-macos-x86_64.zip",
+  "size": 816940,
+  "sha256": "3bfacfc95d453bc00f6e106c3ff6d5bc6b8302ccbb6f2993b84465aee8ca9fb4",
+  "license": "GPL-3.0-only with upstream component notices",
+  "release_tag": "0.86.0-shinki-5",
+  "runtime": {
+    "display_name": "Neko Project II kai",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "NP2kai",
+        "family_id": "pc98"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/NP2kai",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/AZO234/NP2kai",
+      "ref_kind": "branch",
+      "ref_name": "wx_alpha",
+      "commit": "5939e0c6d5985c4c08fc70f289a83290e5d3e6f7"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/NP2kai",
+      "branch": "shinki/apple-layout2",
+      "commit": "68310ceaade64f9b8c98a3fbd5dbae214935c999"
+    },
+    "release_sequence": 5
+  }
+}

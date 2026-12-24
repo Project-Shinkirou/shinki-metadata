@@ -224,6 +224,8 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
                 "unreviewed PPSSPP source")
         licenses.add("GPL-2.0-or-later")
     native_sources = {
+        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-5"): "8c7b934c546d7dfb748292fdab3e707f78d4adf5",
+        ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-5"): "68310ceaade64f9b8c98a3fbd5dbae214935c999",
         ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-4"): "b312746c707f22c09ef53f792ad443a5b0f9a970",
         ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-4"): "cf5d07fc630899cb79a78c7ab133b7e150085c4b",
     }
