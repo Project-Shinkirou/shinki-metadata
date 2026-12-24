@@ -211,6 +211,13 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(tagged_commit(repo, tag) == "29866a59252baeeda576d953541ec9af041216dc",
                 "unreviewed PPSSPP source")
         licenses.add("GPL-2.0-or-later")
+    native_sources = {
+        ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-4"): "b312746c707f22c09ef53f792ad443a5b0f9a970",
+        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-4"): "cf5d07fc630899cb79a78c7ab133b7e150085c4b",
+    }
+    if (plugin, repo, tag) in native_sources:
+        require(tagged_commit(repo, tag) == native_sources[plugin, repo, tag], "unexpected native producer source")
+        licenses.add("GPL-3.0-only with upstream component notices")
     require(len(licenses) == 1, "reviewed license required")
     web = None
     if has_web(release):
