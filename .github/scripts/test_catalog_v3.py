@@ -152,6 +152,23 @@ class Catalog(unittest.TestCase):
             self.assertEqual(old.read_bytes(), b"legacy")
             with self.assertRaises(ValueError):
                 stage(root, out, "1" * 40, platforms, lambda *args: [])
+            native = root / "compatibility/catalog-v3/v1/r1/example/windows-x86_64-desktop.json"
+            native.parent.mkdir(parents=True)
+            schema = Path("schema/compatibility.v5.schema.json")
+            (root / schema).parent.mkdir()
+            (root / schema).write_bytes((Path(__file__).resolve().parents[2] / schema).read_bytes())
+            entry = dict(vn_id="v1", release_id="r1", emulator=plugin, emulator_version="2.0.0",
+                         platform="windows", architecture="x86_64", variant="desktop",
+                         status="flawed", updated_at_unix_ms=1)
+            native.write_bytes(encode(entry))
+            stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+            self.assertEqual(json.loads((out / "compatibility-v5.json").read_bytes())["entries"], [entry])
+            for change in [dict(emulator_version="3.0.0"), dict(release_id="r2"), dict(platform="web"),
+                           dict(status="playable")]:
+                native.write_bytes(encode(dict(entry, **change)))
+                with self.assertRaisesRegex(ValueError, "native report"):
+                    stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+            native.unlink()
             report = root / "compatibility/entries/v1/r1/example/web-wasm32-browser.json"
             report.parent.mkdir(parents=True)
             report.write_bytes(encode(dict(platform="web", notes=json.dumps(dict(kind="synthetic")))))

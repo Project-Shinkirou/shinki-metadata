@@ -1,0 +1,13 @@
+{
+  "vn_id": "v1552",
+  "release_id": "r11601",
+  "emulator": "shinki.emu.hunex-ps",
+  "emulator_version": "0.1.0",
+  "manager_version": "0.1.0-dev.2d2b302",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "ULJM-05889 日版 1.00。Windows x64 无头模式使用明文资源，正式版实测可进入标题、新游戏并快进。此前开发版已走完六条代表路线并返回标题。暂不支持原版存档读写，未验证重启解锁。",
+  "updated_at_unix_ms": 1798131942000
+}

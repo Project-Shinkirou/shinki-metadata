@@ -107,6 +107,26 @@ def stage(root, output, commit, platforms, verify_release):
         if sorted(group, key=encode) != sorted(verify_release(*key), key=encode):
             raise ValueError("release differs from public assets")
     reports = []
+    # Native cores first released on v3 have no entry in the archived v2 inventory.
+    native = root / "compatibility/catalog-v3"
+    slots = {(r["plugin_id"], r["version"], r["platform"]) for r in rows}
+    paths = sorted(native.glob("*/*/*/*.json"))
+    if paths:
+        schema = json.loads((root / "schema/compatibility.v5.schema.json").read_bytes())
+        statuses = schema["$defs"]["CompatibilityStatus"]["enum"]
+    for path in paths:
+        entry = json.loads(path.read_bytes())
+        platform = entry["platform"]
+        target = f'{platform}-{entry["architecture"]}'
+        variant = "device" if platform == "android" else "desktop"
+        key = (entry["vn_id"], entry["release_id"], entry["emulator"], f"{target}-{variant}.json")
+        if (platform == "web" or entry["variant"] != variant or path.relative_to(native).parts != key
+                or entry["status"] not in statuses
+                or not re.fullmatch(r"v[1-9][0-9]*", entry["vn_id"])
+                or not re.fullmatch(r"r[1-9][0-9]*", entry["release_id"])
+                or (entry["emulator"], entry["emulator_version"], target) not in slots):
+            raise ValueError(f"native report does not match a published release: {path}")
+        reports.append(entry)
     for path in sorted((root / "compatibility/entries").glob("*/*/*/web-wasm32-browser.json")):
         entry = json.loads(path.read_bytes())
         if entry["platform"] != "web" or json.loads(entry["notes"])["kind"] != "authorized-work":

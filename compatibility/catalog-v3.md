@@ -23,6 +23,11 @@ null for the browser layout. New versions append slots. To roll back, restore
 the reviewed metadata revision and paired portal pin and reverify the original
 assets by digest. The GitHub immutable flag is optional. Recheck release and asset IDs, tag, source commit, length and SHA-256 before staging. No ZIP belongs in this repository.
 
+Native reports for v3-only releases use the v5 fields under
+`compatibility/catalog-v3/<vid>/<rid>/<plugin>/<platform>-<arch>-<variant>.json`.
+The version and target must match a verified release. Keep existing v1/v2
+reports under `compatibility/entries`; the portal merges them into v3.
+
 Web compatibility uses the v5 report form with web, wasm32 and browser. The
 notes field contains JSON with kind authorized-work, target, browser,
 isolation and evidence. Reviewers must check authorization and evidence at

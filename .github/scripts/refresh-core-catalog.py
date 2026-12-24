@@ -205,6 +205,11 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(tagged_commit(repo, tag) == "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
                 "unreviewed Kaleido source")
         licenses.add("GPL-3.0-only")
+    if not licenses and (plugin, repo, tag) == (
+            "shinki.emu.hunex-ps", "Project-Shinkirou/shinki-emu-hunex-ps", "0.1.0"):
+        require(tagged_commit(repo, tag) == "5362be74431f93a2ffe864c7474e120b365bf44b",
+                "unreviewed HuneX PS source")
+        licenses.add("GPL-3.0-only")
     # FlyingShine DSF first shipped as an ABI-v4-only product in the v3 catalog.
     if not licenses and (plugin, repo, tag) == (
             "shinki.emu.flyingshine-dsf",
