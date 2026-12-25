@@ -79,7 +79,7 @@ return { plugin_id = "shinki.emu.musica", configuration = {} }
 
 ### Leaf (`whitealbum2-Android`)
 
-Maintained in [Project-Shinkirou/shinki-leaf](https://github.com/Project-Shinkirou/shinki-leaf).
+Maintained in [Project-Shinkirou/whitealbum2-Android](https://github.com/Project-Shinkirou/whitealbum2-Android).
 
 - [`patches/leaf-special-contents-cn.luau`](patches/leaf-special-contents-cn.luau) ([entry](patches/entries/leaf-special-contents-cn.json)) adapts the *WHITE ALBUM2 EXTENDED EDITION* Special Contents bonus disc (`v16493` / `r54856`).
 - Provide the game folder as `--source` and the folder containing your local `script_cn.pak`, `gcn.pak`, and `fon.pak` as `--patch`. The recipe verifies archives by SHA-256, preserves original base assets, excludes Windows launchers/saves in new-directory mode, and launches directly at scene 4000 (the native title screen requires a graphic absent from both UI banks).

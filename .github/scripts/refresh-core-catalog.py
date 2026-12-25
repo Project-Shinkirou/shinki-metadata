@@ -201,6 +201,12 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}
+    # Archived shinki-leaf packages predate the new upstream license.
+    if (plugin, repo) == ("whitealbum2-Android", "Project-Shinkirou/whitealbum2-Android"):
+        require(tag == "0.3.3-native-development-shinki-7" and
+                tagged_commit(repo, tag) == "1d4d844a5b6ac191f36e26a921852ba951397f30",
+                "unreviewed whitealbum2-Android source or license")
+        licenses = {"LicenseRef-WA2-Noncommercial-NoClaude-1.1"}
     if not licenses and (plugin, repo, tag) == ("sgre-rs", "Project-Shinkirou/sgre-rs", "0.1.1"):
         require(tagged_commit(repo, tag) == "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
                 "unreviewed Kaleido source")
