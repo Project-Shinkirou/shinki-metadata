@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.cmvs",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "linux-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-cmvs/releases/download/0.1.2/shinki-emu-core-shinki-emu-cmvs-0.1.2-linux-x86_64.zip",
+  "size": 13526461,
+  "sha256": "7840c254ab084d1f17456ca8627b70d705a3d296349c457e98e1e5ff5f5ed38c",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki CMVS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.cmvs",
+        "family_id": "cmvs"
+      }
+    ],
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-cmvs"
+}

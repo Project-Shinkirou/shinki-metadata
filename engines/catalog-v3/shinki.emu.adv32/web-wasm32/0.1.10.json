@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.adv32",
+  "version": "0.1.10",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-adv32/releases/download/0.1.10/shinki-emu-core-shinki-emu-adv32-0.1.10-web-wasm32.zip",
+  "size": 33313138,
+  "sha256": "d26044779fa013dcbcdddca375336044e7e20f7ab02c0050afa2ef262bcbab14",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.10",
+  "runtime": {
+    "display_name": "Shinki ADV32",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.adv32",
+        "family_id": "adv32"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-adv32"
+}
