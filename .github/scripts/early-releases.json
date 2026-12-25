@@ -1,0 +1,69 @@
+{
+  "shinki-emu-xsystem35": {
+    "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
+    "tag": "0.1.0",
+    "commit": "57ddd74967167e06874018ebeeb12bf2402bcd49",
+    "release_id": 496351880,
+    "license": "GPL-2.0-or-later",
+    "assets": {
+      "web-wasm32": {
+        "id": 935533762,
+        "name": "shinki-emu-xsystem35-web.zip",
+        "sha256": "4b6879305936c8002b04cb129fb009471dd209ca5b80e4e7ee557b394420a5d3",
+        "size": 10713198,
+        "target": "wasm32-unknown-emscripten"
+      },
+      "linux-x86_64": {
+        "id": 935533787,
+        "name": "xsystem35-linux-x64.zip",
+        "sha256": "eb81382171b13269a24579ee63ab02ea0f45481cd4e8a4c39ef5909af4bec4bd",
+        "size": 5180309,
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "windows-x86_64": {
+        "id": 935533785,
+        "name": "xsystem35-win64.zip",
+        "sha256": "36ef55428f7b7036b12101bbb3a9dfec6e7e778427227ea0c6b0f04ec63112b1",
+        "size": 16316227,
+        "target": "x86_64-pc-windows-msvc"
+      }
+    }
+  },
+  "yuka-rs": {
+    "repo": "https://github.com/Project-Shinkirou/yuka-rs",
+    "tag": "0.1.0",
+    "commit": "37b5408e59b3716995643a517486c5b9ad631385",
+    "release_id": 496163546,
+    "license": "GPL-3.0-only",
+    "assets": {
+      "android-aarch64": {
+        "id": 934731824,
+        "name": "yuka-rs-aarch64-linux-android.zip",
+        "sha256": "181cc5f7568af550b4c678436120bfd7850438439aa01d23f4b8a4bf6f6a1f51",
+        "size": 3911164,
+        "target": "aarch64-linux-android"
+      },
+      "web-wasm32": {
+        "id": 934731788,
+        "name": "yuka-rs-wasm32-unknown-emscripten.zip",
+        "sha256": "e12ae25580b60ed74a7149ef73fdde6d37203666c32a1daab2dfb4a80753fb43",
+        "size": 10407596,
+        "target": "wasm32-unknown-emscripten"
+      },
+      "windows-x86_64": {
+        "id": 934731802,
+        "name": "yuka-rs-x86_64-pc-windows-msvc.zip",
+        "sha256": "3f43c59106906778fc90ffd7d1318fe027a70b53d44164cc9a177387c708e222",
+        "size": 3845742,
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "linux-x86_64": {
+        "id": 934731784,
+        "name": "yuka-rs-x86_64-unknown-linux-gnu.zip",
+        "sha256": "85dcd912e7735a7f92701ed500cc5b46729682509a95f2583f898c7c668a75ce",
+        "size": 4058736,
+        "target": "x86_64-unknown-linux-gnu"
+      }
+    }
+  }
+}

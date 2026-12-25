@@ -12,6 +12,32 @@ from catalog_v3 import WEB_PROFILES, record, archived_assets, ABI, encode, sha, 
 
 
 class Catalog(unittest.TestCase):
+    def test_early_release_pins_cover_published_targets(self):
+        scripts = Path(__file__).parent
+        root = scripts.parents[1]
+        pins = json.loads((scripts / "early-releases.json").read_bytes())
+        for plugin, pin in pins.items():
+            assignment = root / "engines/producers" / (plugin + ".json")
+            self.assertEqual(json.loads(assignment.read_bytes())["repo"], pin["repo"])
+            for platform, asset in pin["assets"].items():
+                row = json.loads((root / "engines/catalog-v3" / plugin / platform /
+                                  (pin["tag"] + ".json")).read_bytes())
+                self.assertEqual(row["url"], f'{pin["repo"]}/releases/download/{pin["tag"]}/{asset["name"]}')
+                self.assertEqual((row["size"], row["sha256"], row["runtime"]["target"]),
+                                 (asset["size"], asset["sha256"], asset["target"]))
+                self.assertEqual(record(row)["platform"], platform.split("-")[0])
+
+    def test_early_release_rejects_changed_tag_before_download(self):
+        scripts = Path(__file__).parent
+        api = runpy.run_path(str(scripts / "refresh-core-catalog.py"))
+        plugin, pin = next(iter(json.loads((scripts / "early-releases.json").read_bytes()).items()))
+        release = dict(tag_name=pin["tag"], published_at="2026", draft=False, prerelease=False)
+        public = api["public_v3"]
+        with patch.dict(public.__globals__, github=Mock(return_value=release),
+                        tagged_commit=Mock(return_value="0"*40)):
+            with self.assertRaisesRegex(ValueError, "historical source changed"):
+                public(scripts.parents[1], plugin, pin["repo"], pin["tag"])
+
     def test_layout2_is_never_ingested_by_the_legacy_verifier(self):
         read = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))["read_package"]
         with tempfile.TemporaryDirectory() as tmp:

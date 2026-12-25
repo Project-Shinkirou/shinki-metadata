@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki-emu-xsystem35",
+  "version": "0.1.0",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/xsystem35-sdl2/releases/download/0.1.0/shinki-emu-xsystem35-web.zip",
+  "size": 10713198,
+  "sha256": "4b6879305936c8002b04cb129fb009471dd209ca5b80e4e7ee557b394420a5d3",
+  "license": "GPL-2.0-or-later",
+  "release_tag": "0.1.0",
+  "runtime": {
+    "display_name": "xsystem35-sdl2",
+    "target": "wasm32-unknown-emscripten",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki-emu-xsystem35",
+        "family_id": "system35"
+      }
+    ]
+  },
+  "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2"
+}

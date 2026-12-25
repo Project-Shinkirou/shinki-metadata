@@ -191,13 +191,89 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
     return rows
 
 
+def early_release_rows(release, plugin, pin, mirror):
+    """Authenticate pre-CoreKit filenames against reviewed GitHub asset IDs and bytes."""
+    import stat
+    from core_runtime import validate_runtime
+    from stage_core import MAX_ENTRIES, MAX_EXTRACTED, WEB_TARGETS, portable
+    repo, tag = pin["repo"], pin["tag"]
+    public = {a["name"]: a for a in release["assets"]}
+    expected = pin["assets"]
+    require(release["id"] == pin["release_id"] and len(public) == len(release["assets"]) == len(expected)
+            and set(public) == {a["name"] for a in expected.values()}, "historical asset set changed")
+    rows = []
+    for platform, asset in sorted(expected.items()):
+        target, name = asset["target"], asset["name"]
+        url = f"{repo}/releases/download/{tag}/{name}"
+        item = public[name]
+        size, digest = asset["size"], asset["sha256"]
+        require((PLATFORMS | WEB_TARGETS).get(target) == platform and
+                (item["state"], item["id"], item["size"], item["digest"], item["browser_download_url"]) ==
+                ("uploaded", asset["id"], size, "sha256:" + digest, url), "historical release asset changed")
+        with tempfile.TemporaryDirectory(prefix="early-catalog-") as tmp:
+            folder = Path(tmp)
+            _, manifest = download_manifest((target, tag, name, url, size, digest), folder)
+            require(manifest["schema"] == SCHEMA_V2 and manifest["abi"] == "shinki.emu.native.c.v4"
+                    and manifest["plugin_id"] == plugin and manifest["version"] == tag
+                    and "identity" not in manifest, "historical package identity mismatch")
+            validate_runtime(manifest["runtime"], target, PLATFORMS.keys() | WEB_TARGETS.keys())
+            files = {portable(f["path"]): f["sha256"] for f in manifest["files"]}
+            require(len({key.lower() for key in files}) == len(manifest["files"])
+                    and manifest["library"] in files and "core.json" not in files
+                    and any(key.startswith("licenses/") for key in files), "invalid historical manifest")
+            with zipfile.ZipFile(folder / name) as archive:
+                entries = archive.infolist()
+                require(len(entries) == len(files) + 1 <= MAX_ENTRIES
+                        and sum(e.file_size for e in entries) <= MAX_EXTRACTED
+                        and set(archive.namelist()) == set(files) | {"core.json"}
+                        and all(not e.is_dir() and not stat.S_ISLNK(e.external_attr >> 16) for e in entries),
+                        "invalid historical ZIP roster")
+                for key, sha in files.items():
+                    with archive.open(key) as stream:
+                        require(hashlib.file_digest(stream, "sha256").hexdigest() == sha, "bad historical file digest")
+                if "source-commit.txt" in files:
+                    require(archive.read("source-commit.txt") == pin["commit"].encode(), "wrong historical source")
+                if target in WEB_TARGETS:
+                    spec = json.loads(archive.read("web.json"))
+                    require(all(e.compress_type == zipfile.ZIP_STORED for e in entries)
+                            and {"bindings.js", "adapter.js", "shinki_emu_core.wasm"} <= files.keys()
+                            and manifest["library"] == "shinki_emu_core.wasm"
+                            and (spec["plugin_id"], spec["version"], spec["target"], spec["abi_layout"]) ==
+                            (plugin, tag, target, "53484b4900040002"), "wrong historical Web profile")
+                    if mirror is not None:
+                        mirror.mkdir(parents=True, exist_ok=True)
+                        dest = mirror / (digest + ".zip")
+                        if not dest.exists():
+                            dest.write_bytes((folder / name).read_bytes())
+                        require(hashlib.sha256(dest.read_bytes()).hexdigest() == digest, "mirror collision")
+            rows.append(dict(plugin_id=plugin, version=tag, abi=manifest["abi"], platform=platform,
+                             url=url, size=size, sha256=digest, license=pin["license"], release_tag=tag,
+                             runtime=manifest["runtime"], repo=repo))
+    return rows
+
+
 def public_v3(root, plugin, assigned, tag, mirror=None):
-    from stage_core import WEB_TARGETS
     repo = assigned.removeprefix(GITHUB)
     require(REPO.fullmatch(repo) and assigned == GITHUB + repo and safe_component(tag), "invalid source")
     release = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
     require(release["tag_name"] == tag and
             stable_v3(plugin, release), "expected published stable release")
+    pin = read_json(Path(__file__).with_name("early-releases.json")).get(plugin)
+    if pin and tag == pin["tag"]:
+        require(assigned == pin["repo"] and tagged_commit(repo, tag) == pin["commit"],
+                "historical source changed")
+        rows = early_release_rows(release, plugin, pin, mirror)
+
+        def asset_identity(value):
+            return sorted((a["id"], a["name"], a["size"], a["digest"], a["state"], a["browser_download_url"])
+                          for a in value["assets"])
+
+        current = github(f"repos/{repo}/releases/tags/{quote(tag, safe='')}")
+        require(stable_v3(plugin, current) and current["id"] == release["id"]
+                and current["tag_name"] == tag and asset_identity(current) == asset_identity(release)
+                and tagged_commit(repo, tag) == pin["commit"], "historical release changed")
+        return rows
+    from stage_core import WEB_TARGETS
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}
@@ -304,6 +380,8 @@ def main_v3():
         stage(args.root, args.stage_v3, commit, PLATFORMS | WEB_TARGETS,
               partial(public_v3, args.root, mirror=args.stage_v3 / "assets"))
         return
+    historical = {(plugin, row["tag"]) for plugin, row in
+                  read_json(Path(__file__).with_name("early-releases.json")).items()}
     for assignment in assignments:
         plugin = assignment.stem
         assigned = read_json(assignment)["repo"]
@@ -321,7 +399,7 @@ def main_v3():
                         "sgre-rs", "Project-Shinkirou/sgre-rs", "v0.1.0", 495743457):
                     continue
                 candidates = assets_for(release, repo, plugin)
-                if not has_web(release) and (not candidates or archived_assets(release, candidates, history)
+                if (plugin, release["tag_name"]) not in historical and not has_web(release) and (not candidates or archived_assets(release, candidates, history)
                                               or archived_assets(release, candidates, previous, pre_runtime=True)
                                               or legacy_only(candidates)):
                     continue

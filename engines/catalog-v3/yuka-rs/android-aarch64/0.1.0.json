@@ -1,0 +1,23 @@
+{
+  "plugin_id": "yuka-rs",
+  "version": "0.1.0",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/yuka-rs/releases/download/0.1.0/yuka-rs-aarch64-linux-android.zip",
+  "size": 3911164,
+  "sha256": "181cc5f7568af550b4c678436120bfd7850438439aa01d23f4b8a4bf6f6a1f51",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.0",
+  "runtime": {
+    "display_name": "Yuka RS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "yuka-rs",
+        "family_id": "yuka-system"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/yuka-rs"
+}
