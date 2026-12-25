@@ -1,0 +1,13 @@
+{
+  "vn_id": "v515",
+  "release_id": "r1071",
+  "emulator": "shinki.emu.ig-engine",
+  "emulator_version": "0.1.1",
+  "manager_version": "0.1.0-dev.2d2b302",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on System Epsilon E2 (Cartagra ~Tsuki Kurui no Yamai~ Japanese base with loose Chinese script/system overrides). Verified 266/266 packed + 263/263 loose scripts (143,103 records, 0 unsupported), full bmp/chara/system bitmaps, 25 BGM/210 SE/5,626 voice OggS archives, and 50 historical save slots offline. Published 0.1.1 ZIP headless Manager replay with clocked null audio reached snow title, START, prologue choice, and prologue train scene (800x600). Full-route completion, bidirectional native saves, and physical audio output remain unverified.",
+  "updated_at_unix_ms": 1798188800000
+}

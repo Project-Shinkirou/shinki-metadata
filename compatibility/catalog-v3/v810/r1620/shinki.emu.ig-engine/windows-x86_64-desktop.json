@@ -1,0 +1,13 @@
+{
+  "vn_id": "v810",
+  "release_id": "r1620",
+  "emulator": "shinki.emu.ig-engine",
+  "emulator_version": "0.1.1",
+  "manager_version": "0.1.0-dev.2d2b302",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on System Epsilon E1 (Kara no Shoujo First Press Edition). Verified 601/601 scripts (98,228 records, 0 unsupported), all 1,847/1,847 PACKDAT 0x10000 bitmaps (bmp.dat 528, chara.dat 972, system.dat 347), and 29 BGM/84 SE/6,374 voice OggS archives offline. Published 0.1.1 ZIP headless Manager replay with clocked null audio reached title menu, 49A250 chapter card, window2.bmp full-page backdrop, and vertical ruby dialogue with wait cursor (800x600). Full-route completion, same-edition native save interop, and physical audio output remain unverified.",
+  "updated_at_unix_ms": 1798188800001
+}

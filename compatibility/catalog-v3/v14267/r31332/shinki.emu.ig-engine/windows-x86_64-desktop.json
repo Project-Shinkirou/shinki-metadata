@@ -1,0 +1,13 @@
+{
+  "vn_id": "v14267",
+  "release_id": "r31332",
+  "emulator": "shinki.emu.ig-engine",
+  "emulator_version": "0.1.1",
+  "manager_version": "0.1.0-dev.2d2b302",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Playable on System Omega O1 (FLOWERS -Le volume sur printemps- First Press Limited Edition). Verified 89/89 IGA v2 scripts (0 unsupported, all reachable from start.s, all 7 endings/credits/OP reachable), all 7 media archives (system.iga 91, bgimage.iga 160, fgimage.iga 1,605, bgm.iga 20, se.iga 95, voice.iga, video.iga op.mpg) offline. Published 0.1.1 ZIP headless Manager replay with clocked null audio reached title menu, opening foreground card, and panoramic CG fade/pan (1280x720). Full-route completion, bidirectional native saves, and physical audio output remain unverified.",
+  "updated_at_unix_ms": 1798188800002
+}

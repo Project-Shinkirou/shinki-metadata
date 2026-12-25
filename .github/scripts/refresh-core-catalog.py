@@ -206,6 +206,11 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
                 "unreviewed Kaleido source")
         licenses.add("GPL-3.0-only")
     if not licenses and (plugin, repo, tag) == (
+            "shinki.emu.ig-engine", "Project-Shinkirou/shinki-emu-ig-engine", "0.1.1"):
+        require(tagged_commit(repo, tag) == "1740875a6d8fd6e627557ca6df8746b4d37360a0",
+                "unreviewed IG Engine source")
+        licenses.add("GPL-3.0-only")
+    if not licenses and (plugin, repo, tag) == (
             "shinki.emu.kid-engine", "Project-Shinkirou/shinki-emu-kid-engine", "0.1.0"):
         require(tagged_commit(repo, tag) == "c620b75268914ccf464d3fafc27ebd6b246eaf79",
                 "unreviewed KID source")
