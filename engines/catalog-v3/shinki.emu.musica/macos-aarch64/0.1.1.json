@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.musica",
+  "version": "0.1.1",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-musica/releases/download/0.1.1/shinki-emu-core-shinki-emu-musica-0.1.1-macos-aarch64.zip",
+  "size": 25649753,
+  "sha256": "4762620e9b118920b154a37984663baac178f268d55dce2cade30ef8cc728639",
+  "license": "MIT OR Apache-2.0",
+  "release_tag": "0.1.1",
+  "runtime": {
+    "display_name": "Shinki Musica",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.musica",
+        "family_id": "musica"
+      }
+    ],
+    "target": "aarch64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-musica"
+}
