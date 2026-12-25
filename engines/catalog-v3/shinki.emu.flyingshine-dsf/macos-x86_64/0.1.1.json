@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.flyingshine-dsf",
+  "version": "0.1.1",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf/releases/download/0.1.1/shinki-emu-core-shinki-emu-flyingshine-dsf-0.1.1-macos-x86_64.zip",
+  "size": 15218411,
+  "sha256": "1eb834a6c8b4eb7ae411242bbd6cd1ccde1b5523b812d06ccfafe6634015d3e2",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.1",
+  "runtime": {
+    "display_name": "Shinki FlyingShine DSF",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.flyingshine-dsf",
+        "family_id": "flyingshine-dsf"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf"
+}

@@ -1,0 +1,27 @@
+{
+  "plugin_id": "shinki.emu.ig-engine",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine/releases/download/0.1.2/shinki-emu-core-shinki-emu-ig-engine-0.1.2-android-aarch64.zip",
+  "size": 21965813,
+  "sha256": "4089afd268324566179ba7d5b3d6f24ce203632c6e0be4a76e3683d23832374f",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki IG Engine",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.system-epsilon",
+        "family_id": "system-epsilon"
+      },
+      {
+        "plugin_id": "shinki.emu.system-omega",
+        "family_id": "system-omega"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine"
+}

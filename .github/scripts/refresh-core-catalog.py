@@ -238,6 +238,18 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(tagged_commit(repo, tag) == "29866a59252baeeda576d953541ec9af041216dc",
                 "unreviewed PPSSPP source")
         licenses.add("GPL-2.0-or-later")
+    if (plugin, repo, tag) == ("shinki.emu.hunex-ps", "Project-Shinkirou/shinki-emu-hunex-ps", "0.1.1"):
+        require(tagged_commit(repo, tag) == "15edea834243aad419a3a8f06d98ebc1834a0245", "unreviewed hunex-ps source")
+        licenses.add("GPL-3.0-only")
+    if (plugin, repo, tag) == ("shinki.emu.kid-engine", "Project-Shinkirou/shinki-emu-kid-engine", "0.1.1"):
+        require(tagged_commit(repo, tag) == "40ca8dbaaa344df3de4e9cd2694cb4f6aeb4df91", "unreviewed kid-engine source")
+        licenses.add("GPL-3.0-only")
+    if (plugin, repo, tag) == ("shinki.emu.ig-engine", "Project-Shinkirou/shinki-emu-ig-engine", "0.1.2"):
+        require(tagged_commit(repo, tag) == "a7c6d3b7bc943ecf3fe4a62c43b616b2373a5e4b", "unreviewed ig-engine source")
+        licenses.add("GPL-3.0-only")
+    if (plugin, repo, tag) == ("shinki.emu.flyingshine-dsf", "Project-Shinkirou/shinki-emu-flyingshine-dsf", "0.1.1"):
+        require(tagged_commit(repo, tag) == "b4b432829a94cc606c3e5001c501fe47693dbdfe", "unreviewed flyingshine-dsf source")
+        licenses.add("GPL-3.0-only")
     native_sources = {
         ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-6"): "53d5f43e754d3d1a1aa11b32c298220536a6cd8f",
         ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-5"): "8c7b934c546d7dfb748292fdab3e707f78d4adf5",
