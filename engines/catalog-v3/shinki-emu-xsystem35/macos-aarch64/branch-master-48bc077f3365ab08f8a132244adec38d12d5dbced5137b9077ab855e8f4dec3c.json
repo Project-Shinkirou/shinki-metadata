@@ -1,0 +1,37 @@
+{
+  "plugin_id": "shinki-emu-xsystem35",
+  "version": "branch-master-48bc077f3365ab08f8a132244adec38d12d5dbced5137b9077ab855e8f4dec3c",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-aarch64",
+  "url": "https://github.com/Project-Shinkirou/xsystem35-sdl2/releases/download/2.20.0-shinki-1/shinki-emu-core-shinki-emu-xsystem35-branch-master-48bc077f3365ab08f8a132244adec38d12d5dbced5137b9077ab855e8f4dec3c-macos-aarch64.zip",
+  "size": 6188733,
+  "sha256": "78c83662d0d9e8a3dbc38f8009d3f4cbdf1d1d08df72ae63d3dbc8ef49460a5b",
+  "license": "GPL-2.0-or-later",
+  "release_tag": "2.20.0-shinki-1",
+  "runtime": {
+    "display_name": "xsystem35-sdl2",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki-emu-xsystem35",
+        "family_id": "system35"
+      }
+    ],
+    "target": "aarch64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/kichikuou/xsystem35-sdl2",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "commit": "4cabebfdfe97a0aaeffc16acb2c3db112465f5a6"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
+      "branch": "shinki",
+      "commit": "22bac20c272a0ab5caf41ec896e84ca70eaa4865"
+    },
+    "release_sequence": 1
+  }
+}

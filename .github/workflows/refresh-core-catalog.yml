@@ -43,7 +43,7 @@ jobs:
         if: steps.queue.outputs.pending == 'false'
         with:
           repository: Project-Shinkirou/ShinkiEMU-CoreKit
-          ref: 957a1ad00ed95ec90d1d573d9f22734d94281b01
+          ref: ef9470d5df4487caa0b1592a5397ab6edd6dd2ec
           path: .work/corekit
           persist-credentials: false
       - name: Detect and verify published core packages

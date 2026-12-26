@@ -80,5 +80,12 @@
       "commit": "41a7310137fa7527a540f9d6dd8e4746242df191",
       "license": "GPL-3.0-only"
     }
+  },
+  "shinki-emu-xsystem35": {
+    "2.20.0-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
+      "commit": "22bac20c272a0ab5caf41ec896e84ca70eaa4865",
+      "license": "GPL-2.0-or-later"
+    }
   }
 }
