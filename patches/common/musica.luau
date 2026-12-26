@@ -1,8 +1,18 @@
--- Extract ordered display-name translations from pinned PE32 resources.
+-- Extract the pinned speaker-name table for the native SC loader.
+-- PAZ decoding and script parsing use the same native readers as Musica.
 local musica = {}
+local roles = { "bg", "bgm", "scr", "st", "sys", "se", "voice", "mov" }
 
 local function reject(ctx, message)
     ctx.fail("UNSUPPORTED_INPUT", message)
+end
+
+local function checked_source(ctx, root, path, fingerprint)
+    local source = ctx.open(root, path)
+    if source:size() ~= fingerprint.size or source:sha256() ~= fingerprint.sha256 then
+        reject(ctx, "Musica input fingerprint does not match the supported edition")
+    end
+    return source
 end
 
 local function origin_hash(raw)
@@ -61,6 +71,61 @@ function musica.names(ctx, executable, patch, layout)
         hash_collision_policy = "first_record",
         names = names,
         dialogue = ctx.json.decode("[]"),
+    }
+end
+
+function musica.apply_names(ctx, edition)
+    -- r18_cn has a genuine rank-5 overlay consumer in the original executable.
+    -- These inputs have no such directory; another edition needs native pairing.
+    if edition.reject_r18 and ctx.exists("source", "r18_cn") then
+        reject(ctx, "This edition does not include a verified r18_cn archive overlay")
+    end
+    local executable = checked_source(ctx, "source", edition.executable, edition.exe)
+    local patch_root = if ctx.exists("patch", edition.dll) then "patch" else "source"
+    local patch = checked_source(ctx, patch_root, edition.dll, edition.patch)
+    local sources = {}
+    for index, role in ipairs(roles) do
+        ctx.check_cancelled()
+        ctx.progress("Checking Musica resource identity", index - 1, #roles)
+        sources[role] = checked_source(ctx, "source", role .. ".paz", edition.archives[role])
+    end
+    local names = musica.names(ctx, executable, patch, edition.layout)
+    local key_root = if ctx.exists("source", "key.toml") then "source" else "patch"
+    local key_source = ctx.open(key_root, "key.toml")
+    if key_source:size() == 0 or key_source:size() > 1024 * 1024 then
+        reject(ctx, "Musica requires an existing bounded private key.toml")
+    end
+    local key = ctx.toml.decode(buffer.tostring(key_source:read(0, key_source:size())))
+    local copy = ctx.load("common/copy.luau")
+    for index, role in ipairs(roles) do
+        ctx.check_cancelled()
+        ctx.progress("Copying unchanged Musica resources", index - 1, #roles)
+        ctx.copy("source", role .. ".paz", role .. ".paz")
+    end
+    ctx.check("Musica profile",key.schema=="shinki.emu.musica.keys.v2","Expected a native v2 profile")
+    ctx.copy(key_root,"key.toml","key.toml")
+    ctx.copy("source",edition.executable,edition.executable)
+    local copied = {}
+    for _, path in pairs(key.texture_overrides or {}) do
+        if not copied[path] then
+            copy.files(ctx, key_root, { path })
+            copied[path] = true
+        end
+    end
+    local output = ctx.create("musica-names.json")
+    output:write(0, buffer.fromstring(ctx.json.encode(names)))
+    output:close()
+    if ctx.exists("source", "musica.frontend.json") then
+        ctx.copy("source", "musica.frontend.json", "musica.frontend.json")
+    end
+    return {
+        plugin_id = "shinki.emu.musica",
+        required_capabilities = 256,
+        configuration = ctx.load("common/musica_title.luau")(ctx, edition.executable, {
+            profile_file = "key.toml",
+            script_encoding = "gbk",
+            localization_file = "musica-names.json",
+        }),
     }
 end
 

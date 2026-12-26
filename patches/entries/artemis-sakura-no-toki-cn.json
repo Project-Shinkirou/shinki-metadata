@@ -1,0 +1,47 @@
+{
+  "id": "artemis-sakura-no-toki-cn",
+  "title": {
+    "zh-CN": "樱之刻：简体中文资源整合",
+    "en": "Sakura no Toki — Simplified Chinese resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "art3m1s-core"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/artemis-sakura-no-toki-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将本地汉化分卷作为原生 PFS 资源安装，保留原版影片及中文影片目录。",
+    "en": "Installs the local translation as native PFS volumes and preserves both movie directories."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "artemis-sakura-no-toki-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r100278",
+      "vn_id": "v20431",
+      "title": {
+        "zh-CN": "樱之刻",
+        "en": "Sakura no Toki"
+      },
+      "edition": "Windows, 2024 Simplified Chinese patch with .021, .022 and .030",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "sakuranotoki.exe",
+          "size": 5277912,
+          "sha256": "d1d82f8e517a44cfa612496262a3d26e08a4dbdc07a9dba19ef55dad6475fb9c"
+        },
+        {
+          "path": "sakuranotoki.pfs.010",
+          "size": 325936,
+          "sha256": "1d842ed07daa4abb865634d54f9562f516564c4b92cf11eb77e9f6cf7c33d802"
+        }
+      ]
+    }
+  ]
+}

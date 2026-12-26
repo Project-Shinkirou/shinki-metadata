@@ -1,0 +1,47 @@
+{
+  "id": "musica-eden-cn",
+  "title": {
+    "zh-CN": "eden 中文姓名资源",
+    "en": "eden Chinese name resources"
+  },
+  "version": "0.3.0",
+  "emulators": [
+    "shinki.emu.musica"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/musica-eden-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "从用户提供的已汉化发行版整理中文姓名资源。需要支持 localization_file 的 Musica 核心。请使用独立输出目录。",
+    "en": "Prepares local Chinese name resources for the pinned translated edition. Requires a Musica core with localization_file support. Use a separate output directory."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "musica-eden-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r96958",
+      "vn_id": "v1286",
+      "title": {
+        "zh-CN": "eden*",
+        "en": "eden*"
+      },
+      "edition": "Internet download",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "eden_en.exe",
+          "size": 2267992,
+          "sha256": "7b0f4be87c1296e62b7425d2ee3470e337e51921c4e28adba67d4a3cfed50fc3"
+        },
+        {
+          "path": "scr.paz",
+          "size": 749972,
+          "sha256": "713fd44396e32069bebf372f28ec43a9522d3db01262b7684d0d96b06757bdc7"
+        }
+      ]
+    }
+  ]
+}

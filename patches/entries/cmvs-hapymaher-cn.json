@@ -1,0 +1,57 @@
+{
+  "id": "cmvs-hapymaher-cn",
+  "title": {
+    "zh-CN": "幸福噩梦：中文脚本与界面资源",
+    "en": "Hapymaher — Chinese script resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-cmvs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/cmvs-hapymaher-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将指定版本的 151 个脚本和 110 个 PNG 文件整理为本地资源。需要支持脚本覆盖的 CrySirror。按本地字形表转换文字。已验证中文标题与开场，未验证全篇。",
+    "en": "Stages 151 local PS3 scripts and 110 PNG files. Requires CrySirror with script overlays. Uses the supplied glyph table. Chinese title and opening verified. Full story untested."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "cmvs-hapymaher-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r56370",
+      "vn_id": "v10957",
+      "title": {
+        "zh-CN": "幸福噩梦",
+        "en": "Hapymaher"
+      },
+      "edition": "Windows MAI translation",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "cmvs32.exe",
+          "size": 1737216,
+          "sha256": "d5d329cb73dd80510259c0f6318feeef5b3224ccffd73f1e13e3fc93dfcc33aa"
+        },
+        {
+          "path": "cmvs64.exe",
+          "size": 1192448,
+          "sha256": "3f3ff8e74027166b16f4e279ce63d3cbee71abf4a5629e3fded33141b3e3b44d"
+        },
+        {
+          "path": "data/pack/start.ps3",
+          "size": 1315,
+          "sha256": "afea766208410ea1903ea803487372cebf79ea343bccfcc8bf86cb1184475168"
+        },
+        {
+          "path": "data/pack/script.cpz",
+          "size": 9266893,
+          "sha256": "ae25d8e3bd2a2f7539c81dafe0b6cba445c5c346c6c26f7702337e10a86ed103"
+        }
+      ]
+    }
+  ]
+}

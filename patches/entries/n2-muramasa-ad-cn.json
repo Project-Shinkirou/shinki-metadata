@@ -1,0 +1,47 @@
+{
+  "id": "n2-muramasa-ad-cn",
+  "title": {
+    "zh-CN": "装甲恶鬼村正 邪念篇：中文 NPA 资源整合",
+    "en": "Muramasa Janen Hen — Chinese archive overlay"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-n2system"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/n2-muramasa-ad-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将已安装版或解包后的中文修正包 nss.npa 放入独立目录，原样保留 NPA。不包含核心所需的私有资源，未验证启动。",
+    "en": "Stages the supplied localized nss.npa alongside the original archives without modifying them. Private runtime resources are not supplied. Startup remains unverified."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "n2-muramasa-ad-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r40656",
+      "vn_id": "v4707",
+      "title": {
+        "zh-CN": "装甲恶鬼村正 邪念篇",
+        "en": "Muramasa Janen Hen"
+      },
+      "edition": "Windows with installed Chinese NPA resources",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "system.npa",
+          "size": 2576,
+          "sha256": "c3aeed1a6b13a55480970ee98f8e5b9fabfbb3256a19f240963c531588c45b80"
+        },
+        {
+          "path": "cg.npa",
+          "size": 1402084625,
+          "sha256": "f20f41cb6695b0749e7c539f3ea28b61fd3c38d7600a8b62e52f48a003cf9ed8"
+        }
+      ]
+    }
+  ]
+}

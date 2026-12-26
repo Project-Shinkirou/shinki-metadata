@@ -1,0 +1,47 @@
+{
+  "id": "will-cross-channel-cn",
+  "title": {
+    "zh-CN": "CROSS†CHANNEL 复刻版：中文界面图包",
+    "en": "CROSS†CHANNEL Reprint — Chinese interface archives"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-willplus"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/will-cross-channel-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "仅将三个 .chs 图包安装到原生 ARC 位置。当前核心未识别 WSC 版，不处理 textpack.bin。",
+    "en": "Places three translated image banks in native ARC slots. This WSC edition is not recognized by the current core. textpack.bin is not applied."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "will-cross-channel-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r25714",
+      "vn_id": "v66",
+      "title": {
+        "zh-CN": "CROSS†CHANNEL 复刻版",
+        "en": "CROSS†CHANNEL Reprint"
+      },
+      "edition": "Windows Reprint v0.992 localized assets",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "CROSSCHANNEL.exe",
+          "size": 1284608,
+          "sha256": "f1ecaa413053c6b3a40fd5a4f55135149b2ab5e1e1821061823c37b068d06b7d"
+        },
+        {
+          "path": "Rio.arc",
+          "size": 2556917,
+          "sha256": "d16e4a30bbdd9f62591518fc9f8b6f8493bf43e0a8d9db8aad5eabf275685803"
+        }
+      ]
+    }
+  ]
+}

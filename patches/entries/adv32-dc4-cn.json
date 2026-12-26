@@ -1,0 +1,52 @@
+{
+  "id": "adv32-dc4-cn",
+  "title": {
+    "zh-CN": "D.C.4：中文 MES 与界面安装",
+    "en": "D.C.4 — Chinese scenario and interface resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "shinki.emu.adv32"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/adv32-dc4-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将用户提供的 DC4CNPATCH03 资源和授权字体适配至原版 ADV32 目录，不安装启动器。",
+    "en": "Installs scenario and UI resources from the supplied DC4CNPATCH03 package and maps its display font without installing the launcher."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "adv32-dc4-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r59741",
+      "vn_id": "v24351",
+      "title": {
+        "zh-CN": "D.C.4",
+        "en": "D.C.4"
+      },
+      "edition": "2019 Japanese Windows package, DC4CNPATCH03",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "DC4.exe",
+          "size": 927232,
+          "sha256": "ff14196edfbf53dc03d78aaf0c0d76603ef7d9438ef541b47d6f0503a137a534"
+        },
+        {
+          "path": "Advdata/MES/start.mes",
+          "size": 19674,
+          "sha256": "88eba140c1cba9543a25aa9e1a6ca22db21fc06ac778a11712a407eeee6fbc3a"
+        },
+        {
+          "path": "Advdata/MES/config.mes",
+          "size": 44676,
+          "sha256": "70bfbc57879d78dd47fe91c43571312e1033e4535fa4ef1a72dd93eaf49fedab"
+        }
+      ]
+    }
+  ]
+}

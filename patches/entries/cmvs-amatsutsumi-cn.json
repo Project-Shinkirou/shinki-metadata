@@ -1,0 +1,57 @@
+{
+  "id": "cmvs-amatsutsumi-cn",
+  "title": {
+    "zh-CN": "天津罪：界面、影片与脚本导出",
+    "en": "Amatsutsumi — Interface, movies and scenario export"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-cmvs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/cmvs-amatsutsumi-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "导入 114 张 PNG 和 6 部影片，另保存 86 个脚本。当前核心无法解析这些脚本，正文沿用原版。未处理 Mosic.pk。",
+    "en": "Stages 114 PNGs and six movies, retaining 86 scripts separately. The core cannot read these scripts yet, so dialogue remains original. Mosic.pk is excluded."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "cmvs-amatsutsumi-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r44574",
+      "vn_id": "v18852",
+      "title": {
+        "zh-CN": "天津罪",
+        "en": "Amatsutsumi"
+      },
+      "edition": "Japanese Windows package with local Chinese PKP archives",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "cmvs32.exe",
+          "size": 1755136,
+          "sha256": "8b09e6b23e0eeaecccf6a584cb94720d239c00f177ed02036ab8845120d99197"
+        },
+        {
+          "path": "cmvs64.exe",
+          "size": 1216000,
+          "sha256": "dc74d2001387ae1aefbdc4204216de5ebb9d3896009280720c4e7a91b42d84f5"
+        },
+        {
+          "path": "data/pack/start.ps3",
+          "size": 1295,
+          "sha256": "14a5f200dc0c8dfc00cbc1c3293d09849fd4da060ecdc1d6cbced031691a4986"
+        },
+        {
+          "path": "data/pack/script.cpz",
+          "size": 6210473,
+          "sha256": "92b367e8c3d2791f1dd2ca8426581974fbb640d2766f2e82ab12383d2f5359e4"
+        }
+      ]
+    }
+  ]
+}

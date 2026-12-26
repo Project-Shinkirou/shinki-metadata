@@ -1,0 +1,47 @@
+{
+  "id": "leaf-wa2-cn",
+  "title": {
+    "zh-CN": "白色相簿 2：本篇简体中文资源整合",
+    "en": "White Album 2 — Simplified Chinese resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "whitealbum2-Android"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/leaf-wa2-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "整理本地 CK-GAL 本篇汉化 PAK、界面与字体。特典盘请使用独立配方。",
+    "en": "Uses the local CK-GAL script bank, graphics and font resources for the main game. The bonus disc has a separate recipe."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "leaf-wa2-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r17326",
+      "vn_id": "v7771",
+      "title": {
+        "zh-CN": "白色相簿 2",
+        "en": "White Album 2"
+      },
+      "edition": "Windows IC + CC Set Edition with CK-GAL translation",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "WA2.exe",
+          "size": 1220608,
+          "sha256": "c395d93f74695d2bb7a4fb2fe30486a5d37715b4c30bf20451883569bba3990b"
+        },
+        {
+          "path": "script.pak",
+          "size": 4737168,
+          "sha256": "3445cf57d0c3b611380769a13745bde01e7557fd5467237a37d882be299f6d63"
+        }
+      ]
+    }
+  ]
+}

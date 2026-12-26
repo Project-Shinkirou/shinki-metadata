@@ -1,0 +1,47 @@
+{
+  "id": "rscript-forest-cn",
+  "title": {
+    "zh-CN": "Forest：中文脚本与图像资源",
+    "en": "Forest — Chinese scenario and image resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-rscript"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/rscript-forest-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "从 1.1 版汉化资源中导出脚本、图片和影片，不加载补丁 DLL。当前 CrySirror 尚未支持原版 1.6.1.7。",
+    "en": "Extracts localized resources without loading the patch DLL. CrySirror does not yet support original engine revision 1.6.1.7."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "rscript-forest-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r79141",
+      "vn_id": "v599",
+      "title": {
+        "zh-CN": "Forest",
+        "en": "Forest"
+      },
+      "edition": "Windows, installed Simplified Chinese 1.1 patch",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "Forest.exe",
+          "size": 430080,
+          "sha256": "8eb71d07304d362ec26cc47d93c6ef5854b5acadd7c9fe941755ad50820a3e56"
+        },
+        {
+          "path": "scr.xfl",
+          "size": 1539983,
+          "sha256": "8bc16affe0c131f1ade9a07a87c6c8eab6d9a07410429e586308a4d3924ee4d6"
+        }
+      ]
+    }
+  ]
+}

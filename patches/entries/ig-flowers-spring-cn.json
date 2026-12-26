@@ -1,0 +1,47 @@
+{
+  "id": "ig-flowers-spring-cn",
+  "title": {
+    "zh-CN": "FLOWERS 春篇：中文补丁资源导出",
+    "en": "FLOWERS Spring — Translation resource export"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "shinki.emu.system-omega"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/ig-flowers-spring-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "导出本地补丁中的五个 IGA 资源包，保留原版游戏资源。核心尚未实现这些附加包的名称映射，不能保证显示中文。",
+    "en": "Exports five IGA volumes without installing the launcher DLL. The core still needs name mapping for the additional archives. Chinese playback is not verified."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "ig-flowers-spring-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r47396",
+      "vn_id": "v14267",
+      "title": {
+        "zh-CN": "FLOWERS 春篇",
+        "en": "FLOWERS Spring"
+      },
+      "edition": "Windows Spring translation 2.0 with local FLOWERS_CHS.exe",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "FLOWERS.exe",
+          "size": 235008,
+          "sha256": "bd51906e3c4a7ddc3c361c38b9e6d1cde33e65891d02002b62d313c7ce54c5ec"
+        },
+        {
+          "path": "script.iga",
+          "size": 1568726,
+          "sha256": "6daadc2bb91fada2f4709f3ef7a668f1427719ded4d3a5958b8a2832a12c6dc5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "flyingshine-carnival-cn",
+  "title": {
+    "zh-CN": "CARNIVAL：已安装汉化版资源",
+    "en": "CARNIVAL — Installed Chinese edition"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "shinki.emu.flyingshine-dsf"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/flyingshine-carnival-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "导入汉化 CG 并启用 GBK，保留原始游戏目录中的 script.pd。未移植启动器中的额外功能，已验证开场中文对白。",
+    "en": "Installs the translated CG bank, retains the installed script.pd and selects GBK. Launcher functions are excluded. Chinese opening dialogue verified."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "flyingshine-carnival-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r20133",
+      "vn_id": "v1001",
+      "title": {
+        "zh-CN": "CARNIVAL",
+        "en": "CARNIVAL"
+      },
+      "edition": "Windows Chinese patch with localized cg.pd",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "carnival.exe",
+          "size": 626688,
+          "sha256": "aef77ebbb62c4f2efa40c8aea13261da32fb8ca006975a0fa960d23d92613f58"
+        },
+        {
+          "path": "script.pd",
+          "size": 877203,
+          "sha256": "45c3c8dbb5db06bf2f0be5ca5d4793de6f56e5d5859ed323630682d81a10ea07"
+        }
+      ]
+    }
+  ]
+}

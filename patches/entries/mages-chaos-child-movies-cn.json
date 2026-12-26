@@ -1,0 +1,47 @@
+{
+  "id": "mages-chaos-child-movies-cn",
+  "title": {
+    "zh-CN": "CHAOS;CHILD：中文影片包",
+    "en": "CHAOS;CHILD — Chinese movie overlay"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "impacto"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/mages-chaos-child-movies-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "补丁目录请选择 MOVIE.zip 解压后包含 USRDIR 的目录。仅替换 22 个影片，不加载安装器和 data.wpk，未适配正文。",
+    "en": "Select the extracted MOVIE.zip directory containing USRDIR. Replaces 22 movies only. Does not install data.wpk, launchers or translated dialogue."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "mages-chaos-child-movies-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r61617",
+      "vn_id": "v14018",
+      "title": {
+        "zh-CN": "CHAOS;CHILD",
+        "en": "CHAOS;CHILD"
+      },
+      "edition": "Steam Windows, 2019 with Chinese MOVIE.zip",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "Game.exe",
+          "size": 10402160,
+          "sha256": "3019451db5d5dc7ff13a24008601dbf05c57a670fadf4e112ce1057b46e50535"
+        },
+        {
+          "path": "USRDIR/script.mpk",
+          "size": 8376340,
+          "sha256": "54b29d4a048d6bd8fdc82dee15f443eb6977b72a2a10da79ef4837f991ba6052"
+        }
+      ]
+    }
+  ]
+}

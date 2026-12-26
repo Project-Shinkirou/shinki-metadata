@@ -1,0 +1,57 @@
+{
+  "id": "cmvs-hapymaher-fd-cn",
+  "title": {
+    "zh-CN": "幸福噩梦 FD：中文脚本与界面资源",
+    "en": "Hapymaher Fragmentation Dream — Chinese script resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "crysirror-cmvs"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/cmvs-hapymaher-fd-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将指定版本的 241 个脚本和 70 个 PNG 文件整理为本地资源。需要支持脚本覆盖的 CrySirror。按本地字形表转换文字。已验证中文标题与开场，未验证全篇。",
+    "en": "Stages 241 local PS3 scripts and 70 PNG files. Requires CrySirror with script overlays. Uses the supplied glyph table. Chinese title and opening verified. Full story untested."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "cmvs-hapymaher-fd-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r71579",
+      "vn_id": "v13108",
+      "title": {
+        "zh-CN": "幸福噩梦 FD",
+        "en": "Hapymaher Fragmentation Dream"
+      },
+      "edition": "Windows MAI translation",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "cmvs32.exe",
+          "size": 1737728,
+          "sha256": "9bc51d7f3f9170cb953b20d2b7cb7c2a1e7e7c6e0dd1e0dcb48969298dcf3646"
+        },
+        {
+          "path": "cmvs64.exe",
+          "size": 1192448,
+          "sha256": "3f3ff8e74027166b16f4e279ce63d3cbee71abf4a5629e3fded33141b3e3b44d"
+        },
+        {
+          "path": "data/pack/start.ps3",
+          "size": 1338,
+          "sha256": "9e4deb1b1c526d1abdee18fedbf7da622fc09a0e23550bc32e928146b6ba72f0"
+        },
+        {
+          "path": "data/pack/script.cpz",
+          "size": 5859253,
+          "sha256": "13f8699c9ca44cd43731526aaf0abb5166026c2248d028aadcdd0d80ebcd1ea6"
+        }
+      ]
+    }
+  ]
+}

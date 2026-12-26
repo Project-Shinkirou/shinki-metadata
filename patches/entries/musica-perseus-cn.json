@@ -1,0 +1,52 @@
+{
+  "id": "musica-perseus-cn",
+  "title": {
+    "zh-CN": "夏空的英仙座：旧版转换结果迁移",
+    "en": "Natsuzora no Perseus — Import previously converted resources"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "shinki.emu.musica"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/musica-perseus-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "需提供旧版 v1 转换目录及其回执，校验并迁移已导出的 SC、图片、字体和字幕。不能直接读取旧启动器或 MYS 包。",
+    "en": "Requires the v1 native output directory and receipt. Migrates previously exported SC, images, fonts and subtitles. Does not process the original launcher or MYS package."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "musica-perseus-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r36790",
+      "vn_id": "v10597",
+      "title": {
+        "zh-CN": "夏空的英仙座",
+        "en": "Natsuzora no Perseus"
+      },
+      "edition": "Windows, native resources exported by the legacy recipe",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "perseus.exe",
+          "size": 1875456,
+          "sha256": "f5d0dd7feaff814093325e48059b3b6398dd554bdedbab16ea48b086ea77523a"
+        },
+        {
+          "path": "scr.paz",
+          "size": 1914452,
+          "sha256": "8d0134ff74e527ed4dac5730959908fc6971577d5ac43b106cceab0cea8dd48c"
+        },
+        {
+          "path": "sys.paz",
+          "size": 32418204,
+          "sha256": "b3e0c5c3aa98c69bd4aadead0d0896b1a3c3cd4c0ab2f1c65221b5c91c6b7a27"
+        }
+      ]
+    }
+  ]
+}

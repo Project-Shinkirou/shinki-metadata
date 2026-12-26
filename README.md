@@ -77,6 +77,27 @@ return { plugin_id = "shinki.emu.musica", configuration = {} }
 
 ## Catalog Recipe Notes
 
+### Local Chinese editions
+
+Use a **new directory** for these recipes. Keep the original installation, saves and downloaded patch together until you have checked the output. A conversion receipt verifies the file transaction. A compatible core and its own edition support are still required.
+
+| Recipe | Required local input | Coverage |
+|---|---|---|
+| [eden*](patches/entries/musica-eden-cn.json), [ef first](patches/entries/musica-ef-first-cn.json) | Installed translated Windows edition, native Musica profile and matching name DLL | Chinese name table, original title menu, New Game and Load. Requires a core with `localization_file`. |
+| [Yorino](patches/entries/musica-yorino-cn.json) | Installed Chinese PAZ banks, ACR data and native profile | Native title, script names, background overrides and original Chinese text. Some effects cannot be written to a native slot. |
+| [Natsuzora no Perseus](patches/entries/musica-perseus-cn.json) | Original game and a **previously converted v1 directory** with its receipt | Imports the plain localized files. The original launcher and MYS alone are insufficient. |
+| [Sakura no Toki](patches/entries/artemis-sakura-no-toki-cn.json) | Installed Chinese edition with PFS parts 021, 022 and 030 | Localized title and introductory scene verified. |
+| [DC4](patches/entries/adv32-dc4-cn.json) | Japanese package and extracted DC4CNPATCH03 folder containing `patch/_dc4cn` | 478 scenarios, 25 interface images and local font mapping. The original optical volume check remains in effect. |
+| [White Album 2](patches/entries/leaf-wa2-cn.json) | IC + CC edition and installed CK-GAL banks | Selects the main game's script and graphics banks. See below for the bonus disc. |
+| [Hapymaher](patches/entries/cmvs-hapymaher-cn.json), [Fragmentation Dream](patches/entries/cmvs-hapymaher-fd-cn.json) | Installed MAI translation, including `mai/sc` and `mai/pic` | CMVS scenario images and PNG interface overrides. Requires the corresponding CrySirror revision. |
+| [Amatsutsumi](patches/entries/cmvs-amatsutsumi-cn.json) | Installed edition with `Pk` | PNG and movie resources. Exported scripts are kept separate because the current core cannot load them. |
+| [Forest](patches/entries/rscript-forest-cn.json) | Chinese 1.1 installation | Resource conversion only. The current player rejects engine 1.6.1.7. |
+| [CARNIVAL](patches/entries/flyingshine-carnival-cn.json), [CROSS†CHANNEL](patches/entries/will-cross-channel-cn.json) | Installed Chinese assets | Chinese opening dialogue verified for CARNIVAL. CROSS†CHANNEL supplies UI archives only. WSC playback is not supported by the tested WillPlus core. |
+| [FLOWERS Spring](patches/entries/ig-flowers-spring-cn.json), [Kara no Shoujo](patches/entries/ig-kara-no-shojo-cn.json) | Installed Chinese assets | IGA export or loose UI and opening resources. Dialogue replacement has not been established. |
+| [Muramasa](patches/entries/n2-muramasa-cn.json), [Janen Hen](patches/entries/n2-muramasa-ad-cn.json) | Matching local NPA banks | Stages existing archives. The installations tested lack the additional private data required by the player. |
+| [CHAOS;CHILD](patches/entries/mages-chaos-child-movies-cn.json) | Steam edition and extracted MOVIE.zip with its USRDIR directory | Movie overlay only. The patch does not install the separate text launcher. |
+
+
 ### Leaf (`whitealbum2-Android`)
 
 Maintained in [Project-Shinkirou/whitealbum2-Android](https://github.com/Project-Shinkirou/whitealbum2-Android).

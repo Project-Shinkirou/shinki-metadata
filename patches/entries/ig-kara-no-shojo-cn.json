@@ -1,0 +1,47 @@
+{
+  "id": "ig-kara-no-shojo-cn",
+  "title": {
+    "zh-CN": "壳之少女：汉化界面和片头",
+    "en": "Kara no Shoujo — Chinese UI and opening movie"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "shinki.emu.system-epsilon"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/ig-kara-no-shojo-cn.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "从安装目录导入独立的汉化界面图和片头。沿用原版 script.dat，不提取汉化启动器内部的文本。",
+    "en": "Imports installed loose UI images and the Chinese opening. The original script.dat remains in use. No launcher text is extracted."
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "ig-kara-no-shojo-cn.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r20132",
+      "vn_id": "v810",
+      "title": {
+        "zh-CN": "壳之少女",
+        "en": "Kara no Shoujo"
+      },
+      "edition": "Windows with installed Chinese graphics and sh_opcn.mpg",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "殻ノ少女.exe",
+          "size": 1527808,
+          "sha256": "a25419d8f8561b118b7bef863b8f5ec27941dc12708557a5e6b8f53718a4118e"
+        },
+        {
+          "path": "script.dat",
+          "size": 2029300,
+          "sha256": "6e7e21f334ab4e6fa481ab366fae9bcaf31f7ddbd0239ac07588b7aed7516887"
+        }
+      ]
+    }
+  ]
+}
