@@ -148,6 +148,8 @@ def stage(root, output, commit, platforms, verify_release):
     # Native cores first released on v3 have no entry in the archived v2 inventory.
     native = root / "compatibility/catalog-v3"
     slots = {(r["plugin_id"], r["version"], r["platform"]) for r in rows}
+    slots.update((impl["plugin_id"], r["version"], r["platform"])
+                 for r in rows for impl in r["runtime"].get("implementations", []))
     paths = sorted(native.glob("*/*/*/*.json"))
     if paths:
         schema = json.loads((root / "schema/compatibility.v5.schema.json").read_bytes())

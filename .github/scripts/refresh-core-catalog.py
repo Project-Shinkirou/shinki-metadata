@@ -611,6 +611,11 @@ def discover(root, assignment):
     licenses = {row["license"] for row in runtime or legacy}
     if plugin == "crysirror-nightly" and not licenses:
         licenses.add("MPL-2.0")
+    # A producer that started on ABI v4 has no historical license row.
+    # Classify the authenticated release before attempting a legacy import.
+    # The v3 path still checks the reviewed source, license and every ZIP.
+    if not licenses and not legacy_only(assets):
+        return []
     require(len(licenses) == 1, f"{repo}/{tag}: needs a reviewed catalog license")
 
     rows = verified_rows(repo, plugin, release, assets, next(iter(licenses)))

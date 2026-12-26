@@ -154,6 +154,21 @@ class Catalog(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown or mixed"):
             classify(old, ABI)
 
+    def test_v4_only_release_needs_no_archived_v3_license(self):
+        discover = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))["discover"]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            producer = root / "example.json"
+            producer.write_bytes(encode(dict(repo="https://github.com/Project-Shinkirou/example")))
+            release = dict(tag_name="1.0.0", id=1, draft=False, prerelease=False, published_at="2026")
+            assets = {"windows-x86_64": ("target", "1.0.0", "name", "url", 1, "a" * 64)}
+            with patch.dict(discover.__globals__, github=lambda *a, **kw: [[release]],
+                            assets_for=lambda *a: assets, legacy_only=lambda a: False):
+                self.assertEqual(discover(root, producer), [])
+                with patch.dict(discover.__globals__, legacy_only=lambda a: True):
+                    with self.assertRaisesRegex(ValueError, "reviewed catalog license"):
+                        discover(root, producer)
+
     def test_mixed_and_rollback(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -173,6 +188,8 @@ class Catalog(unittest.TestCase):
                 for target, platform in platforms.items():
                     row = dict(plugin_id=plugin, repo=repo, version=version, release_tag=version,
                                platform=platform, abi=ABI, runtime=dict(target=target))
+                    if platform == "windows-x86_64" and version == "2.0.0":
+                        row["runtime"]["implementations"] = [dict(plugin_id="logical", family_id="demo")]
                     if platform == "web-wasm32":
                         digest = row["sha256"] = sha(version.encode())
                         key = (plugin, version, digest)
@@ -218,6 +235,14 @@ class Catalog(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "native report"):
                     stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
             native.unlink()
+            child = native.parents[1] / "logical" / native.name
+            child.parent.mkdir()
+            child.write_bytes(encode(dict(entry, emulator="logical")))
+            stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+            child.write_bytes(encode(dict(entry, emulator="logical", emulator_version="1.0.0")))
+            with self.assertRaisesRegex(ValueError, "native report"):
+                stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
+            child.unlink()
             report = root / "compatibility/entries/v1/r1/example/web-wasm32-browser.json"
             report.parent.mkdir(parents=True)
             report.write_bytes(encode(dict(platform="web", notes=json.dumps(dict(kind="synthetic")))))

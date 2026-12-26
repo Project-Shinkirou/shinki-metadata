@@ -25,8 +25,10 @@ assets by digest. The GitHub immutable flag is optional. Recheck release and ass
 
 Native reports for v3-only releases use the v5 fields under
 `compatibility/catalog-v3/<vid>/<rid>/<plugin>/<platform>-<arch>-<variant>.json`.
-The version and target must match a verified release. Keep existing v1/v2
-reports under `compatibility/entries`; the portal merges them into v3.
+The version and target must match a verified release for the package ID or
+one of its declared implementations. The intake tool checks this binding
+against the reviewed catalog. Existing reports under `compatibility/entries`
+keep their paths. The portal merges the two collections into v3.
 
 Web compatibility uses the v5 report form with web, wasm32 and browser. The
 notes field contains JSON with kind authorized-work, target, browser,
