@@ -1,0 +1,27 @@
+{
+  "plugin_id": "shinki.emu.ig-engine",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine/releases/download/0.1.3/shinki-emu-core-shinki-emu-ig-engine-0.1.3-macos-aarch64.zip",
+  "size": 21564189,
+  "sha256": "8c7484b9f250563b354b56c600535826f41912d3bacf3c8c7e678faba6c51dca",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki IG Engine",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.system-epsilon",
+        "family_id": "system-epsilon"
+      },
+      {
+        "plugin_id": "shinki.emu.system-omega",
+        "family_id": "system-omega"
+      }
+    ],
+    "target": "aarch64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine"
+}

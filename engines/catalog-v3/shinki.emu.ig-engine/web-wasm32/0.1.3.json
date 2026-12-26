@@ -1,0 +1,27 @@
+{
+  "plugin_id": "shinki.emu.ig-engine",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine/releases/download/0.1.3/shinki-emu-core-shinki-emu-ig-engine-0.1.3-web-wasm32.zip",
+  "size": 49583713,
+  "sha256": "a9b786cca5ec9849c1e85aa245bed03183bda2eedf151b220590e4dc4e1a1e93",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki IG Engine",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.system-epsilon",
+        "family_id": "system-epsilon"
+      },
+      {
+        "plugin_id": "shinki.emu.system-omega",
+        "family_id": "system-omega"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine"
+}

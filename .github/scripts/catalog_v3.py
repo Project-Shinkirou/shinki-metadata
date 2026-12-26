@@ -39,6 +39,9 @@ def archived_assets(release, assets, history, *, pre_runtime=False):
 
 # Review the host contract alongside each verified Web asset. No implicit legacy fallback.
 WEB_PROFILES = {
+    ("shinki.emu.ig-engine", "0.1.3", "a9b786cca5ec9849c1e85aa245bed03183bda2eedf151b220590e4dc4e1a1e93"): "browser-portable-v1",
+    ("shinki.emu.flyingshine-dsf", "0.1.2", "8d9b684ba1dc25485488aef9db3046ee76e792b38ca4c26a5e3a4a9cfb347b73"): "browser-portable-v1",
+    ("shinki.emu.kid-engine", "0.1.2", "e6eb2f159574843752989497dd1b5d8111c10a266897e36c18e042dd382fc6bb"): "browser-portable-v1",
     ("shinki.emu.hunex-ps", "0.1.2", "d9852d54df289fde2e0464cb0bf542e028da79444833bd4111f219d8ececf98b"): "browser-portable-v1",
     ("yuka-rs", "0.1.0", "e12ae25580b60ed74a7149ef73fdde6d37203666c32a1daab2dfb4a80753fb43"): "browser",
     ("shinki-emu-xsystem35", "0.1.0", "4b6879305936c8002b04cb129fb009471dd209ca5b80e4e7ee557b394420a5d3"): "browser",

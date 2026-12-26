@@ -1,0 +1,27 @@
+{
+  "plugin_id": "shinki.emu.kid-engine",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine/releases/download/0.1.2/shinki-emu-core-shinki-emu-kid-engine-0.1.2-android-x86_64.zip",
+  "size": 10191396,
+  "sha256": "7fbe777361ec1f1ea8872470227a92e96f742e220e9c7c780ea56915f6f9c569",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki KID Engine",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "family_id": "kid-bip",
+        "plugin_id": "shinki.emu.kid-bip"
+      },
+      {
+        "family_id": "kid-sc3",
+        "plugin_id": "shinki.emu.kid-sc3"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine"
+}
