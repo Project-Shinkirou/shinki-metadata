@@ -61,5 +61,12 @@
       "commit": "a5fecee38235be73c6d3d038153411e38a7a228e",
       "license": "LicenseRef-WA2-Noncommercial-NoClaude-1.1"
     }
+  },
+  "art3m1s-core": {
+    "snapshot-eead53799b3a-shinki-18": {
+      "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
+      "commit": "ea980feb0d4afc4064007707688c160cd061d121",
+      "license": "MPL-2.0"
+    }
   }
 }
