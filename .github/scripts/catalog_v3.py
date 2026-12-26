@@ -93,6 +93,24 @@ def snapshot(rows, commit):
     return data, index
 
 
+def patch_supplement(root, rows):
+    """V3-only implementations must not enter the frozen v1/v2 snapshots."""
+    plugins = {impl["plugin_id"] for row in rows for impl in row["runtime"].get("implementations", [])}
+    entries = []
+    for path in sorted((root / "patches/catalog-v3").glob("*.json")):
+        entry = json.loads(path.read_bytes())
+        if (path.is_symlink() or path.stem != entry["id"]
+                or (root / "patches/entries" / path.name).exists()
+                or not entry["emulators"] or not set(entry["emulators"]) <= plugins
+                or entry["recipe"]["script"] != path.stem + ".luau"):
+            raise ValueError(f"invalid v3 patch reference: {path}")
+        script = root / "patches" / entry["recipe"]["script"]
+        if script.is_symlink() or not script.is_file():
+            raise ValueError(f"missing v3 recipe: {path}")
+        entries.append(entry)
+    return {"schema": "shinki.emu.patches.v2", "entries": entries}
+
+
 def stage(root, output, commit, platforms, verify_release):
     """Recheck every selected release against its public tag before publishing."""
     engines = root / "engines"
@@ -146,8 +164,10 @@ def stage(root, output, commit, platforms, verify_release):
                    r["runtime"]["target"] == json.loads(entry["notes"])["target"] for r in rows):
             raise ValueError("report does not match a published Web release")
         reports.append(entry)
+    patches = patch_supplement(root, rows)
     data, index = snapshot(rows, commit)
     output.mkdir(parents=True, exist_ok=True)
+    (output / "patches-v2.json").write_bytes(encode(patches))
     (output / "compatibility-v5.json").write_bytes(encode(dict(
         schema="shinki.emu.compatibility.v5", generated_at_unix_ms=0, entries=reports)))
     folder = output / "snapshots" / sha(index)

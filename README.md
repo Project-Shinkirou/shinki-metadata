@@ -14,6 +14,7 @@
 | `engines/runtime-cores/<core>/<platform>/<version>.json` | Self-describing native core releases for the v2 snapshot |
 | `engines/producers/<core>.json` | Reviewed official repository for each v2 package ID |
 | `engines/presets/<vid>/<rid>/<core>.json` | Optional per-release core presets |
+| `patches/catalog-v3/<id>.json` | Recipes for logical implementations first registered in v3. The Luau files remain under `patches/`. |
 | `patches/entries/<id>.json` | Release-bound Luau patch catalog entries (`shinki.emu.patches.v2`) |
 | `patches/<id>.luau` & `patches/common/*.luau` | Reviewed Luau patch recipes and shared helper modules |
 | `legacy/` | Frozen v1 patch catalog retained for older Manager releases |

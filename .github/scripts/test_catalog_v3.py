@@ -8,10 +8,33 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog_v3 import WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
+from catalog_v3 import patch_supplement, WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_patch_supplement_requires_registered_logical_core_and_script(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "patches/catalog-v3/example.json"
+            path.parent.mkdir(parents=True)
+            rows = [{"plugin_id": "package", "runtime": {"implementations": [{"plugin_id": "logical"}]}}]
+            entry = {"id": "example", "recipe": {"script": "example.luau"}, "emulators": ["logical"]}
+            path.write_bytes(encode(entry))
+            with self.assertRaisesRegex(ValueError, "missing v3 recipe"):
+                patch_supplement(root, rows)
+            (root / "patches/example.luau").write_text("return {}")
+            self.assertEqual(patch_supplement(root, rows)["entries"], [entry])
+            for bad in [dict(id="other"), dict(emulators=["typo"]), dict(emulators=["package"])]:
+                path.write_bytes(encode(dict(entry, **bad)))
+                with self.assertRaisesRegex(ValueError, "invalid v3 patch"):
+                    patch_supplement(root, rows)
+            path.write_bytes(encode(entry))
+            duplicate = root / "patches/entries/example.json"
+            duplicate.parent.mkdir()
+            duplicate.write_bytes(encode(entry))
+            with self.assertRaisesRegex(ValueError, "invalid v3 patch"):
+                patch_supplement(root, rows)
+
     def test_early_release_pins_cover_published_targets(self):
         scripts = Path(__file__).parent
         root = scripts.parents[1]
