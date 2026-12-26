@@ -1,0 +1,37 @@
+{
+  "plugin_id": "yuka-rs",
+  "version": "branch-main-314f512d3a11240ade4843887323dd44fa461f98f39e87bca66554696e22beba",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/yuka-rs/releases/download/0.3.1-shinki-1/shinki-emu-core-yuka-rs-branch-main-314f512d3a11240ade4843887323dd44fa461f98f39e87bca66554696e22beba-web-wasm32.zip",
+  "size": 18987960,
+  "sha256": "70b5397b88250ebfb3ad97670d309506518c93219f20294b2bc85d5ba75377ec",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.3.1-shinki-1",
+  "runtime": {
+    "display_name": "Yuka RS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "yuka-rs",
+        "family_id": "yuka-system"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/yuka-rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/kesmeey/YUka-Rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "276b1b2bb5622379e2e64c96615d12d0dd063471"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/yuka-rs",
+      "branch": "shinki",
+      "commit": "41a7310137fa7527a540f9d6dd8e4746242df191"
+    },
+    "release_sequence": 1
+  }
+}

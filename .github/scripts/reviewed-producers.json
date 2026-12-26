@@ -68,5 +68,12 @@
       "commit": "ea980feb0d4afc4064007707688c160cd061d121",
       "license": "MPL-2.0"
     }
+  },
+  "yuka-rs": {
+    "0.3.1-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/yuka-rs",
+      "commit": "41a7310137fa7527a540f9d6dd8e4746242df191",
+      "license": "GPL-3.0-only"
+    }
   }
 }
