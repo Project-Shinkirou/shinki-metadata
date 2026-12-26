@@ -155,6 +155,31 @@ def verify_artemis_allocation(repo, plugin, tag, commit, identity):
             }, "incorrect art3m1s-core fork snapshot allocation")
 
 
+def web_runtime_source(repo, commit, native):
+    """Resolve the optional Web-only implementation list at the exact release commit."""
+    # A missing override means the full native descriptor. A failed lookup must
+    # never be interpreted as absence, or a subset could silently get expanded.
+    from stage_core import MAX_MANIFEST, decode_json, web_runtime_subset
+    tree = github(f"repos/{repo}/git/trees/{commit}")
+    require(not tree["truncated"], "incomplete producer tree")
+    folders = [e for e in tree["tree"] if e["path"] == ".shinki"]
+    require(len(folders) == 1 and folders[0]["type"] == "tree", "missing producer directory")
+    files = github(f"repos/{repo}/git/trees/{folders[0]['sha']}")
+    require(not files["truncated"], "incomplete descriptor directory")
+    matches = [e for e in files["tree"] if e["path"] == "web-runtime.json"]
+    if not matches:
+        return native
+    require(len(matches) == 1 and matches[0]["type"] == "blob"
+            and matches[0]["mode"] in ("100644", "100755")
+            and 0 < matches[0]["size"] <= MAX_MANIFEST, "invalid Web runtime descriptor")
+    entry = matches[0]
+    blob = github(f"repos/{repo}/git/blobs/{entry['sha']}")
+    require(blob["sha"] == entry["sha"] and blob["encoding"] == "base64", "unexpected Web descriptor blob")
+    raw = base64.b64decode(blob["content"])
+    require(len(raw) == entry["size"], "truncated Web runtime descriptor")
+    return web_runtime_subset(native, decode_json(raw))
+
+
 def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None, mirror=None):
     tag = release["tag_name"]
     def ids(record):
@@ -171,6 +196,7 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
             f"{repo}/{tag}: release does not identify the tagged producer commit")
     blob = github(f"repos/{repo}/contents/.shinki/runtime.json?ref={commit}")
     defined = json.loads(base64.b64decode(blob["content"]))
+    web_source = web_runtime_source(repo, commit, defined) if web_target else None
     rows = []
     for platform, asset in sorted(assets.items()):
         target, version, _, url, size, digest = asset
@@ -184,7 +210,8 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
                 else:
                     dest.write_bytes((Path(directory) / asset[2]).read_bytes())
         require(manifest["abi"] == "shinki.emu.native.c.v4", "expected ABI v4 release")
-        require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(defined, target),
+        spec = web_source if target == web_target else defined
+        require(manifest["schema"] == SCHEMA_V2 and manifest["runtime"] == runtime_for_target(spec, target),
                 f"{repo}/{tag}/{platform}: runtime manifest differs from tagged source")
         row = dict(plugin_id=plugin, version=version, abi=manifest["abi"], platform=platform,
                    url=url, size=size, sha256=digest, license=license_id, release_tag=tag,
