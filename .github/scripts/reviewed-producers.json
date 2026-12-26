@@ -92,5 +92,12 @@
       "commit": "22bac20c272a0ab5caf41ec896e84ca70eaa4865",
       "license": "GPL-2.0-or-later"
     }
+  },
+  "shinki.emu.luca": {
+    "0.1.1": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-luca",
+      "commit": "f28311245df9254df7db1336b27bf38eaab30c73",
+      "license": "GPL-3.0-only"
+    }
   }
 }
