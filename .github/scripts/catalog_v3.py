@@ -39,6 +39,7 @@ def archived_assets(release, assets, history, *, pre_runtime=False):
 
 # Review the host contract alongside each verified Web asset. No implicit legacy fallback.
 WEB_PROFILES = {
+    ("rfvp", "branch-main-d1aa5c5628da9d03b044d40ea856d8748689c8be92f59f8bf9d3c42357b7c113", "8201cb66762c21060b0fb7163b9555a4a694105dca1fbb3881dff5c06b173b33"): "browser",
     ("siglus_rs", "branch-main-afc13316e812638901140f8556ce486a3768470bcbeb3a422b8678aea5378586", "f78362e5305e6dec80d6a85c547b89f4f7e7dba1dbec9cd3111d858641dc36c9"): "browser",
     ("yuka-rs", "branch-main-314f512d3a11240ade4843887323dd44fa461f98f39e87bca66554696e22beba", "70b5397b88250ebfb3ad97670d309506518c93219f20294b2bc85d5ba75377ec"): "browser",
     ("shinki.emu.aquaplus-sdat", "0.1.0", "7696c9f7ffc8683090896a8ab309d2b80f37d207984153132c72408795fb510c"): "browser-portable-v1",
