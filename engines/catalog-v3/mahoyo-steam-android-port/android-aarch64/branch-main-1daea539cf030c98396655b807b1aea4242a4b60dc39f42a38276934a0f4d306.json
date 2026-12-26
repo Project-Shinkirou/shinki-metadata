@@ -1,0 +1,37 @@
+{
+  "plugin_id": "mahoyo-steam-android-port",
+  "version": "branch-main-1daea539cf030c98396655b807b1aea4242a4b60dc39f42a38276934a0f4d306",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port/releases/download/0.6.17-shinki-1/shinki-emu-core-mahoyo-steam-android-port-branch-main-1daea539cf030c98396655b807b1aea4242a4b60dc39f42a38276934a0f4d306-android-aarch64.zip",
+  "size": 19958604,
+  "sha256": "02374eb1b896f034da76872c6b2796c3c8f56b8ca0f6265b8c0721435598016e",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.6.17-shinki-1",
+  "runtime": {
+    "display_name": "Mahoyo",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "mahoyo-steam-android-port",
+        "family_id": "hunex-gge"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/david419kr/mahoyo-steam-android-port",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "efbf9a3f7fa74abbc8e47c686d0397bcd49fe368"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
+      "branch": "shinki",
+      "commit": "a222bd011776399baa05772d8ff215da9f686857"
+    },
+    "release_sequence": 1
+  }
+}
