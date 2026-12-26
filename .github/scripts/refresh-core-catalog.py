@@ -334,6 +334,7 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         licenses.add("GPL-3.0-only")
     native_sources = {
         ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-6"): "53d5f43e754d3d1a1aa11b32c298220536a6cd8f",
+        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-7"): "087a4d4bb0f6575b0e87fb782e7f0da5d783ba11",
         ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-5"): "8c7b934c546d7dfb748292fdab3e707f78d4adf5",
         ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-5"): "68310ceaade64f9b8c98a3fbd5dbae214935c999",
         ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-4"): "b312746c707f22c09ef53f792ad443a5b0f9a970",

@@ -1,0 +1,37 @@
+{
+  "plugin_id": "siglus_rs",
+  "version": "branch-main-42409452c1f4f131a059ec756552e22b75499598dfea541d579b65e0a9ea9ee9",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/siglus_rs/releases/download/1.0.0-shinki-11/shinki-emu-core-siglus-rs-branch-main-42409452c1f4f131a059ec756552e22b75499598dfea541d579b65e0a9ea9ee9-android-x86_64.zip",
+  "size": 14779070,
+  "sha256": "7743503f44bc379f1910b6ae2a8637f12392826e1528c99f606d7eac2787ee88",
+  "license": "MPL-2.0",
+  "release_tag": "1.0.0-shinki-11",
+  "runtime": {
+    "display_name": "siglus-rs",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "siglus_rs",
+        "family_id": "siglus"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/siglus_rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/siglus_rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "bb2c16f9c497e720d1c35faa9ab18b54237923b7"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/siglus_rs",
+      "branch": "shinki",
+      "commit": "0e72395f786e8bcdda9b4973428aebfa9ee5719b"
+    },
+    "release_sequence": 11
+  }
+}

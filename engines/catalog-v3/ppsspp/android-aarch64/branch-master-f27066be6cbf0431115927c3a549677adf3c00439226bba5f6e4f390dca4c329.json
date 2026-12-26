@@ -1,0 +1,37 @@
+{
+  "plugin_id": "ppsspp",
+  "version": "branch-master-f27066be6cbf0431115927c3a549677adf3c00439226bba5f6e4f390dca4c329",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/ppsspp/releases/download/2.0.1-shinki-7/shinki-emu-core-ppsspp-branch-master-f27066be6cbf0431115927c3a549677adf3c00439226bba5f6e4f390dca4c329-android-aarch64.zip",
+  "size": 20403633,
+  "sha256": "06c022daf3205633db24e1fd2d91f89303ee10d965d1491d462562a0f4b71a6d",
+  "license": "GPL-3.0-only with upstream component notices",
+  "release_tag": "2.0.1-shinki-7",
+  "runtime": {
+    "display_name": "PPSSPP",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "ppsspp",
+        "family_id": "psp"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/ppsspp",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/hrydgard/ppsspp",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "commit": "bd0dbffd769487cb201f87c186fc42838a8e013c"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/ppsspp",
+      "branch": "shinki/release",
+      "commit": "087a4d4bb0f6575b0e87fb782e7f0da5d783ba11"
+    },
+    "release_sequence": 7
+  }
+}
