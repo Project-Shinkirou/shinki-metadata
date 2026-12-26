@@ -39,6 +39,7 @@ def archived_assets(release, assets, history, *, pre_runtime=False):
 
 # Review the host contract alongside each verified Web asset. No implicit legacy fallback.
 WEB_PROFILES = {
+    ("onscripter-yuri", "branch-master-dddb6b7ffac11d3bd4612627088da7c14d897a74995e8cb15d7fdbfe4f3b54d2", "fcaf1dfb86f1ea0acaf38df51422be025cdc3d45e1e5805f531010d48d223e4e"): "browser-portable-v1",
     ("sena-rs", "branch-main-7d87fef138cc53a542c1c477167921417aaa7071db824ceb44833b3718198927", "c706485c2318a3b3605f65a83dbdd18e1c080975a30c5929ae8b4ae0a49555f3"): "browser",
     ("shinki-emu-xsystem35", "branch-master-48bc077f3365ab08f8a132244adec38d12d5dbced5137b9077ab855e8f4dec3c", "e95903799f5643235d09590bcaa5e06beef7659dc6a091f7529c322403090c98"): "browser",
     ("rfvp", "branch-main-d1aa5c5628da9d03b044d40ea856d8748689c8be92f59f8bf9d3c42357b7c113", "8201cb66762c21060b0fb7163b9555a4a694105dca1fbb3881dff5c06b173b33"): "browser",

@@ -58,6 +58,11 @@
       "repo": "https://github.com/Project-Shinkirou/OnscripterYuri",
       "commit": "d7a40b9049504734e6367f48b1c34f06f058645e",
       "license": "GPL-3.0-only (CoreKit SDK), GPL-2.0-or-later (ONScripter), MPL-2.0 (Mediabunny); see notices"
+    },
+    "0.7.6-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/OnscripterYuri",
+      "commit": "433937aa03d1dfee8df8da4de9af952aee032695",
+      "license": "GPL-3.0-only (CoreKit SDK), GPL-2.0-or-later (ONScripter), MPL-2.0 (Mediabunny); see notices"
     }
   },
   "whitealbum2-Android": {
