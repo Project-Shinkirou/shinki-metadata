@@ -1,0 +1,13 @@
+{
+  "vn_id": "v20424",
+  "release_id": "r102263",
+  "emulator": "shinki.emu.luca",
+  "emulator_version": "0.1.1",
+  "manager_version": "0.8.2",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Summer Pockets REFLECTION BLUE，Steam 1.4.2.2（Build 26451098）。Windows x64。使用 Manager 0.8.2 发行标签的本地构建和官方核心 ZIP 无头验证标题、中文剧情、语言切换、选项、存读档与回看。通过同版 Manager 核心宿主从空存档完成一条主线，执行 54 次剧情决策，重开进度文件确认写入通关标记。同版源码测试中开场和片尾影片均自然结束。小游戏尚未完整实现，部分演出为近似效果。迁移进度时请保留整个存档目录，单独导入槽位可能丢失选项焦点。使用有时钟的空音频设备，负载较高时影片测试出现音频缓冲不足，未验证扬声器输出。",
+  "updated_at_unix_ms": 1798306145928
+}

@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.luca",
+  "version": "0.1.1",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-luca/releases/download/0.1.1/shinki-emu-core-shinki-emu-luca-0.1.1-android-x86_64.zip",
+  "size": 6086174,
+  "sha256": "ba195ed3b034873894a38a92e22a17cb79f14506688afd170c84c1b4ca76d22e",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.1",
+  "runtime": {
+    "display_name": "LUCA System",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.luca",
+        "family_id": "luca-system"
+      }
+    ],
+    "target": "x86_64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-luca"
+}
