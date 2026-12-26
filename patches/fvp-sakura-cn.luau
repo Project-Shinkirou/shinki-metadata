@@ -60,7 +60,7 @@ local function parent(ctx, path)
     if dir then ctx.mkdir(dir) end
 end
 return {
-    id="fvp-sakura-cn", version=2, title="樱花，萌放：简体中文汉化补丁适配（离线原生转换）",
+    id="fvp-sakura-cn", version=3, title="樱花，萌放：简体中文汉化补丁适配（离线原生转换）",
     apply=function(ctx)
         local fvp = ctx.load("common/fvp.luau")
         local hcb_writer = ctx.load("common/hcb.luau")
@@ -124,7 +124,7 @@ return {
         local map = ctx.create("shinki-subtitles.json")
         map:write(0,buffer.fromstring(ctx.json.encode({version=1,tracks=output_tracks})))
         map:close()
-        return {plugin_id="rfvp",required_capabilities=192,configuration={script_encoding="gbk",
+        return {plugin_id="rfvp",configuration={script_encoding="gbk",
             font_path="font/HanaMinA.ttf",subtitle_map="shinki-subtitles.json"}}
     end,
 }

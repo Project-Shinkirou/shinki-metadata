@@ -5,17 +5,18 @@
     "en": "Sakura Moyu — Simplified Chinese Patch Adaptation",
     "ja": "さくら、もゆ。・簡体字中国語パッチ対応"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "emulators": [
+    "fvp",
     "rfvp"
   ],
-  "source_url": "https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/Metadata/patches/fvp-sakura-cn.luau",
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/fvp-sakura-cn.luau",
   "license": "MIT OR Apache-2.0",
-  "authorization_url": "https://github.com/Project-Shinkirou/ShinkiEMU/blob/main/Metadata/LICENSE",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
   "summary": {
-    "zh-CN": "将用户本地的《樱花，萌放》旧版简体中文汉化补丁离线转换为 RFVP 核心原生可读的 GBK 脚本与独立资源，统一游戏字体并自动隔离原版存档与既读记录，无需外挂翻译表。",
-    "en": "Offline-converts your local Sakura Moyu legacy Simplified Chinese patch into native GBK HCB scripts and standalone assets for RFVP, with unified font selection and isolated save/read progress.",
-    "ja": "手元の『さくら、もゆ。』向け旧版簡体字中国語パッチを RFVP コアでネイティブ動作する GBK スクリプトと独立リソースへ変換し、フォント設定とセーブ分離を自動構成します。"
+    "zh-CN": "将本地简体中文补丁离线转换为原生 GBK 脚本和独立资源，支持 RFVP 和 CrySirror 的 FVP 核心。外部字幕和存档隔离取决于所选核心。",
+    "en": "Converts the local Simplified Chinese patch into native GBK scripts and standalone assets for RFVP and CrySirror FVP. External subtitles and save isolation depend on the selected core.",
+    "ja": "手元の簡体字中国語パッチをネイティブ GBK スクリプトと独立リソースに変換します。RFVP と CrySirror の FVP コアに対応します。外部字幕とセーブの分離は選択したコアに依存します。"
   },
   "issue_url": null,
   "recipe": {

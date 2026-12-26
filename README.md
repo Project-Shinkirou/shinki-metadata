@@ -105,9 +105,10 @@ Requires [Ethornell core `0.1.0-shinki-7`](https://github.com/Project-Shinkirou/
 
 - [`patches/qlie-silvana-cn.luau`](patches/qlie-silvana-cn.luau) ([entry](patches/entries/qlie-silvana-cn.json)) adapts six *Tsuki ni Yorisou Otome no Sahou* / *Otome Riron* Simplified Chinese releases by reading localization resources from the installed Silvana translation launcher and emitting a native QLIE FilePack overlay. Keep both the original `GameData/*.pack` archives and the local Chinese launcher in the source directory.
 
-### RFVP (`rfvp`)
+### FVP
 
-- **Sakura Moyu v2** ([entry](patches/entries/fvp-sakura-cn.json)): Writes native GBK HCB scripts with `font_path = "font/HanaMinA.ttf"` (`required_capabilities = 192`), covering all 3,801 non-whitespace characters in the pinned translation while preserving ASS subtitle fonts. Earlier v1 outputs using `translation_table` cannot be upgraded in place; reapply v2 to the original game and patch into a fresh directory.
+- [Sakura Moyu v3](patches/entries/fvp-sakura-cn.json) writes native GBK HCB scripts and sets `font_path = "font/HanaMinA.ttf"`. RFVP and CrySirror FVP can open the converted data. The font covers all 3,801 non-whitespace characters in the pinned translation. The recipe retains ASS subtitle fonts, but CrySirror does not read the external subtitle map.
+- Managers with family-based patch selection accept existing v2 outputs without reconversion. For v1 outputs using `translation_table`, apply v3 to the original game and patch in a fresh directory.
 
 ### Retired & Legacy Entries
 
