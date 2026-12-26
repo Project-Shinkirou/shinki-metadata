@@ -1,0 +1,14 @@
+{
+  "vn_id": "v26581",
+  "release_id": "r110531",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-5c3048166283d1a40ff8a28e5c1c1d4424601a5293f65f3fa39a8f16f15c2f95",
+  "manager_version": "0.4.3",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "合集中的第一作可启动、显示标题并推进游戏，中文字体显示错误。未报告结局验证。",
+  "updated_at_unix_ms": 1796963378000,
+  "issue": 48
+}

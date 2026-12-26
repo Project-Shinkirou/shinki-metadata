@@ -1,0 +1,14 @@
+{
+  "vn_id": "v60331",
+  "release_id": "r144405",
+  "emulator": "crysirror-krkr",
+  "emulator_version": "branch-main-eb9b9dd85d80694267237441dc69ac14cca5e17dbb6bd632adfd83824ad1e9f5",
+  "manager_version": "0.4.4",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "可显示标题、推进剧情和播放视频，声音播放存在严重问题，原因未确定。未报告结局验证。",
+  "updated_at_unix_ms": 1797004640000,
+  "issue": 52
+}

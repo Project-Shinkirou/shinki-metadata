@@ -1,0 +1,14 @@
+{
+  "vn_id": "v18852",
+  "release_id": "r44574",
+  "emulator": "crysirror-cmvs",
+  "emulator_version": "branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf",
+  "manager_version": "0.2.0",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "启动后第 10 至 30 秒可见标题与菜单，背景动画持续播放。未操作菜单或进入剧情。 使用隔离副本和计时空音频运行 Headless，未验证实际声音输出和存读档。",
+  "updated_at_unix_ms": 1796562645000,
+  "issue": 25
+}

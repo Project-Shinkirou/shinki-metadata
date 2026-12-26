@@ -1,0 +1,14 @@
+{
+  "vn_id": "v3144",
+  "release_id": "r133624",
+  "emulator": "crysirror-ethornell",
+  "emulator_version": "branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf",
+  "manager_version": "0.2.0",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "15 周年合集的《素晴らしき日々》本篇在 45 秒内显示对应版本的标题菜单。未进入剧情，不涵盖合集中单独收录的《終ノ空》。 使用隔离副本和计时空音频运行 Headless，未验证实际声音输出和存读档。",
+  "updated_at_unix_ms": 1796562638000,
+  "issue": 23
+}

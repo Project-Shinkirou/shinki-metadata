@@ -1,0 +1,14 @@
+{
+  "vn_id": "v24208",
+  "release_id": "r81838",
+  "emulator": "crysirror-unity",
+  "emulator_version": "branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf",
+  "manager_version": "0.2.0",
+  "status": "unplayable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "Steam 版识别为 Unity。读取 Reporter 的 images 字段时遇到不支持的序列化 Class 字段，首帧前停止。候选构建和正式 Windows 包均复现。 使用隔离副本和计时空音频运行 Headless，未验证实际声音输出和存读档。",
+  "updated_at_unix_ms": 1796562657000,
+  "issue": 29
+}

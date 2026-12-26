@@ -1,0 +1,14 @@
+{
+  "vn_id": "v17516",
+  "release_id": "r100672",
+  "emulator": "crysirror-softpal",
+  "emulator_version": "branch-main-b16fac32c74a17f21555f9fdc9b9ee952850ca296b56b9beab00a5cfc89af1cf",
+  "manager_version": "0.4.3",
+  "status": "flawed",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "标题、剧情推进、音画和存读档可用，显示存在卡顿和错位。未报告结局验证。",
+  "updated_at_unix_ms": 1796962783000,
+  "issue": 46
+}

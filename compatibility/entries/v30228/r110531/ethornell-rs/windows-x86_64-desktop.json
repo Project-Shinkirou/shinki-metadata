@@ -1,0 +1,14 @@
+{
+  "vn_id": "v30228",
+  "release_id": "r110531",
+  "emulator": "ethornell-rs",
+  "emulator_version": "branch-main-5c3048166283d1a40ff8a28e5c1c1d4424601a5293f65f3fa39a8f16f15c2f95",
+  "manager_version": "0.4.3",
+  "status": "boot_only",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "合集中的第二作可启动并显示标题，但画面显示异常严重，未能正常推进游戏。",
+  "updated_at_unix_ms": 1796963335000,
+  "issue": 47
+}
