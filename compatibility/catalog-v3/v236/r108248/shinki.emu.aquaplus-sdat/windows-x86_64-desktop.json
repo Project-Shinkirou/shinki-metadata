@@ -1,0 +1,13 @@
+{
+  "vn_id": "v236",
+  "release_id": "r108248",
+  "emulator": "shinki.emu.aquaplus-sdat",
+  "emulator_version": "0.1.0",
+  "manager_version": "0.8.2-dev",
+  "status": "completable",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "notes": "WHITE ALBUM Memories like Falling Snow, Steam app 2432110, Traditional Chinese (CHN). Tested the published Windows ZIP with a local Manager build containing aquaplus-sdat detection, not stock 0.8.2. Opened the installation root with Data and the matching EXE. Verified new game, dialogue, location and topic selection, settings, backlog, quick save/load and manual load after restart. Resumed an isolated pre-ending save on day 109 and reached S10060; confirmed WA_ed and the clear flag. Other endings and exact animation timing were not checked. Clocked nullaudiodevice; physical audio output unverified.",
+  "updated_at_unix_ms": 1798282028661
+}
