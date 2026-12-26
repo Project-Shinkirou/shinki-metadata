@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.hunex-ps",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps/releases/download/0.1.2/shinki-emu-core-shinki-emu-hunex-ps-0.1.2-macos-x86_64.zip",
+  "size": 737866,
+  "sha256": "fca36e21cbe5a7bdef42a87fb4a141755b46cf8e113a373803b3e481042c50a9",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki HuneX PS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.hunex-ps",
+        "family_id": "hunex-ps"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps"
+}

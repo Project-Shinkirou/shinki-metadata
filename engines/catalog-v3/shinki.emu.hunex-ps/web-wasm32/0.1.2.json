@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.hunex-ps",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps/releases/download/0.1.2/shinki-emu-core-shinki-emu-hunex-ps-0.1.2-web-wasm32.zip",
+  "size": 5837359,
+  "sha256": "d9852d54df289fde2e0464cb0bf542e028da79444833bd4111f219d8ececf98b",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "Shinki HuneX PS",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.hunex-ps",
+        "family_id": "hunex-ps"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps"
+}

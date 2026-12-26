@@ -1,0 +1,9 @@
+{
+  "shinki.emu.hunex-ps": {
+    "0.1.2": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps",
+      "commit": "b300ce0f67d5f6eb071566cf4c0a7fa7b80cb2a3",
+      "license": "GPL-3.0-only"
+    }
+  }
+}

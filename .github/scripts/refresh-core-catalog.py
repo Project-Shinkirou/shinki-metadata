@@ -277,8 +277,14 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
     engines = root / "engines"
     licenses = {read_json(path)["license"] for base in ("runtime-cores", "cores")
                 for path in (engines / base / plugin).glob("*/*.json")}
+    # Each new license decision is bound to an exact public producer, tag and commit.
+    reviewed = read_json(Path(__file__).with_name("reviewed-producers.json")).get(plugin, {}).get(tag)
+    if reviewed:
+        require(reviewed["repo"] == assigned and tagged_commit(repo, tag) == reviewed["commit"],
+                "reviewed producer source differs from tagged commit")
+        licenses = {reviewed["license"]}
     # Archived shinki-leaf packages predate the new upstream license.
-    if (plugin, repo) == ("whitealbum2-Android", "Project-Shinkirou/whitealbum2-Android"):
+    elif (plugin, repo) == ("whitealbum2-Android", "Project-Shinkirou/whitealbum2-Android"):
         require(tag == "0.3.3-native-development-shinki-7" and
                 tagged_commit(repo, tag) == "1d4d844a5b6ac191f36e26a921852ba951397f30",
                 "unreviewed whitealbum2-Android source or license")
