@@ -33,5 +33,19 @@
       "commit": "a222bd011776399baa05772d8ff215da9f686857",
       "license": "GPL-3.0-only"
     }
+  },
+  "VNRevival": {
+    "1.1.0-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/VNRevival",
+      "commit": "aecba22d73e6bbc6b844e92f919459dc9b0223bf",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "onscripter-yuri": {
+    "0.7.4-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/OnscripterYuri",
+      "commit": "d7a40b9049504734e6367f48b1c34f06f058645e",
+      "license": "GPL-3.0-only (CoreKit SDK), GPL-2.0-or-later (ONScripter), MPL-2.0 (Mediabunny); see notices"
+    }
   }
 }

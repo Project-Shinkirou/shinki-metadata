@@ -14,6 +14,13 @@ class Allocation(unittest.TestCase):
         identity = dict(upstream=src, release_sequence=17,
                         adapter=dict(repo="https://github.com/" + repo, branch="shinki", commit=commit))
         check(repo, "art3m1s-core", tag, commit, identity)
+        mobile = m["ARTEMIS_MOBILE_ADAPTER"]
+        record = dict(identity, release_sequence=18, adapter=dict(identity["adapter"], commit=mobile))
+        check(repo, "art3m1s-core", m["ARTEMIS_MOBILE_TAG"], mobile, record)
+        with self.assertRaises(ValueError):
+            check(repo, "art3m1s-core", tag, mobile, record)
+        with self.assertRaises(ValueError):
+            check(repo, "art3m1s-core", m["ARTEMIS_MOBILE_TAG"], mobile, identity)
         for owner, name, ref, sha, record in [
             ("Project-Shinkirou/other", "other", tag, commit, identity),
             (repo, "art3m1s-core", "0.4.0-fix.1-shinki-17", commit, identity),

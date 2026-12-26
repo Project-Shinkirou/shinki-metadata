@@ -1,0 +1,53 @@
+{
+  "plugin_id": "VNRevival",
+  "version": "branch-main-57b3c0e9ad2b6f8f584cb965218d5fdc4c6e546523c9b1d3f9c6cbfe51c83b9a",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/VNRevival/releases/download/1.1.0-shinki-2/shinki-emu-core-vnrevival-branch-main-57b3c0e9ad2b6f8f584cb965218d5fdc4c6e546523c9b1d3f9c6cbfe51c83b9a-android-aarch64.zip",
+  "size": 9737968,
+  "sha256": "5e7d08b916469551e8dc12a92db792c34c569483e1e11a5afa6bd007c7897791",
+  "license": "GPL-3.0-only",
+  "release_tag": "1.1.0-shinki-2",
+  "runtime": {
+    "display_name": "VNRevival",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.overflow-adv2.vnr",
+        "family_id": "overflow-adv2"
+      },
+      {
+        "plugin_id": "shinki.overflow-adv3.vnr",
+        "family_id": "overflow-adv3"
+      },
+      {
+        "plugin_id": "shinki.overflow-mainsys.vnr",
+        "family_id": "overflow-mainsys"
+      },
+      {
+        "plugin_id": "shinki.overflow-mainsystem.vnr",
+        "family_id": "overflow-mainsystem"
+      },
+      {
+        "plugin_id": "shinki.topcat-tcd3.vnr",
+        "family_id": "topcat-tcd3"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/VNRevival",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/Yamato6/VNRevival",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "f0b738adbc373a694d81fdcdf9bc81a470c226bd"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/VNRevival",
+      "branch": "shinki",
+      "commit": "aecba22d73e6bbc6b844e92f919459dc9b0223bf"
+    },
+    "release_sequence": 2
+  }
+}

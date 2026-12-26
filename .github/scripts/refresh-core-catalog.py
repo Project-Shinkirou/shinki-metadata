@@ -125,7 +125,21 @@ ARTEMIS_SOURCE = "eead53799b3add392d8acd7a6f15a26e59147330"
 ARTEMIS_ADAPTER = "662ba51a248079b46b9175d4debf8cacd1781c30"
 
 
+ARTEMIS_MOBILE_TAG = "snapshot-eead53799b3a-shinki-18"
+ARTEMIS_MOBILE_ADAPTER = "ea980feb0d4afc4064007707688c160cd061d121"
+
+
 def verify_artemis_allocation(repo, plugin, tag, commit, identity):
+    if (tag == ARTEMIS_MOBILE_TAG or commit == ARTEMIS_MOBILE_ADAPTER or
+            (plugin == "art3m1s-core" and identity and identity.get("release_sequence") == 18)):
+        require(repo == "Project-Shinkirou/art3m1s-core" and plugin == "art3m1s-core"
+                and tag == ARTEMIS_MOBILE_TAG and commit == ARTEMIS_MOBILE_ADAPTER and identity == {
+                    "upstream": dict(repo=GITHUB + "Alphaly2K/art3m1s-core", ref_kind="branch",
+                                     ref_name="master", commit=ARTEMIS_SOURCE),
+                    "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=ARTEMIS_MOBILE_ADAPTER),
+                    "release_sequence": 18,
+                }, "incorrect art3m1s-core mobile snapshot allocation")
+        return
     # Other producers retain their own release policies. This allocation cannot be borrowed.
     if tag != ARTEMIS_TAG and commit != ARTEMIS_ADAPTER and not (
             plugin == "art3m1s-core" and identity and
