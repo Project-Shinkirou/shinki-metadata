@@ -55,6 +55,7 @@ WEB_PROFILES = {
     ("shinki.emu.cmvs", "0.1.1", "3d7ea9a7072f0730fb717f8c66edf7fe9bfff8cfdb6aab5cdbd68cbf10c0790e"): "browser-portable-v1",
     ("ppsspp", "branch-master-f27066be6cbf0431115927c3a549677adf3c00439226bba5f6e4f390dca4c329", "224cbcac3fbd75a2f6b2e73edf0d2e4535bbf722a00f60d4d10b5456975657ab"): "browser-portable-v1",
     ("ppsspp", "branch-master-9a16f871f52d3c6a8deb75a1ce4f2cfd356c2c506d95d377cf9df85b078fd3e8", "22226b1e6484bef7e8de0c7eab53532bf478750063d98c0e8f07bea227cbd756"): "browser-portable-v1",
+    ("ethornell-rs", "branch-main-12887dd35165af6c482ebb016b8f1233fd3831b3ed0f3ed8eef6001e71cfc3a2", "3fdf2889ed6d6e66aae72c3dc1b021d5b09250cb50c99a79bfa835c6707b0a01"): "browser",
     ("ethornell-rs", "branch-main-9c48e091ded7a2377cdc24934c064396ecfb1f2086364b898fae6ed10e44a4a9", "f0da78de571770a19bfa1451bf6ff96578963843bcb51ac0b671fc965fb46ee5"): "browser",
     ("NP2kai", "branch-wx-alpha-4a71423d9dc78ea29ad459c3a6f171f546c2129820d6436125a6ca1160daff5b", "7dd2289e5b42c846b87b2b873f9844de85d634d77b57a3c6efa2884c2072666f"): "browser",
     ("shinki.emu.lucifen", "0.1.10", "8b9bfff17e516e7b3f09f3e9b8cf3960c74a72e804fde2408e1ca52f0d297577"): "browser",

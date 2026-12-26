@@ -1,0 +1,37 @@
+{
+  "plugin_id": "ethornell-rs",
+  "version": "branch-main-12887dd35165af6c482ebb016b8f1233fd3831b3ed0f3ed8eef6001e71cfc3a2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/ethornell-rs/releases/download/0.1.0-shinki-13/shinki-emu-core-ethornell-rs-branch-main-12887dd35165af6c482ebb016b8f1233fd3831b3ed0f3ed8eef6001e71cfc3a2-android-aarch64.zip",
+  "size": 15645538,
+  "sha256": "2b4ff19853c39f72fc62d89cf668303a50527093b3b1dff6343ef77ff1b8701b",
+  "license": "MPL-2.0",
+  "release_tag": "0.1.0-shinki-13",
+  "runtime": {
+    "display_name": "ethornell-rs",
+    "android_context": "required",
+    "implementations": [
+      {
+        "plugin_id": "ethornell-rs",
+        "family_id": "ethornell"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/ethornell-rs",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/xmoezzz/ethornell-rs",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "25064bcff73bfa740cbbc96c3913ed1d7d10a6bf"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/ethornell-rs",
+      "branch": "shinki",
+      "commit": "18c7f901e9f05a5719c04bfe1a48f3470d662d24"
+    },
+    "release_sequence": 13
+  }
+}
