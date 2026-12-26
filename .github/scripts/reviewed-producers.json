@@ -1,4 +1,11 @@
 {
+  "shinki.emu.aquaplus-sdat": {
+    "0.1.0": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-aquaplus-sdat",
+      "commit": "e4f06176e5738acc60115be2d5fec0a96986626f",
+      "license": "GPL-3.0-only"
+    }
+  },
   "shinki.emu.hunex-ps": {
     "0.1.2": {
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps",

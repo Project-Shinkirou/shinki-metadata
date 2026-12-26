@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.aquaplus-sdat",
+  "version": "0.1.0",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-aquaplus-sdat/releases/download/0.1.0/shinki-emu-core-shinki-emu-aquaplus-sdat-0.1.0-android-aarch64.zip",
+  "size": 5420220,
+  "sha256": "26e47eec6b75ac8dfa0ec0aed2acf0d5f880f9945e82e39ec8777d64e9b6b253",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.0",
+  "runtime": {
+    "display_name": "shinki-emu-aquaplus-sdat",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.aquaplus-sdat",
+        "family_id": "aquaplus-sdat"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-aquaplus-sdat"
+}
