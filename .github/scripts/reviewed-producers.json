@@ -39,6 +39,11 @@
       "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
       "commit": "a222bd011776399baa05772d8ff215da9f686857",
       "license": "GPL-3.0-only"
+    },
+    "0.6.16-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
+      "commit": "d89585673d27c3fbccfedcb81767c2a0d72accb1",
+      "license": "GPL-3.0-only"
     }
   },
   "VNRevival": {
