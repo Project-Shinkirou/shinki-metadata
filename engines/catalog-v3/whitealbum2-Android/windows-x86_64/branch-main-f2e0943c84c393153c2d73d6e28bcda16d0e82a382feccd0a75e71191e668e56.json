@@ -1,0 +1,37 @@
+{
+  "plugin_id": "whitealbum2-Android",
+  "version": "branch-main-f2e0943c84c393153c2d73d6e28bcda16d0e82a382feccd0a75e71191e668e56",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "windows-x86_64",
+  "url": "https://github.com/Project-Shinkirou/whitealbum2-Android/releases/download/0.3.3-native-development-shinki-8/shinki-emu-core-whitealbum2-android-branch-main-f2e0943c84c393153c2d73d6e28bcda16d0e82a382feccd0a75e71191e668e56-windows-x86_64.zip",
+  "size": 9529981,
+  "sha256": "7b4a64ad932da8fdbe7e1ee0d3f25246c1a33330bfea61c63efbc3c597e6ec53",
+  "license": "LicenseRef-WA2-Noncommercial-NoClaude-1.1",
+  "release_tag": "0.3.3-native-development-shinki-8",
+  "runtime": {
+    "display_name": "whitealbum2-Android",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "whitealbum2-Android",
+        "family_id": "leaf-lscr"
+      }
+    ],
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "repo": "https://github.com/Project-Shinkirou/whitealbum2-Android",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/dorakyuraduang/whitealbum2-Android",
+      "ref_kind": "branch",
+      "ref_name": "main",
+      "commit": "5a1cd00b99ae79a6c9533912d56fa2d4b4aab587"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/whitealbum2-Android",
+      "branch": "shinki",
+      "commit": "a5fecee38235be73c6d3d038153411e38a7a228e"
+    },
+    "release_sequence": 8
+  }
+}
