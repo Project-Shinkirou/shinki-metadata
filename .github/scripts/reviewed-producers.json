@@ -51,6 +51,11 @@
       "repo": "https://github.com/Project-Shinkirou/VNRevival",
       "commit": "aecba22d73e6bbc6b844e92f919459dc9b0223bf",
       "license": "GPL-3.0-only"
+    },
+    "1.4.0-shinki-3": {
+      "repo": "https://github.com/Project-Shinkirou/VNRevival",
+      "commit": "56dbfa383f6e33c52d48bd0e7cd95311e3cdda2d",
+      "license": "GPL-3.0-only"
     }
   },
   "onscripter-yuri": {
