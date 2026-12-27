@@ -84,7 +84,24 @@ def record(row):
                 abi_layout=LAYOUT if platform == "web" else None, release=row)
 
 
-def snapshot(rows, commit):
+def core_titles(engines, rows):
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("duplicate core title ID")
+        return dict(pairs)
+    titles = json.loads((engines / "core-titles.json").read_bytes(), object_pairs_hook=unique)
+    if not isinstance(titles, dict) or not {r["plugin_id"] for r in rows} <= titles.keys():
+        raise ValueError("missing core titles")
+    for plugin, title in titles.items():
+        if (not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", plugin)
+                or not isinstance(title, str) or not 1 <= len(title) <= 64
+                or title.strip() != title or not title.isprintable()
+                or (plugin.startswith("shinki.emu.") and not title.startswith("Shinki "))):
+            raise ValueError(f"invalid core title for {plugin}")
+    return encode(titles)
+
+
+def snapshot(rows, commit, titles=None):
     entries = []
     slots = set()
     identities = {}
@@ -98,8 +115,11 @@ def snapshot(rows, commit):
         slots.add(slot)
         entries.append(item)
     data = encode(dict(schema=SCHEMA, entries=sorted(entries, key=encode)))
+    files = [dict(path="cores.json", size=len(data), sha256=sha(data))]
+    if titles is not None:
+        files.append(dict(path="core-titles.json", size=len(titles), sha256=sha(titles)))
     index = encode(dict(schema="shinki.emu.metadata.index.v1", source_commit=commit,
-                        generated_at_unix_ms=0, files=[dict(path="cores.json", size=len(data), sha256=sha(data))]))
+                        generated_at_unix_ms=0, files=files))
     return data, index
 
 
@@ -141,6 +161,7 @@ def stage(root, output, commit, platforms, verify_release):
         rows.append(row)
     if not rows or not re.fullmatch("[a-f0-9]{40}", commit):
         raise ValueError("empty catalog or invalid source")
+    titles = core_titles(engines, rows)
     for key, group in selected.items():
         if sorted(group, key=encode) != sorted(verify_release(*key), key=encode):
             raise ValueError("release differs from public assets")
@@ -177,16 +198,24 @@ def stage(root, output, commit, platforms, verify_release):
             raise ValueError("report does not match a published Web release")
         reports.append(entry)
     patches = patch_supplement(root, rows)
-    data, index = snapshot(rows, commit)
+    data, index = snapshot(rows, commit, titles)
     output.mkdir(parents=True, exist_ok=True)
     (output / "patches-v2.json").write_bytes(encode(patches))
     (output / "compatibility-v5.json").write_bytes(encode(dict(
         schema="shinki.emu.compatibility.v5", generated_at_unix_ms=0, entries=reports)))
     folder = output / "snapshots" / sha(index)
     folder.mkdir(parents=True, exist_ok=True)
-    for name, content in (("cores.json", data), ("index.json", index)):
+    for name, content in (("cores.json", data), ("core-titles.json", titles), ("index.json", index)):
         path = folder / name
         if path.exists() and path.read_bytes() != content:
             raise ValueError("snapshot collision")
         path.write_bytes(content)
         (output / name).write_bytes(content)
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+
+    engines = Path("engines")
+    core_titles(engines, (json.loads(path.read_bytes())
+                          for path in (engines / "catalog-v3").glob("*/*/*.json")))

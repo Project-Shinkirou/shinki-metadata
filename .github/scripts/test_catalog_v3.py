@@ -8,10 +8,20 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog_v3 import patch_supplement, WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
+from catalog_v3 import core_titles, patch_supplement, WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_titles(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "core-titles.json"
+            for bad in ['{}', '{"demo":"A","demo":"B"}', '{"demo":" "}',
+                        '{"demo":"A","shinki.emu.example":"example"}']:
+                path.write_text(bad)
+                with self.assertRaises(ValueError):
+                    core_titles(root, [{"plugin_id": "demo"}])
+
     def test_patch_supplement_requires_registered_logical_core_and_script(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -177,6 +187,7 @@ class Catalog(unittest.TestCase):
             registry = root / "engines/producers"
             registry.mkdir(parents=True)
             (registry / "example.json").write_bytes(encode(dict(repo=repo)))
+            (root / "engines/core-titles.json").write_bytes(encode({"example": "Example"}))
             old = root / "v2.json"
             old.write_bytes(b"legacy")
             platforms = {"x86_64-pc-windows-msvc": "windows-x86_64", "wasm32-unknown-emscripten": "web-wasm32"}
@@ -206,6 +217,10 @@ class Catalog(unittest.TestCase):
                 stage(root, out, "1" * 40, platforms, lambda plugin, repo, tag: history[tag])
                 data, index = [(out / name).read_bytes() for name in ("cores.json", "index.json")]
                 self.assertEqual(sha(data), json.loads(index)["files"][0]["sha256"])
+                titles = (out / "core-titles.json").read_bytes()
+                self.assertEqual(json.loads(titles), {"example": "Example"})
+                self.assertEqual(json.loads(index)["files"][1]["sha256"], sha(titles))
+                self.assertEqual((out / "snapshots" / sha(index) / "core-titles.json").read_bytes(), titles)
                 return data, index
             data, index = build("1.0.0")
             entries = json.loads(build("2.0.0")[0])["entries"]

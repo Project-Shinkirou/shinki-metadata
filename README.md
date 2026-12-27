@@ -12,6 +12,7 @@
 | `compatibility/entries/<vid>/<rid>/<core>/<platform>-<arch>-<variant>.json` | Per-release playtest compatibility reports |
 | `engines/cores/<core>/<platform>/<version>.json` | Published native core releases for the v1 snapshot |
 | `engines/runtime-cores/<core>/<platform>/<version>.json` | Self-describing native core releases for the v2 snapshot |
+| `engines/core-titles.json` | Official package and candidate names keyed by package ID. Use Shinki + engine name for first-party cores and the reviewed project title for forks. Edit only this map to rename a core. |
 | `engines/producers/<core>.json` | Reviewed official repository for each v2 package ID |
 | `engines/presets/<vid>/<rid>/<core>.json` | Optional per-release core presets |
 | `patches/catalog-v3/<id>.json` | Recipes for logical implementations first registered in v3. The Luau files remain under `patches/`. |
