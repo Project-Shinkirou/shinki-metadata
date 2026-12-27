@@ -9,5 +9,11 @@
   "architecture": "x86_64",
   "variant": "desktop",
   "notes": "需在核心设置中指定文本编码 encoding=shift-jis。配置后可正常显示 Logo、标题菜单、系统设置及开场动画与音画（目前仅测至开场阶段，退出时偶发非致命清理警告）。",
-  "updated_at_unix_ms": 1796290467636
+  "updated_at_unix_ms": 1796290467636,
+  "recommended": {
+    "summary": "此发行版使用 Shift-JIS 文本编码。",
+    "configuration": {
+      "encoding": "shift-jis"
+    }
+  }
 }

@@ -14,11 +14,15 @@
 | `engines/runtime-cores/<core>/<platform>/<version>.json` | Self-describing native core releases for the v2 snapshot |
 | `engines/core-titles.json` | Official package and candidate names keyed by package ID. Use Shinki + engine name for first-party cores and the reviewed project title for forks. Edit only this map to rename a core. |
 | `engines/producers/<core>.json` | Reviewed official repository for each v2 package ID |
-| `engines/presets/<vid>/<rid>/<core>.json` | Optional per-release core presets |
+| `engines/presets/<vid>/<rid>/<core>.json` | Standalone presets for existing records |
 | `patches/catalog-v3/<id>.json` | Recipes for logical implementations first registered in v3. The Luau files remain under `patches/`. |
 | `patches/entries/<id>.json` | Release-bound Luau patch catalog entries (`shinki.emu.patches.v2`) |
 | `patches/<id>.luau` & `patches/common/*.luau` | Reviewed Luau patch recipes and shared helper modules |
 | `legacy/` | Frozen v1 patch catalog retained for older Manager releases |
+
+A compatibility report can include an optional `recommended` object with a short `summary`, a `configuration` map of core option IDs to string values, and an optional `touch` layout. The recommendation inherits the work, release and core IDs from the report. Submit at most one recommendation for that combination. Use an empty configuration map for a touch-only recommendation.
+
+A touch layout includes a `landscape` array and an optional `portrait` array. Each button declares `command`, normalized `x` and `y` from 0 to 1, `size` from 40 to 128 logical pixels, and `opacity` from 0.1 to 1. An omitted portrait layout uses the landscape layout. In Manager, applying the recommendation replaces the listed core settings and the game's touch layout. Record which configurations and devices the report actually tested.
 
 ## Tooling (`xtask metadata`)
 

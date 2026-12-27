@@ -177,6 +177,7 @@ def stage(root, output, commit, platforms, verify_release):
         statuses = schema["$defs"]["CompatibilityStatus"]["enum"]
     for path in paths:
         entry = json.loads(path.read_bytes())
+        entry.pop("recommended", None)
         platform = entry["platform"]
         target = f'{platform}-{entry["architecture"]}'
         variant = "device" if platform == "android" else "desktop"
@@ -190,6 +191,7 @@ def stage(root, output, commit, platforms, verify_release):
         reports.append(entry)
     for path in sorted((root / "compatibility/entries").glob("*/*/*/web-wasm32-browser.json")):
         entry = json.loads(path.read_bytes())
+        entry.pop("recommended", None)
         if entry["platform"] != "web" or json.loads(entry["notes"])["kind"] != "authorized-work":
             raise ValueError("expected reviewed work evidence")
         if not any(r["platform"] == "web-wasm32" and r["plugin_id"] == entry["emulator"]

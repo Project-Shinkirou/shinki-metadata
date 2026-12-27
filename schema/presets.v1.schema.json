@@ -29,6 +29,16 @@
           "minLength": 1,
           "type": "string"
         },
+        "touch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TouchLayout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "vn_id": {
           "pattern": "^v[0-9]{1,63}$",
           "type": "string"
@@ -40,6 +50,62 @@
         "emulator",
         "summary",
         "configuration"
+      ],
+      "type": "object"
+    },
+    "TouchButton": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "opacity": {
+          "format": "float",
+          "type": "number"
+        },
+        "size": {
+          "format": "float",
+          "type": "number"
+        },
+        "x": {
+          "format": "float",
+          "type": "number"
+        },
+        "y": {
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "required": [
+        "command",
+        "x",
+        "y",
+        "size",
+        "opacity"
+      ],
+      "type": "object"
+    },
+    "TouchLayout": {
+      "additionalProperties": false,
+      "properties": {
+        "landscape": {
+          "items": {
+            "$ref": "#/$defs/TouchButton"
+          },
+          "type": "array"
+        },
+        "portrait": {
+          "items": {
+            "$ref": "#/$defs/TouchButton"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "landscape"
       ],
       "type": "object"
     }

@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Project-Shinkirou/ShinkiEMU
-          ref: 83b2bfcd59ca79143130f45b77bfddfc0051647a
+          ref: d238ac018ec1d7b0beb5058842089af6dcc40e5a
           path: .work/shinkiemu
           persist-credentials: false
       - run: rustup show
@@ -154,7 +154,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Project-Shinkirou/ShinkiEMU
-          ref: 83b2bfcd59ca79143130f45b77bfddfc0051647a
+          ref: d238ac018ec1d7b0beb5058842089af6dcc40e5a
           path: .work/shinkiemu
           persist-credentials: false
       - run: rustup show

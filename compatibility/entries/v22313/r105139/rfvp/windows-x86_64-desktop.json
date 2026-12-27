@@ -9,5 +9,57 @@
   "architecture": "x86_64",
   "variant": "desktop",
   "notes": "标题画面、背景动画、花瓣特效、描边日文文本及功能面板均渲染正常，可流畅推进序章（日志含少量非致命动作参数告警，未影响游玩；目前仅测至序章）。",
-  "updated_at_unix_ms": 1796290467636
+  "updated_at_unix_ms": 1796290467636,
+  "recommended": {
+    "summary": "触控模板，包含主键、次键和 Manager 菜单。",
+    "configuration": {},
+    "touch": {
+      "landscape": [
+        {
+          "command": "pointer.primary",
+          "x": 0.94,
+          "y": 0.9,
+          "size": 60,
+          "opacity": 0.75
+        },
+        {
+          "command": "pointer.secondary",
+          "x": 0.82,
+          "y": 0.91,
+          "size": 48,
+          "opacity": 0.75
+        },
+        {
+          "command": "gesture.menu",
+          "x": 0.05,
+          "y": 0.12,
+          "size": 48,
+          "opacity": 0.75
+        }
+      ],
+      "portrait": [
+        {
+          "command": "pointer.primary",
+          "x": 0.9,
+          "y": 0.96,
+          "size": 60,
+          "opacity": 0.75
+        },
+        {
+          "command": "pointer.secondary",
+          "x": 0.62,
+          "y": 0.96,
+          "size": 48,
+          "opacity": 0.75
+        },
+        {
+          "command": "gesture.menu",
+          "x": 0.05,
+          "y": 0.96,
+          "size": 48,
+          "opacity": 0.75
+        }
+      ]
+    }
+  }
 }

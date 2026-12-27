@@ -10,5 +10,45 @@
   "architecture": "x86_64",
   "variant": "desktop",
   "issue": 34,
-  "updated_at_unix_ms": 1796649916000
+  "updated_at_unix_ms": 1796649916000,
+  "recommended": {
+    "summary": "简中发行版使用 GBK。附带可调整的触控布局模板。",
+    "configuration": {
+      "text_encoding": "gbk"
+    },
+    "touch": {
+      "landscape": [
+        {
+          "command": "pointer.primary",
+          "x": 0.92,
+          "y": 0.89,
+          "size": 60,
+          "opacity": 0.75
+        },
+        {
+          "command": "gesture.menu",
+          "x": 0.04,
+          "y": 0.1,
+          "size": 48,
+          "opacity": 0.75
+        }
+      ],
+      "portrait": [
+        {
+          "command": "pointer.primary",
+          "x": 0.88,
+          "y": 0.96,
+          "size": 60,
+          "opacity": 0.75
+        },
+        {
+          "command": "gesture.menu",
+          "x": 0.06,
+          "y": 0.96,
+          "size": 48,
+          "opacity": 0.75
+        }
+      ]
+    }
+  }
 }
