@@ -1,0 +1,37 @@
+{
+  "plugin_id": "xsystem4",
+  "version": "branch-master-f5602bd3d28be364276867acad2605a5ac0f6d93c00d46f993745735ff38d66f",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "windows-x86_64",
+  "url": "https://github.com/Project-Shinkirou/xsystem4/releases/download/1.0.0-shinki-1/shinki-emu-core-xsystem4-branch-master-f5602bd3d28be364276867acad2605a5ac0f6d93c00d46f993745735ff38d66f-windows-x86_64.zip",
+  "size": 30969512,
+  "sha256": "e68ff12cde49b23959ffa9593eb70e159ba61ad0c9aadd5c82676df4eb85a3c4",
+  "license": "GPL-2.0-or-later",
+  "release_tag": "1.0.0-shinki-1",
+  "runtime": {
+    "display_name": "xsystem4",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "xsystem4",
+        "family_id": "system4"
+      }
+    ],
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "repo": "https://github.com/Project-Shinkirou/xsystem4",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/nunuhara/xsystem4",
+      "ref_kind": "branch",
+      "ref_name": "master",
+      "commit": "5d7336a6eee927b63833bbba4c40316360238f35"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem4",
+      "branch": "shinki",
+      "commit": "d295660566e7ba9dab79b3339bd18babb02304a6"
+    },
+    "release_sequence": 1
+  }
+}

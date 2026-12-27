@@ -104,5 +104,12 @@
       "commit": "f28311245df9254df7db1336b27bf38eaab30c73",
       "license": "GPL-3.0-only"
     }
+  },
+  "xsystem4": {
+    "1.0.0-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem4",
+      "commit": "d295660566e7ba9dab79b3339bd18babb02304a6",
+      "license": "GPL-2.0-or-later"
+    }
   }
 }
