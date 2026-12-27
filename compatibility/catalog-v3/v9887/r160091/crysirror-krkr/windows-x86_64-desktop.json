@@ -1,0 +1,13 @@
+{
+  "vn_id": "v9887",
+  "release_id": "r160091",
+  "emulator": "crysirror-krkr",
+  "emulator_version": "branch-main-97e2a706144cbd1bc7d39e5ff2f916a0bd1ff222cd48941e8615b3bb1e6407ba",
+  "manager_version": "0.8.2",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "status": "unplayable",
+  "notes": "Steam DLC 4860250 installed with App 4012810 build 25953359, SG_Octet. Manager headless, official CrySirror 0.2.0-shinki-13 with nullaudiodevice. Two fresh copies with and without scheduled Enter input. Both attempts stopped during startup.tjs before title. The KiriKiri adapter reports unsupported expaint.dll plugin registration. No native plugin was loaded. No gameplay, save/load, video or audible output verified.",
+  "updated_at_unix_ms": 1798360003616
+}

@@ -1,0 +1,13 @@
+{
+  "vn_id": "v1286",
+  "release_id": "r96958",
+  "emulator": "crysirror-musica",
+  "emulator_version": "branch-main-97e2a706144cbd1bc7d39e5ff2f916a0bd1ff222cd48941e8615b3bb1e6407ba",
+  "manager_version": "0.8.2",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "status": "unplayable",
+  "notes": "Steam App 315810 build 11287862, eden_en.exe, Chinese language setting. Manager headless, official CrySirror 0.2.0-shinki-13 with nullaudiodevice. Two fresh copies with and without scheduled Enter input. Both attempts failed at core selection with status 6 before opening the game. Automatic recognition found no known PAZ index parameters for the scr bank. Covers default detection only. No gameplay, save/load, video or audible output verified.",
+  "updated_at_unix_ms": 1798360003624
+}

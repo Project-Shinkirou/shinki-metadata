@@ -1,0 +1,13 @@
+{
+  "vn_id": "v20424",
+  "release_id": "r71942",
+  "emulator": "siglus_rs",
+  "emulator_version": "branch-main-afc13316e812638901140f8556ce486a3768470bcbeb3a422b8678aea5378586",
+  "manager_version": "0.8.2",
+  "platform": "windows",
+  "architecture": "x86_64",
+  "variant": "desktop",
+  "status": "unplayable",
+  "notes": "Steam App 897220 build 8364739 (EN/ZH, original Summer Pockets). Manager headless with nullaudiodevice on two isolated copies, with and without scheduled Enter input. Both attempts failed before the first frame at open, SHINKI_EMU_SIGLUS_ENGINE status 6, Gameexe.dat decode failure. No gameplay, input response, saves, movies or audio verified. Does not cover REFLECTION BLUE.",
+  "updated_at_unix_ms": 1798359308808
+}
