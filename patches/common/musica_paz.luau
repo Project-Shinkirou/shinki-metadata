@@ -114,13 +114,25 @@ local function scheme_for(ctx, key, role)
     return scheme
 end
 
+local function audio_role(role)
+    return role == "bgm" or role == "se" or role == "voice"
+        or role == "pmbgm" or role == "pmse" or role == "pmvoice"
+end
+
+-- Mirrors GARbro's PazScheme.GetTypePassword: extensionless names in audio
+-- roles use the ogg key; dotted names try png, then audio/ogg, sc, then avi.
 local function type_password(role, scheme, name, packed)
     if packed then return nil end
+    local passwords = scheme.type_passwords or {}
+    local audio = audio_role(role)
+    if not string.find(name, ".", 1, true) then
+        if audio then return passwords.ogg end
+        return nil
+    end
     local lower = string.lower(name)
     local function ends(suffix) return string.sub(lower, -#suffix) == suffix end
-    local passwords = scheme.type_passwords or {}
     if ends(".png") then return passwords.png end
-    if ends(".ogg") or role == "se" or role == "voice" then return passwords.ogg end
+    if ends(".ogg") or audio then return passwords.ogg end
     if ends(".sc") then return passwords.sc end
     if ends(".avi") or ends(".mpg") or ends(".mpeg") then return passwords.avi end
     return nil
