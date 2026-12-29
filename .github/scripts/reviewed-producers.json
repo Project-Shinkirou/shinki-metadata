@@ -118,5 +118,12 @@
       "commit": "f1f92d9fc209452e92ae07f0fe671bb2e98274f9",
       "license": "GPL-2.0-or-later"
     }
+  },
+  "system3-sdl2": {
+    "1.9.0-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/system3-sdl2",
+      "commit": "e5669db432641894ad239e7f289e24d442dba9dd",
+      "license": "GPL-3.0-only"
+    }
   }
 }

@@ -1,0 +1,37 @@
+{
+  "plugin_id": "system3-sdl2",
+  "version": "tag-v1-9-0-e311e0297eefff02970460a41933d8181cfe470090d9097ec72f7c630ccec218",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "windows-x86_64",
+  "url": "https://github.com/Project-Shinkirou/system3-sdl2/releases/download/1.9.0-shinki-1/shinki-emu-core-system3-sdl2-tag-v1-9-0-e311e0297eefff02970460a41933d8181cfe470090d9097ec72f7c630ccec218-windows-x86_64.zip",
+  "size": 2179626,
+  "sha256": "2e26db3915f400aa4440765de57c623ef9012b72b9f6a300b42f0eff01c164b3",
+  "license": "GPL-3.0-only",
+  "release_tag": "1.9.0-shinki-1",
+  "runtime": {
+    "display_name": "System3-sdl2",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "system3-sdl2",
+        "family_id": "alice-system123"
+      }
+    ],
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "repo": "https://github.com/Project-Shinkirou/system3-sdl2",
+  "identity": {
+    "upstream": {
+      "repo": "https://github.com/kichikuou/system3-sdl2",
+      "ref_kind": "tag",
+      "ref_name": "v1.9.0",
+      "commit": "2a2c6f836709345894d16ae1cca1caa0460de9e0"
+    },
+    "adapter": {
+      "repo": "https://github.com/Project-Shinkirou/system3-sdl2",
+      "branch": "shinki",
+      "commit": "e5669db432641894ad239e7f289e24d442dba9dd"
+    },
+    "release_sequence": 1
+  }
+}
