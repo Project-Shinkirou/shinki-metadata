@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.musica",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-musica/releases/download/0.1.3/shinki-emu-core-shinki-emu-musica-0.1.3-web-wasm32.zip",
+  "size": 33806913,
+  "sha256": "02cf1beb6e68a41031bca50cc00c2d39edabc88d55cc612b2001686f6142b947",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki Musica",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.musica",
+        "family_id": "musica"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-musica"
+}

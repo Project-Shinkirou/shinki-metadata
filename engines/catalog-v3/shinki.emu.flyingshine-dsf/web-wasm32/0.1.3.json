@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.flyingshine-dsf",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "web-wasm32",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf/releases/download/0.1.3/shinki-emu-core-shinki-emu-flyingshine-dsf-0.1.3-web-wasm32.zip",
+  "size": 36891431,
+  "sha256": "df117c779b7ab9eec69f159fa5838cc819bc3fc74de03570788dd5449c403450",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki FlyingShine DSF",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.flyingshine-dsf",
+        "family_id": "flyingshine-dsf"
+      }
+    ],
+    "target": "wasm32-unknown-emscripten"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf"
+}

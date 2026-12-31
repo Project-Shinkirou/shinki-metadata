@@ -1,0 +1,27 @@
+{
+  "plugin_id": "shinki.emu.kid-engine",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine/releases/download/0.1.3/shinki-emu-core-shinki-emu-kid-engine-0.1.3-macos-aarch64.zip",
+  "size": 11847996,
+  "sha256": "6ca99d7b088b96f69c6b5efacd8ac8e900af1bede91419f1002d58f3e88cf593",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki KID Engine",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "family_id": "kid-bip",
+        "plugin_id": "shinki.emu.kid-bip"
+      },
+      {
+        "family_id": "kid-sc3",
+        "plugin_id": "shinki.emu.kid-sc3"
+      }
+    ],
+    "target": "aarch64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine"
+}
