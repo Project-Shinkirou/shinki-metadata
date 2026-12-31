@@ -6,11 +6,11 @@ from pathlib import Path
 class Allocation(unittest.TestCase):
     def test_snapshot(self):
         m = runpy.run_path(str(Path(__file__).with_name("refresh-core-catalog.py")))
-        check = m["verify_cmvs_allocation"]
+        check = m["verify_snapshot_allocation"]
         repo = "Project-Shinkirou/cmvs-rs"
-        tag, commit = m["CMVS_TAG"], m["CMVS_ADAPTER"]
+        tag, commit = 'snapshot-7887d98425ad-shinki-6', 'fa6cc348112cb7ab89fd393dc8c8b3cabf008f6d'
         src = dict(repo="https://github.com/Shizuku-in/cmvs-rs", ref_kind="branch",
-                   ref_name="main", commit=m["CMVS_SOURCE"])
+                   ref_name="main", commit='7887d98425ad15e22f993111d293fbc7a41ab54c')
         identity = dict(upstream=src, release_sequence=6,
                         adapter=dict(repo="https://github.com/" + repo, branch="shinki", commit=commit))
         check(repo, "cmvs-rs", tag, commit, identity)

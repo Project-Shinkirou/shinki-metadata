@@ -99,60 +99,29 @@ def assets_for(release, repo, plugin, web_target=None):
     return assets
 
 
-CMVS_TAG = "snapshot-7887d98425ad-shinki-6"
-CMVS_SOURCE = "7887d98425ad15e22f993111d293fbc7a41ab54c"
-CMVS_ADAPTER = "fa6cc348112cb7ab89fd393dc8c8b3cabf008f6d"
-
-
-def verify_cmvs_allocation(repo, plugin, tag, commit, identity):
-    # Other producers retain their own release policies. This allocation cannot be borrowed.
-    if tag != CMVS_TAG and commit != CMVS_ADAPTER and not (
-            plugin == "cmvs-rs" and identity and
-            (identity.get("release_sequence") == 6 or
-             identity.get("upstream", {}).get("commit") == CMVS_SOURCE)):
-        return
-    require(repo == "Project-Shinkirou/cmvs-rs" and plugin == "cmvs-rs"
-            and tag == CMVS_TAG and commit == CMVS_ADAPTER and identity == {
-                "upstream": dict(repo=GITHUB + "Shizuku-in/cmvs-rs", ref_kind="branch",
-                                 ref_name="main", commit=CMVS_SOURCE),
-                "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=CMVS_ADAPTER),
-                "release_sequence": 6,
-            }, "incorrect cmvs-rs fork snapshot allocation")
-
-
-ARTEMIS_TAG = "snapshot-eead53799b3a-shinki-17"
-ARTEMIS_SOURCE = "eead53799b3add392d8acd7a6f15a26e59147330"
-ARTEMIS_ADAPTER = "662ba51a248079b46b9175d4debf8cacd1781c30"
-
-
-ARTEMIS_MOBILE_TAG = "snapshot-eead53799b3a-shinki-18"
-ARTEMIS_MOBILE_ADAPTER = "ea980feb0d4afc4064007707688c160cd061d121"
-
-
-def verify_artemis_allocation(repo, plugin, tag, commit, identity):
-    if (tag == ARTEMIS_MOBILE_TAG or commit == ARTEMIS_MOBILE_ADAPTER or
-            (plugin == "art3m1s-core" and identity and identity.get("release_sequence") == 18)):
-        require(repo == "Project-Shinkirou/art3m1s-core" and plugin == "art3m1s-core"
-                and tag == ARTEMIS_MOBILE_TAG and commit == ARTEMIS_MOBILE_ADAPTER and identity == {
-                    "upstream": dict(repo=GITHUB + "Alphaly2K/art3m1s-core", ref_kind="branch",
-                                     ref_name="master", commit=ARTEMIS_SOURCE),
-                    "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=ARTEMIS_MOBILE_ADAPTER),
-                    "release_sequence": 18,
-                }, "incorrect art3m1s-core mobile snapshot allocation")
-        return
-    # Other producers retain their own release policies. This allocation cannot be borrowed.
-    if tag != ARTEMIS_TAG and commit != ARTEMIS_ADAPTER and not (
-            plugin == "art3m1s-core" and identity and
-            (identity.get("release_sequence") == 17 or
-             identity.get("upstream", {}).get("commit") == ARTEMIS_SOURCE)):
-        return
-    require(repo == "Project-Shinkirou/art3m1s-core" and plugin == "art3m1s-core"
-            and tag == ARTEMIS_TAG and commit == ARTEMIS_ADAPTER and identity == {
-                "upstream": dict(repo=GITHUB + "Alphaly2K/art3m1s-core", ref_kind="branch",
-                                 ref_name="master", commit=ARTEMIS_SOURCE),
-                "adapter": dict(repo=GITHUB + repo, branch="shinki", commit=ARTEMIS_ADAPTER),
-                "release_sequence": 17,
-            }, "incorrect art3m1s-core fork snapshot allocation")
+def verify_snapshot_allocation(repo, plugin, tag, commit, identity):
+    """Keep snapshot tags, commits and per-producer sequences exclusive to their reviewed records."""
+    reviewed = read_json(Path(__file__).with_name("reviewed-snapshots.json"))
+    matches = []
+    restricted = False
+    for name, records in reviewed.items():
+        for record in records:
+            revision = record["release_sequence"]
+            source = record["upstream"]["commit"]
+            adapter = record["adapter"]["commit"]
+            expected = f"snapshot-{source[:12]}-shinki-{revision}"
+            references = (tag == expected or commit == adapter or
+                          (plugin == name and identity and
+                           (identity.get("release_sequence") == revision or
+                            identity.get("upstream", {}).get("commit") == source)))
+            if references:
+                restricted = True
+                if (plugin == name and repo == "Project-Shinkirou/" + name
+                        and tag == expected and commit == adapter and record == identity
+                        and type(identity.get("release_sequence")) is int):
+                    matches.append(record)
+    if restricted or (plugin in reviewed and tag.startswith("snapshot-")):
+        require(len(matches) == 1, "incorrect or unreviewed fork snapshot allocation")
 
 
 def web_runtime_source(repo, commit, native):
@@ -218,8 +187,7 @@ def verified_v3_rows(repo, plugin, release, assets, license_id, web_target=None,
                    runtime=manifest["runtime"], repo=f"{GITHUB}{repo}")
         if "identity" in manifest:
             row["identity"] = manifest["identity"]
-        verify_cmvs_allocation(repo, plugin, tag, commit, row.get("identity"))
-        verify_artemis_allocation(repo, plugin, tag, commit, row.get("identity"))
+        verify_snapshot_allocation(repo, plugin, tag, commit, row.get("identity"))
         rows.append(row)
     require(all(row.get("identity") == rows[0].get("identity") for row in rows),
             f"{repo}/{tag}: package identities differ across targets")
@@ -324,72 +292,19 @@ def public_v3(root, plugin, assigned, tag, mirror=None):
         require(reviewed["repo"] == assigned and tagged_commit(repo, tag) == reviewed["commit"],
                 "reviewed producer source differs from tagged commit")
         licenses = {reviewed["license"]}
-    # Archived shinki-leaf packages predate the new upstream license.
-    elif (plugin, repo) == ("whitealbum2-Android", "Project-Shinkirou/whitealbum2-Android"):
-        require(tag == "0.3.3-native-development-shinki-7" and
-                tagged_commit(repo, tag) == "1d4d844a5b6ac191f36e26a921852ba951397f30",
-                "unreviewed whitealbum2-Android source or license")
-        licenses = {"LicenseRef-WA2-Noncommercial-NoClaude-1.1"}
-    if not licenses and (plugin, repo, tag) == ("sgre-rs", "Project-Shinkirou/sgre-rs", "0.1.1"):
-        require(tagged_commit(repo, tag) == "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
-                "unreviewed Kaleido source")
-        licenses.add("GPL-3.0-only")
-    if not licenses and (plugin, repo, tag) == (
-            "shinki.emu.ig-engine", "Project-Shinkirou/shinki-emu-ig-engine", "0.1.1"):
-        require(tagged_commit(repo, tag) == "1740875a6d8fd6e627557ca6df8746b4d37360a0",
-                "unreviewed IG Engine source")
-        licenses.add("GPL-3.0-only")
-    if not licenses and (plugin, repo, tag) == (
-            "shinki.emu.kid-engine", "Project-Shinkirou/shinki-emu-kid-engine", "0.1.0"):
-        require(tagged_commit(repo, tag) == "c620b75268914ccf464d3fafc27ebd6b246eaf79",
-                "unreviewed KID source")
-        licenses.add("GPL-3.0-only")
-    if not licenses and (plugin, repo, tag) == (
-            "shinki.emu.hunex-ps", "Project-Shinkirou/shinki-emu-hunex-ps", "0.1.0"):
-        require(tagged_commit(repo, tag) == "5362be74431f93a2ffe864c7474e120b365bf44b",
-                "unreviewed HuneX PS source")
-        licenses.add("GPL-3.0-only")
-    # FlyingShine DSF first shipped as an ABI-v4-only product in the v3 catalog.
-    if not licenses and (plugin, repo, tag) == (
-            "shinki.emu.flyingshine-dsf",
-            "Project-Shinkirou/shinki-emu-flyingshine-dsf",
-            "0.1.0"):
-        require(tagged_commit(repo, tag) == "131150d002951a677e1a3b48c27b76ecbfc8f4a2",
-                "unreviewed FlyingShine source")
-        licenses.add("GPL-3.0-only")
-    # NP2kai first shipped on v3. Both linked packages include the GPL-only
-    # SDK and component notices. Do not invent a legacy release for this pin.
-    if not licenses and (plugin, repo, tag) == ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-3"):
-        require(tagged_commit(repo, tag) == "5e2ddd0ece15c2f1d0083a8f8b37495fd6a3cdb8",
-                "unreviewed NP2kai source")
-        licenses.add("GPL-3.0-only with upstream component notices")
-    if not licenses and (plugin, repo, tag) == ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-3"):
-        require(tagged_commit(repo, tag) == "29866a59252baeeda576d953541ec9af041216dc",
-                "unreviewed PPSSPP source")
-        licenses.add("GPL-2.0-or-later")
-    if (plugin, repo, tag) == ("shinki.emu.hunex-ps", "Project-Shinkirou/shinki-emu-hunex-ps", "0.1.1"):
-        require(tagged_commit(repo, tag) == "15edea834243aad419a3a8f06d98ebc1834a0245", "unreviewed hunex-ps source")
-        licenses.add("GPL-3.0-only")
-    if (plugin, repo, tag) == ("shinki.emu.kid-engine", "Project-Shinkirou/shinki-emu-kid-engine", "0.1.1"):
-        require(tagged_commit(repo, tag) == "40ca8dbaaa344df3de4e9cd2694cb4f6aeb4df91", "unreviewed kid-engine source")
-        licenses.add("GPL-3.0-only")
-    if (plugin, repo, tag) == ("shinki.emu.ig-engine", "Project-Shinkirou/shinki-emu-ig-engine", "0.1.2"):
-        require(tagged_commit(repo, tag) == "a7c6d3b7bc943ecf3fe4a62c43b616b2373a5e4b", "unreviewed ig-engine source")
-        licenses.add("GPL-3.0-only")
-    if (plugin, repo, tag) == ("shinki.emu.flyingshine-dsf", "Project-Shinkirou/shinki-emu-flyingshine-dsf", "0.1.1"):
-        require(tagged_commit(repo, tag) == "b4b432829a94cc606c3e5001c501fe47693dbdfe", "unreviewed flyingshine-dsf source")
-        licenses.add("GPL-3.0-only")
-    native_sources = {
-        ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-6"): "53d5f43e754d3d1a1aa11b32c298220536a6cd8f",
-        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-7"): "087a4d4bb0f6575b0e87fb782e7f0da5d783ba11",
-        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-5"): "8c7b934c546d7dfb748292fdab3e707f78d4adf5",
-        ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-5"): "68310ceaade64f9b8c98a3fbd5dbae214935c999",
-        ("NP2kai", "Project-Shinkirou/NP2kai", "0.86.0-shinki-4"): "b312746c707f22c09ef53f792ad443a5b0f9a970",
-        ("ppsspp", "Project-Shinkirou/ppsspp", "2.0.1-shinki-4"): "cf5d07fc630899cb79a78c7ab133b7e150085c4b",
-    }
-    if (plugin, repo, tag) in native_sources:
-        require(tagged_commit(repo, tag) == native_sources[plugin, repo, tag], "unexpected native producer source")
-        licenses.add("GPL-3.0-only with upstream component notices")
+    legacy = read_json(Path(__file__).with_name("legacy-license-pins.json"))
+    if not reviewed:
+        for pin in legacy["restricted"]:
+            if (plugin, repo) == (pin["plugin"], pin["repo"]):
+                require(tag == pin["tag"] and tagged_commit(repo, tag) == pin["commit"],
+                        "unreviewed source or license")
+                licenses = {pin["license"]}
+    for pin in legacy["entries"]:
+        if pin["fallback"] and licenses:
+            continue
+        if (plugin, repo, tag) == (pin["plugin"], pin["repo"], pin["tag"]):
+            require(tagged_commit(repo, tag) == pin["commit"], "unexpected native producer source")
+            licenses.add(pin["license"])
     require(len(licenses) == 1, "reviewed license required")
     web = None
     if has_web(release):
@@ -430,6 +345,8 @@ def main_v3():
         return
     historical = {(plugin, row["tag"]) for plugin, row in
                   read_json(Path(__file__).with_name("early-releases.json")).items()}
+    excluded = {(row["plugin"], row["repo"], row["tag"], row["id"])
+                for row in read_json(Path(__file__).with_name("legacy-license-pins.json"))["not_catalog_packages"]}
     for assignment in assignments:
         plugin = assignment.stem
         assigned = read_json(assignment)["repo"]
@@ -441,10 +358,7 @@ def main_v3():
             for release in page:
                 if not stable_v3(plugin, release):
                     continue
-                # The first standalone build predates producer registration. Its
-                # non-catalog Web ZIP also ends in -web-wasm32.zip.
-                if (plugin, repo, release["tag_name"], release.get("id")) == (
-                        "sgre-rs", "Project-Shinkirou/sgre-rs", "v0.1.0", 495743457):
+                if (plugin, repo, release["tag_name"], release.get("id")) in excluded:
                     continue
                 candidates = assets_for(release, repo, plugin)
                 if (plugin, release["tag_name"]) not in historical and not has_web(release) and (not candidates or archived_assets(release, candidates, history)

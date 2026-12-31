@@ -1,0 +1,157 @@
+{
+  "restricted": [
+    {
+      "plugin": "whitealbum2-Android",
+      "repo": "Project-Shinkirou/whitealbum2-Android",
+      "tag": "0.3.3-native-development-shinki-7",
+      "commit": "1d4d844a5b6ac191f36e26a921852ba951397f30",
+      "license": "LicenseRef-WA2-Noncommercial-NoClaude-1.1"
+    }
+  ],
+  "entries": [
+    {
+      "plugin": "sgre-rs",
+      "repo": "Project-Shinkirou/sgre-rs",
+      "tag": "0.1.1",
+      "commit": "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
+      "license": "GPL-3.0-only",
+      "fallback": true
+    },
+    {
+      "plugin": "shinki.emu.ig-engine",
+      "repo": "Project-Shinkirou/shinki-emu-ig-engine",
+      "tag": "0.1.1",
+      "commit": "1740875a6d8fd6e627557ca6df8746b4d37360a0",
+      "license": "GPL-3.0-only",
+      "fallback": true
+    },
+    {
+      "plugin": "shinki.emu.kid-engine",
+      "repo": "Project-Shinkirou/shinki-emu-kid-engine",
+      "tag": "0.1.0",
+      "commit": "c620b75268914ccf464d3fafc27ebd6b246eaf79",
+      "license": "GPL-3.0-only",
+      "fallback": true
+    },
+    {
+      "plugin": "shinki.emu.hunex-ps",
+      "repo": "Project-Shinkirou/shinki-emu-hunex-ps",
+      "tag": "0.1.0",
+      "commit": "5362be74431f93a2ffe864c7474e120b365bf44b",
+      "license": "GPL-3.0-only",
+      "fallback": true
+    },
+    {
+      "plugin": "shinki.emu.flyingshine-dsf",
+      "repo": "Project-Shinkirou/shinki-emu-flyingshine-dsf",
+      "tag": "0.1.0",
+      "commit": "131150d002951a677e1a3b48c27b76ecbfc8f4a2",
+      "license": "GPL-3.0-only",
+      "fallback": true
+    },
+    {
+      "plugin": "NP2kai",
+      "repo": "Project-Shinkirou/NP2kai",
+      "tag": "0.86.0-shinki-3",
+      "commit": "5e2ddd0ece15c2f1d0083a8f8b37495fd6a3cdb8",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": true
+    },
+    {
+      "plugin": "ppsspp",
+      "repo": "Project-Shinkirou/ppsspp",
+      "tag": "2.0.1-shinki-3",
+      "commit": "29866a59252baeeda576d953541ec9af041216dc",
+      "license": "GPL-2.0-or-later",
+      "fallback": true
+    },
+    {
+      "plugin": "shinki.emu.hunex-ps",
+      "repo": "Project-Shinkirou/shinki-emu-hunex-ps",
+      "tag": "0.1.1",
+      "commit": "15edea834243aad419a3a8f06d98ebc1834a0245",
+      "license": "GPL-3.0-only",
+      "fallback": false
+    },
+    {
+      "plugin": "shinki.emu.kid-engine",
+      "repo": "Project-Shinkirou/shinki-emu-kid-engine",
+      "tag": "0.1.1",
+      "commit": "40ca8dbaaa344df3de4e9cd2694cb4f6aeb4df91",
+      "license": "GPL-3.0-only",
+      "fallback": false
+    },
+    {
+      "plugin": "shinki.emu.ig-engine",
+      "repo": "Project-Shinkirou/shinki-emu-ig-engine",
+      "tag": "0.1.2",
+      "commit": "a7c6d3b7bc943ecf3fe4a62c43b616b2373a5e4b",
+      "license": "GPL-3.0-only",
+      "fallback": false
+    },
+    {
+      "plugin": "shinki.emu.flyingshine-dsf",
+      "repo": "Project-Shinkirou/shinki-emu-flyingshine-dsf",
+      "tag": "0.1.1",
+      "commit": "b4b432829a94cc606c3e5001c501fe47693dbdfe",
+      "license": "GPL-3.0-only",
+      "fallback": false
+    },
+    {
+      "plugin": "NP2kai",
+      "repo": "Project-Shinkirou/NP2kai",
+      "tag": "0.86.0-shinki-6",
+      "commit": "53d5f43e754d3d1a1aa11b32c298220536a6cd8f",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    },
+    {
+      "plugin": "ppsspp",
+      "repo": "Project-Shinkirou/ppsspp",
+      "tag": "2.0.1-shinki-7",
+      "commit": "087a4d4bb0f6575b0e87fb782e7f0da5d783ba11",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    },
+    {
+      "plugin": "ppsspp",
+      "repo": "Project-Shinkirou/ppsspp",
+      "tag": "2.0.1-shinki-5",
+      "commit": "8c7b934c546d7dfb748292fdab3e707f78d4adf5",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    },
+    {
+      "plugin": "NP2kai",
+      "repo": "Project-Shinkirou/NP2kai",
+      "tag": "0.86.0-shinki-5",
+      "commit": "68310ceaade64f9b8c98a3fbd5dbae214935c999",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    },
+    {
+      "plugin": "NP2kai",
+      "repo": "Project-Shinkirou/NP2kai",
+      "tag": "0.86.0-shinki-4",
+      "commit": "b312746c707f22c09ef53f792ad443a5b0f9a970",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    },
+    {
+      "plugin": "ppsspp",
+      "repo": "Project-Shinkirou/ppsspp",
+      "tag": "2.0.1-shinki-4",
+      "commit": "cf5d07fc630899cb79a78c7ab133b7e150085c4b",
+      "license": "GPL-3.0-only with upstream component notices",
+      "fallback": false
+    }
+  ],
+  "not_catalog_packages": [
+    {
+      "plugin": "sgre-rs",
+      "repo": "Project-Shinkirou/sgre-rs",
+      "tag": "v0.1.0",
+      "id": 495743457
+    }
+  ]
+}
