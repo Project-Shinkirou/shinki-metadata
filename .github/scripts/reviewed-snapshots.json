@@ -13,6 +13,20 @@
         "commit": "fa6cc348112cb7ab89fd393dc8c8b3cabf008f6d"
       },
       "release_sequence": 6
+    },
+    {
+      "upstream": {
+        "repo": "https://github.com/Shizuku-in/cmvs-rs",
+        "ref_kind": "branch",
+        "ref_name": "main",
+        "commit": "7887d98425ad15e22f993111d293fbc7a41ab54c"
+      },
+      "adapter": {
+        "repo": "https://github.com/Project-Shinkirou/cmvs-rs",
+        "branch": "shinki",
+        "commit": "37ce4e4da4d1a203c4c4f7f150f03c06ec6ceec8"
+      },
+      "release_sequence": 7
     }
   ],
   "art3m1s-core": [
@@ -43,6 +57,20 @@
         "commit": "ea980feb0d4afc4064007707688c160cd061d121"
       },
       "release_sequence": 18
+    },
+    {
+      "upstream": {
+        "repo": "https://github.com/Alphaly2K/art3m1s-core",
+        "ref_kind": "branch",
+        "ref_name": "master",
+        "commit": "eead53799b3add392d8acd7a6f15a26e59147330"
+      },
+      "adapter": {
+        "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
+        "branch": "shinki",
+        "commit": "849a63534466dcb3087a019a85cb95714ac9b390"
+      },
+      "release_sequence": 19
     }
   ]
 }
