@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.adv32",
+  "version": "0.1.11",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "windows-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-adv32/releases/download/0.1.11/shinki-emu-core-shinki-emu-adv32-0.1.11-windows-x86_64.zip",
+  "size": 33929456,
+  "sha256": "6319021b693967fd85c9bf21b9f2b52b47c8c5c75fca96fba2ff45bb7dd72f1e",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.11",
+  "runtime": {
+    "display_name": "Shinki ADV32",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.adv32",
+        "family_id": "adv32"
+      }
+    ],
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-adv32"
+}

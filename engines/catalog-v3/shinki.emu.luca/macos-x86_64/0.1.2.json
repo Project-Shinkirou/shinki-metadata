@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.luca",
+  "version": "0.1.2",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "macos-x86_64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-luca/releases/download/0.1.2/shinki-emu-core-shinki-emu-luca-0.1.2-macos-x86_64.zip",
+  "size": 5952193,
+  "sha256": "a3b07955afc17f05194ac11111e712fbcc919026c686c88bd1aa864280e965b1",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.2",
+  "runtime": {
+    "display_name": "LUCA System",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.luca",
+        "family_id": "luca-system"
+      }
+    ],
+    "target": "x86_64-apple-darwin"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-luca"
+}

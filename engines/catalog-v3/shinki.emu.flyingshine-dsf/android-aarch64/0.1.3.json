@@ -1,0 +1,23 @@
+{
+  "plugin_id": "shinki.emu.flyingshine-dsf",
+  "version": "0.1.3",
+  "abi": "shinki.emu.native.c.v4",
+  "platform": "android-aarch64",
+  "url": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf/releases/download/0.1.3/shinki-emu-core-shinki-emu-flyingshine-dsf-0.1.3-android-aarch64.zip",
+  "size": 18492559,
+  "sha256": "13b7e033e33e163b94ba2405ef2c51bd13e96ab05d47e8738ce953cf4e2ed55b",
+  "license": "GPL-3.0-only",
+  "release_tag": "0.1.3",
+  "runtime": {
+    "display_name": "Shinki FlyingShine DSF",
+    "android_context": "optional",
+    "implementations": [
+      {
+        "plugin_id": "shinki.emu.flyingshine-dsf",
+        "family_id": "flyingshine-dsf"
+      }
+    ],
+    "target": "aarch64-linux-android"
+  },
+  "repo": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf"
+}
