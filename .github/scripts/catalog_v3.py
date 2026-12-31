@@ -69,6 +69,15 @@ WEB_PROFILES = {
     ("ethornell-rs", "branch-main-9c48e091ded7a2377cdc24934c064396ecfb1f2086364b898fae6ed10e44a4a9", "f0da78de571770a19bfa1451bf6ff96578963843bcb51ac0b671fc965fb46ee5"): "browser",
     ("NP2kai", "branch-wx-alpha-4a71423d9dc78ea29ad459c3a6f171f546c2129820d6436125a6ca1160daff5b", "7dd2289e5b42c846b87b2b873f9844de85d634d77b57a3c6efa2884c2072666f"): "browser",
     ("shinki.emu.lucifen", "0.1.10", "8b9bfff17e516e7b3f09f3e9b8cf3960c74a72e804fde2408e1ca52f0d297577"): "browser",
+    ("shinki.emu.adv32", "0.1.11", "df46fd812d0df0ec71483324dfe82952b796d1e0e35f578e425ae6c5470edcec"): "browser-portable-v1",
+    ("shinki.emu.aquaplus-sdat", "0.1.1", "93e0dda5987b09bc6121ca73baf9df296d55ea69a931e204cb15ed6f46bbfab9"): "browser-portable-v1",
+    ("shinki.emu.cmvs", "0.1.3", "04076de3f5b087781f2ff24051f196665789b62dd258ae01fa468a45f274cba1"): "browser-portable-v1",
+    ("shinki.emu.flyingshine-dsf", "0.1.3", "df117c779b7ab9eec69f159fa5838cc819bc3fc74de03570788dd5449c403450"): "browser-portable-v1",
+    ("shinki.emu.hunex-ps", "0.1.3", "6e71be86d7a1e93fcb0c8ac0ff2a57b3938fba35578e50345614719af9950887"): "browser-portable-v1",
+    ("shinki.emu.ig-engine", "0.1.4", "19030287b98cbfba91de8d4121dda51b6dfa9873b5b9f75143fd96f210130b66"): "browser-portable-v1",
+    ("shinki.emu.kid-engine", "0.1.3", "9af2b63b03781ac1f76f216287ccb51e44961199bf46ca9b5165d1342f15f548"): "browser-portable-v1",
+    ("shinki.emu.lucifen", "0.1.13", "5bc2633b95175ff117cb9a74445263590b58e48639375bd9f242b366c2f2aa7f"): "browser",
+    ("shinki.emu.musica", "0.1.3", "02cf1beb6e68a41031bca50cc00c2d39edabc88d55cc612b2001686f6142b947"): "browser-portable-v1",
 }
 
 
