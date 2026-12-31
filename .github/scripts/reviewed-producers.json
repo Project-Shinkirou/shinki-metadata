@@ -35,6 +35,11 @@
     }
   },
   "mahoyo-steam-android-port": {
+    "0.6.16-shinki-3": {
+      "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
+      "commit": "646346ae1ae9db7582cb468c3ad6d33d24bad9c4",
+      "license": "GPL-3.0-only"
+    },
     "0.6.17-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/mahoyo-steam-android-port",
       "commit": "a222bd011776399baa05772d8ff215da9f686857",
@@ -47,6 +52,11 @@
     }
   },
   "VNRevival": {
+    "1.4.0-shinki-4": {
+      "repo": "https://github.com/Project-Shinkirou/VNRevival",
+      "commit": "18910317fc317d23071479c2ec927c74da48df07",
+      "license": "GPL-3.0-only"
+    },
     "1.1.0-shinki-2": {
       "repo": "https://github.com/Project-Shinkirou/VNRevival",
       "commit": "aecba22d73e6bbc6b844e92f919459dc9b0223bf",
@@ -59,6 +69,11 @@
     }
   },
   "onscripter-yuri": {
+    "0.7.6-shinki-3": {
+      "repo": "https://github.com/Project-Shinkirou/OnscripterYuri",
+      "commit": "ac8792ff5856783e5db06e6b4e82afd6df77d998",
+      "license": "GPL-3.0-only (CoreKit SDK), GPL-2.0-or-later (ONScripter), MPL-2.0 (Mediabunny); see notices"
+    },
     "0.7.4-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/OnscripterYuri",
       "commit": "d7a40b9049504734e6367f48b1c34f06f058645e",
@@ -71,6 +86,11 @@
     }
   },
   "whitealbum2-Android": {
+    "0.3.3-native-development-shinki-9": {
+      "repo": "https://github.com/Project-Shinkirou/whitealbum2-Android",
+      "commit": "047a5be0a3314ed7384b53009743d50eb2ee9ba3",
+      "license": "LicenseRef-WA2-Noncommercial-NoClaude-1.1"
+    },
     "0.3.3-native-development-shinki-8": {
       "repo": "https://github.com/Project-Shinkirou/whitealbum2-Android",
       "commit": "a5fecee38235be73c6d3d038153411e38a7a228e",
@@ -78,6 +98,11 @@
     }
   },
   "art3m1s-core": {
+    "snapshot-eead53799b3a-shinki-19": {
+      "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
+      "commit": "849a63534466dcb3087a019a85cb95714ac9b390",
+      "license": "MPL-2.0"
+    },
     "snapshot-eead53799b3a-shinki-18": {
       "repo": "https://github.com/Project-Shinkirou/art3m1s-core",
       "commit": "ea980feb0d4afc4064007707688c160cd061d121",
@@ -85,6 +110,11 @@
     }
   },
   "yuka-rs": {
+    "0.3.1-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/yuka-rs",
+      "commit": "d2798e9d6e68ac4799d596a52724b68ec7457858",
+      "license": "GPL-3.0-only"
+    },
     "0.3.1-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/yuka-rs",
       "commit": "41a7310137fa7527a540f9d6dd8e4746242df191",
@@ -92,6 +122,11 @@
     }
   },
   "shinki-emu-xsystem35": {
+    "2.20.0-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
+      "commit": "3828e4dac5b1da8b222f469b86d4b56da669d566",
+      "license": "GPL-2.0-or-later"
+    },
     "2.20.0-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/xsystem35-sdl2",
       "commit": "22bac20c272a0ab5caf41ec896e84ca70eaa4865",
@@ -106,6 +141,11 @@
     }
   },
   "xsystem4": {
+    "1.0.0-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/xsystem4",
+      "commit": "84233af07fb06173f7d736e2f3b515cd7efd66c5",
+      "license": "GPL-2.0-or-later"
+    },
     "1.0.0-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/xsystem4",
       "commit": "d295660566e7ba9dab79b3339bd18babb02304a6",
@@ -113,6 +153,11 @@
     }
   },
   "ai5-sdl2": {
+    "1.5.0-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/ai5-sdl2",
+      "commit": "500dfd447d12627fcaa5845a6a3932299b7e2aa1",
+      "license": "GPL-2.0-or-later"
+    },
     "1.5.0-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/ai5-sdl2",
       "commit": "f1f92d9fc209452e92ae07f0fe671bb2e98274f9",
@@ -120,10 +165,113 @@
     }
   },
   "system3-sdl2": {
+    "1.9.0-shinki-2": {
+      "repo": "https://github.com/Project-Shinkirou/system3-sdl2",
+      "commit": "6fe95952f31912350a15e251479354d08771993b",
+      "license": "GPL-3.0-only"
+    },
     "1.9.0-shinki-1": {
       "repo": "https://github.com/Project-Shinkirou/system3-sdl2",
       "commit": "e5669db432641894ad239e7f289e24d442dba9dd",
       "license": "GPL-3.0-only"
+    }
+  },
+  "CrySirror": {
+    "0.2.0-shinki-17": {
+      "repo": "https://github.com/Project-Shinkirou/CrySirror",
+      "commit": "a101fb14cf21190186ae214512ff91216e7cc970",
+      "license": "MPL-2.0"
+    }
+  },
+  "NP2kai": {
+    "0.86.0-shinki-7": {
+      "repo": "https://github.com/Project-Shinkirou/NP2kai",
+      "commit": "d2282cec0478bd334b75dbe4a01b697b6bd058cc",
+      "license": "GPL-3.0-only with upstream component notices"
+    }
+  },
+  "ReMinori": {
+    "0.1.0-shinki-6": {
+      "repo": "https://github.com/Project-Shinkirou/ReMinori",
+      "commit": "b0f5af835d17433af7ff8e9dabbb674a08a87bbb",
+      "license": "AGPL-3.0-only"
+    }
+  },
+  "cmvs-rs": {
+    "snapshot-7887d98425ad-shinki-7": {
+      "repo": "https://github.com/Project-Shinkirou/cmvs-rs",
+      "commit": "37ce4e4da4d1a203c4c4f7f150f03c06ec6ceec8",
+      "license": "MIT OR Apache-2.0"
+    }
+  },
+  "ethornell-rs": {
+    "0.1.0-shinki-15": {
+      "repo": "https://github.com/Project-Shinkirou/ethornell-rs",
+      "commit": "46cb9193e7ed0003ddd25d8b649af731e3c033ed",
+      "license": "MPL-2.0"
+    }
+  },
+  "impacto": {
+    "1.0.0-shinki-18": {
+      "repo": "https://github.com/Project-Shinkirou/impacto",
+      "commit": "072e7b9af81d6dfb13365adc2233467f63801802",
+      "license": "ISC"
+    }
+  },
+  "kirikiroid2-web": {
+    "web-443ccb37-shinki-11": {
+      "repo": "https://github.com/Project-Shinkirou/kirikiroid2-web",
+      "commit": "5d930761299f150b562cdb2d15cbfdfb8feffd3e",
+      "license": "(MIT OR Apache-2.0) AND LicenseRef-KiriKiri2"
+    }
+  },
+  "krkr2": {
+    "1.5.0-shinki-8": {
+      "repo": "https://github.com/Project-Shinkirou/krkr2",
+      "commit": "3abb89c0399c909f4a47cf53e34625f15df4ea40",
+      "license": "LicenseRef-KiriKiri2"
+    }
+  },
+  "ppsspp": {
+    "2.0.2-shinki-8": {
+      "repo": "https://github.com/Project-Shinkirou/ppsspp",
+      "commit": "c09c58a3c6b6f9da350559ffdd34d968501b3bf9",
+      "license": "GPL-3.0-only with upstream component notices"
+    }
+  },
+  "renpy": {
+    "8.5.3.26051504-shinki-11": {
+      "repo": "https://github.com/Project-Shinkirou/renpy",
+      "commit": "f676f423d643c15ae310ac60d98d749b8f9e274f",
+      "license": "MIT AND LGPL-2.1-or-later"
+    }
+  },
+  "rfvp": {
+    "0.7.0-shinki-9": {
+      "repo": "https://github.com/Project-Shinkirou/rfvp",
+      "commit": "ca455ee32032a9b222cc3f2dbd72eaacd20b9d76",
+      "license": "MPL-2.0"
+    }
+  },
+  "sena-rs": {
+    "0.1.0-shinki-7": {
+      "repo": "https://github.com/Project-Shinkirou/sena-rs",
+      "commit": "4e5fe63cd4aa317054d752d219fd82f9f7458fee",
+      "license": "MPL-2.0 AND LGPL-2.1-or-later"
+    }
+  },
+  "sgre-rs": {
+    "0.1.1-shinki-1": {
+      "repo": "https://github.com/Project-Shinkirou/sgre-rs",
+      "commit": "207f2dcdd752ad37f2de1165fcbca81e2c087d67",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "siglus_rs": {
+    "1.1.0-shinki-13": {
+      "repo": "https://github.com/Project-Shinkirou/siglus_rs",
+      "commit": "1360c2e6c6ea0ecf5056bddf273484028d993f1c",
+      "license": "MPL-2.0"
     }
   }
 }
