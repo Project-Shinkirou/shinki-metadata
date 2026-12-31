@@ -4,12 +4,22 @@
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-aquaplus-sdat",
       "commit": "e4f06176e5738acc60115be2d5fec0a96986626f",
       "license": "GPL-3.0-only"
+    },
+    "0.1.1": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-aquaplus-sdat",
+      "commit": "9dfee46ec845623a2afc277308d197975b6eb94f",
+      "license": "GPL-3.0-only"
     }
   },
   "shinki.emu.hunex-ps": {
     "0.1.2": {
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps",
       "commit": "b300ce0f67d5f6eb071566cf4c0a7fa7b80cb2a3",
+      "license": "GPL-3.0-only"
+    },
+    "0.1.3": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-hunex-ps",
+      "commit": "a0078c817d26e7235706d0fa402d4e41c25de974",
       "license": "GPL-3.0-only"
     }
   },
@@ -18,6 +28,11 @@
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine",
       "commit": "4954e0848c91a16b7252f1465a95c3cdcca1b71b",
       "license": "GPL-3.0-only"
+    },
+    "0.1.3": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-kid-engine",
+      "commit": "55fd81b6dfb9dd08db38fb2afa46310bc0702055",
+      "license": "GPL-3.0-only"
     }
   },
   "shinki.emu.flyingshine-dsf": {
@@ -25,12 +40,50 @@
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf",
       "commit": "32acb3d1098ede0eddb4e8d11accce10f35e5bf2",
       "license": "GPL-3.0-only"
+    },
+    "0.1.3": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-flyingshine-dsf",
+      "commit": "6db0bc0e580dc0af2682c7f665231c64a97f28fb",
+      "license": "GPL-3.0-only"
     }
   },
   "shinki.emu.ig-engine": {
     "0.1.3": {
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine",
       "commit": "90c0f5465532bf57fbdd5791ed515bffb5e67562",
+      "license": "GPL-3.0-only"
+    },
+    "0.1.4": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-ig-engine",
+      "commit": "550d3f0131c1bf72029b9b0a51e148caa7c23ca1",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "shinki.emu.adv32": {
+    "0.1.11": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-adv32",
+      "commit": "d0c2a25e6cdd4d435879d649ccbf925fd1c53fb8",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "shinki.emu.cmvs": {
+    "0.1.3": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-cmvs",
+      "commit": "9ed0bd4b489e923e7fbd334dece332f7d79e6439",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "shinki.emu.lucifen": {
+    "0.1.13": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-lucifen",
+      "commit": "5337a0bca6bfadd556bd7360cddf1bd30490e5a0",
+      "license": "GPL-3.0-only"
+    }
+  },
+  "shinki.emu.musica": {
+    "0.1.3": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-musica",
+      "commit": "455951859471b12204247294679dfd9c0ef199f4",
       "license": "GPL-3.0-only"
     }
   },
@@ -137,6 +190,11 @@
     "0.1.1": {
       "repo": "https://github.com/Project-Shinkirou/shinki-emu-luca",
       "commit": "f28311245df9254df7db1336b27bf38eaab30c73",
+      "license": "GPL-3.0-only"
+    },
+    "0.1.2": {
+      "repo": "https://github.com/Project-Shinkirou/shinki-emu-luca",
+      "commit": "9cc2db78cc8398aff829e1c023a0d68b659e7e50",
       "license": "GPL-3.0-only"
     }
   },
