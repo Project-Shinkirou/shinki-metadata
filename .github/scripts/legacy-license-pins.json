@@ -10,14 +10,6 @@
   ],
   "entries": [
     {
-      "plugin": "sgre-rs",
-      "repo": "Project-Shinkirou/sgre-rs",
-      "tag": "0.1.1",
-      "commit": "10f9ea702123927db5dd81a1aa8d4fb8941efef5",
-      "license": "GPL-3.0-only",
-      "fallback": true
-    },
-    {
       "plugin": "shinki.emu.ig-engine",
       "repo": "Project-Shinkirou/shinki-emu-ig-engine",
       "tag": "0.1.1",
@@ -152,6 +144,12 @@
       "repo": "Project-Shinkirou/sgre-rs",
       "tag": "v0.1.0",
       "id": 495743457
+    },
+    {
+      "plugin": "sgre-rs",
+      "repo": "Project-Shinkirou/sgre-rs",
+      "tag": "0.1.1",
+      "id": 495760708
     }
   ]
 }
