@@ -115,9 +115,7 @@ function musica.apply_names(ctx, edition)
     local output = ctx.create("musica-names.json")
     output:write(0, buffer.fromstring(ctx.json.encode(names)))
     output:close()
-    if ctx.exists("source", "musica.frontend.json") then
-        ctx.copy("source", "musica.frontend.json", "musica.frontend.json")
-    end
+    ctx.load("common/musica_config.luau")(ctx, edition.config)
     return {
         plugin_id = "shinki.emu.musica",
         required_capabilities = 256,

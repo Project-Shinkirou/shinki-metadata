@@ -46,6 +46,7 @@ return {
             {rect={1056,128,224,32},action="config"},
             {rect={1056,224,224,32},action="exit"},
         }}
+        ctx.load("common/musica_config.luau")(ctx)
         return {plugin_id="shinki.emu.musica",configuration={
             profile_file="key.toml",script_encoding="gbk",launch_mode="title",
             script_directory="localized/perseus/scripts",subtitle_map="localized/perseus/subtitles.json",

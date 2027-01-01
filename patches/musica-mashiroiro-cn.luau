@@ -82,6 +82,7 @@ return {
         ctx.copy(key_root, "key.toml", "key.toml")
         ctx.progress("复制共享资源", #shared + 1, #shared + 1)
 
+        ctx.load("common/musica_config.luau")(ctx, "mashiroiro")
         return {
             plugin_id = "shinki.emu.musica",
             configuration = {

@@ -141,9 +141,7 @@ function M.apply(ctx, edition)
     write(ctx, "key.toml", buffer.fromstring('schema = "shinki.emu.musica.keys.v2"\n' .. ctx.toml.encode(key)))
     write(ctx, "musica-names.json", buffer.fromstring(ctx.json.encode(translations)))
     ctx.mkdir("scripts")
-    if ctx.exists("source", "musica.frontend.json") then
-        ctx.copy("source", "musica.frontend.json", "musica.frontend.json")
-    end
+    ctx.load("common/musica_config.luau")(ctx, "yorino")
     legacy.name_resource(ctx, names, "scripts/shinki-names.sc")
     write(ctx, "yorino-coverage.json", buffer.fromstring(ctx.json.encode({
         version=3, localization_file="musica-names.json",

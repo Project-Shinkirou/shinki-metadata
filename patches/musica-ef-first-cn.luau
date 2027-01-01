@@ -7,6 +7,7 @@ return {
     title = "ef first 中文姓名资源",
     apply = function(ctx)
         return ctx.load("common/musica.luau").apply_names(ctx, {
+            config = "ef-first",
             executable = "ef_first_AA.exe",
             exe = { size = 2048104, sha256 = "9824732313d13136cb2300f33038a655ba480ae01cefc2749028d1b1748b4f9e" },
             dll = "ef_first_cn_AA.dll",

@@ -6,6 +6,7 @@ return {
     title = "eden 中文姓名资源",
     apply = function(ctx)
         return ctx.load("common/musica.luau").apply_names(ctx, {
+            config = "eden",
             executable = "eden_en.exe",
             exe = { size = 2267992, sha256 = "7b0f4be87c1296e62b7425d2ee3470e337e51921c4e28adba67d4a3cfed50fc3" },
             dll = "eden_cn.dll",
