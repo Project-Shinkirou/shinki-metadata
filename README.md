@@ -5,6 +5,8 @@
 - **License**: Metadata entries and engine resource files are **CC0-1.0**; Luau patch recipes are **MIT OR Apache-2.0** (see [LICENSE](LICENSE)).
 - **No game assets**: This repository never hosts commercial game scripts, commercial fonts, or fan-translation payloads. Per-release engine resources such as `key.toml` and `config.toml` are stored under `resources/`.
 
+The v3 snapshot includes only reviewed, non-empty UTF-8 `resources/<vid>/<rid>/<core>/config.toml` files for published logical cores (up to 1 MiB each). The indexed path, size and SHA-256 bind each file to its snapshot. Other files in these directories are never included by this rule. The Manager offers the configuration for the exact linked VNDB work, release and selected core. It leaves existing configurations intact.
+
 ## Directory Layout
 
 | Path | Purpose |

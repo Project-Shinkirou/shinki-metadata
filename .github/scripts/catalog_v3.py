@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import tomllib
 
 SCHEMA = "shinki.emu.core_repository.v3"
 LAYOUT = "53484b4900040002"
@@ -112,7 +113,30 @@ def core_titles(engines, rows):
     return encode(titles)
 
 
-def snapshot(rows, commit, titles=None):
+def game_configs(root, rows):
+    """Publish only ordinary, reviewed configs for exact editions and known cores."""
+    base = root / "resources"
+    if base.is_symlink():
+        raise ValueError("linked resources directory")
+    plugins = {impl["plugin_id"] for row in rows for impl in row["runtime"].get("implementations", [])}
+    files = {}
+    for path in sorted(base.glob("*/*/*/config.toml")):
+        vn, release, core, _ = path.relative_to(base).parts
+        if (not re.fullmatch(r"v[0-9]{1,63}", vn)
+                or not re.fullmatch(r"r[0-9]{1,63}", release)
+                or not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", core)
+                or ".." in core or core not in plugins
+                or any(x.is_symlink() for x in (path, *path.parents[:3]))
+                or not path.is_file() or not 0 < path.stat().st_size <= 1024 * 1024):
+            raise ValueError(f"invalid game config: {path}")
+        content = path.read_bytes()
+        if not tomllib.loads(content.decode("utf-8")):
+            raise ValueError(f"empty game config: {path}")
+        files[path.relative_to(root).as_posix()] = content
+    return files
+
+
+def snapshot(rows, commit, titles=None, configs=None):
     entries = []
     slots = set()
     identities = {}
@@ -129,6 +153,8 @@ def snapshot(rows, commit, titles=None):
     files = [dict(path="cores.json", size=len(data), sha256=sha(data))]
     if titles is not None:
         files.append(dict(path="core-titles.json", size=len(titles), sha256=sha(titles)))
+    for name, content in sorted((configs or {}).items()):
+        files.append(dict(path=name, size=len(content), sha256=sha(content)))
     index = encode(dict(schema="shinki.emu.metadata.index.v1", source_commit=commit,
                         generated_at_unix_ms=0, files=files))
     return data, index
@@ -211,15 +237,18 @@ def stage(root, output, commit, platforms, verify_release):
             raise ValueError("report does not match a published Web release")
         reports.append(entry)
     patches = patch_supplement(root, rows)
-    data, index = snapshot(rows, commit, titles)
+    configs = game_configs(root, rows)
+    data, index = snapshot(rows, commit, titles, configs)
     output.mkdir(parents=True, exist_ok=True)
     (output / "patches-v2.json").write_bytes(encode(patches))
     (output / "compatibility-v5.json").write_bytes(encode(dict(
         schema="shinki.emu.compatibility.v5", generated_at_unix_ms=0, entries=reports)))
     folder = output / "snapshots" / sha(index)
     folder.mkdir(parents=True, exist_ok=True)
-    for name, content in (("cores.json", data), ("core-titles.json", titles), ("index.json", index)):
+    for name, content in (("cores.json", data), ("core-titles.json", titles), ("index.json", index), *configs.items()):
         path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (output / name).parent.mkdir(parents=True, exist_ok=True)
         if path.exists() and path.read_bytes() != content:
             raise ValueError("snapshot collision")
         path.write_bytes(content)

@@ -8,10 +8,33 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from catalog_v3 import core_titles, patch_supplement, WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
+from catalog_v3 import game_configs, core_titles, patch_supplement, WEB_PROFILES, record, archived_assets, ABI, encode, sha, snapshot, stage
 
 
 class Catalog(unittest.TestCase):
+    def test_game_configs(self):
+        rows = [{"runtime": {"implementations": [{"plugin_id": "example"}]}}]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "resources/v1/r23/example"
+            folder.mkdir(parents=True)
+            self.assertEqual(game_configs(root, rows), {})
+            (folder / "unrelated.toml").write_text("ignored = true")
+            path = folder / "config.toml"
+            data = b"canvas = [800, 600]\n"
+            path.write_bytes(data)
+            files = game_configs(root, rows)
+            self.assertEqual(files, {"resources/v1/r23/example/config.toml": data})
+            _, index = snapshot([], "1"*40, configs=files)
+            self.assertEqual(json.loads(index)["files"][-1], {
+                "path": path.relative_to(root).as_posix(), "sha256": sha(data), "size": len(data)})
+            with self.assertRaises(ValueError):
+                game_configs(root, [])
+            for invalid in (b"", b"[", b"# empty", b"x" * 1048577):
+                path.write_bytes(invalid)
+                with self.assertRaises(ValueError):
+                    game_configs(root, rows)
+
     def test_titles(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -223,7 +246,15 @@ class Catalog(unittest.TestCase):
                 self.assertEqual((out / "snapshots" / sha(index) / "core-titles.json").read_bytes(), titles)
                 return data, index
             data, index = build("1.0.0")
-            entries = json.loads(build("2.0.0")[0])["entries"]
+            config = Path("resources/v1/r1/logical/config.toml")
+            (root / config.parent).mkdir(parents=True)
+            (root / config).write_text("canvas = [1024, 768]")
+            data_v2, index_v2 = build("2.0.0")
+            self.assertEqual((out / config).read_bytes(), (root / config).read_bytes())
+            self.assertEqual((out / "snapshots" / sha(index_v2) / config).read_bytes(),
+                             (root / config).read_bytes())
+            self.assertNotIn(config.as_posix(), index.decode())
+            entries = json.loads(data_v2)["entries"]
             self.assertEqual(len(entries), 4)
             self.assertEqual({e["variant"] for e in entries if e["platform"] == "web"},
                              {"browser", "browser-portable-v1"})
