@@ -222,7 +222,7 @@ jobs:
               exit 1
             fi
             case "$path" in
-              compatibility/entries/*.json|compatibility/catalog-v3/*.json|patches/entries/*.json|patches/catalog-v3/*.json|patches/*.luau|keys/*.toml|engines/cores/*.json|engines/runtime-cores/*.json|engines/producers/*.json|engines/core-titles.json|engines/presets/*.json|intake/*.json|schema/*.json) ;;
+              compatibility/entries/*.json|compatibility/catalog-v3/*.json|patches/entries/*.json|patches/catalog-v3/*.json|patches/*.luau|resources/*|engines/cores/*.json|engines/runtime-cores/*.json|engines/producers/*.json|engines/core-titles.json|engines/presets/*.json|intake/*.json|schema/*.json) ;;
               *) printf 'Unexpected metadata review path: %q\n' "$path"; exit 1;;
             esac
             if git cat-file -e "FETCH_HEAD:$path"; then

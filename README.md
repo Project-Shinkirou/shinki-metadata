@@ -2,8 +2,8 @@
 
 `Project-Shinkirou/shinki-metadata` is the source of the public ShinkiEMU snapshots at [`/data/shinkiemu/v1/`](https://project-shinkirou.github.io/data/shinkiemu/v1/) and [`/data/shinkiemu/v2/`](https://project-shinkirou.github.io/data/shinkiemu/v2/).
 
-- **License**: Metadata entries and key profiles are **CC0-1.0**; Luau patch recipes are **MIT OR Apache-2.0** (see [LICENSE](LICENSE)).
-- **No game assets**: This repository never hosts commercial game scripts, commercial fonts, or fan-translation payloads. Engine key profiles are stored under `keys/`.
+- **License**: Metadata entries and engine resource files are **CC0-1.0**; Luau patch recipes are **MIT OR Apache-2.0** (see [LICENSE](LICENSE)).
+- **No game assets**: This repository never hosts commercial game scripts, commercial fonts, or fan-translation payloads. Per-release engine resources such as `key.toml` and `config.toml` are stored under `resources/`.
 
 ## Directory Layout
 
@@ -15,7 +15,7 @@
 | `engines/core-titles.json` | Official package and candidate names keyed by package ID. Use Shinki + engine name for first-party cores and the reviewed project title for forks. Edit only this map to rename a core. |
 | `engines/producers/<core>.json` | Reviewed official repository for each v2 package ID |
 | `engines/presets/<vid>/<rid>/<core>.json` | Standalone presets for existing records |
-| `keys/<vid>/<rid>/<core>/key.toml` | Per-release engine key profiles |
+| `resources/<vid>/<rid>/<core>/` | Per-release engine resource files such as `key.toml` and `config.toml` |
 | `patches/catalog-v3/<id>.json` | Recipes for logical implementations first registered in v3. The Luau files remain under `patches/`. |
 | `patches/entries/<id>.json` | Release-bound Luau patch catalog entries (`shinki.emu.patches.v2`) |
 | `patches/<id>.luau` & `patches/common/*.luau` | Reviewed Luau patch recipes and shared helper modules |

@@ -1,0 +1,811 @@
+canvas = [
+    800,
+    600,
+]
+compact_save_pages = true
+version = 1
+
+[settings]
+audio_tests = [
+    "musica:/sys/BGMtest.wav",
+    "musica:/sys/VOICEtest.wav",
+    "musica:/sys/SEtest.wav",
+]
+background = "musica:/sys/configBase.png"
+checkmark = "musica:/sys/checkmark.png"
+default_alternate_script = true
+eye_sequences = [
+    2,
+    3,
+]
+hover = "musica:/sys/circle.png"
+knob = "musica:/sys/knob.png"
+other_voice = "etc"
+
+[[settings.buttons]]
+check_at = [
+    28,
+    521,
+]
+rect = [
+    30,
+    524,
+    100,
+    26,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "auto"
+
+[[settings.buttons]]
+check_at = [
+    28,
+    556,
+]
+rect = [
+    30,
+    552,
+    100,
+    38,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "skip"
+
+[[settings.buttons]]
+check_at = [
+    307,
+    54,
+]
+rect = [
+    309,
+    59,
+    225,
+    28,
+]
+
+[settings.buttons.action]
+fullscreen = true
+
+[[settings.buttons]]
+check_at = [
+    307,
+    98,
+]
+rect = [
+    309,
+    101,
+    225,
+    25,
+]
+
+[settings.buttons.action]
+fullscreen = false
+
+[[settings.buttons]]
+action = "toggle_show_cg_in_skip"
+check_at = [
+    307,
+    183,
+]
+rect = [
+    309,
+    181,
+    226,
+    42,
+]
+
+[[settings.buttons]]
+action = "toggle_screen_effect"
+check_at = [
+    307,
+    226,
+]
+rect = [
+    309,
+    227,
+    226,
+    26,
+]
+
+[[settings.buttons]]
+action = "toggle_text_shadow"
+check_at = [
+    307,
+    270,
+]
+rect = [
+    309,
+    271,
+    226,
+    29,
+]
+
+[[settings.buttons]]
+action = "toggle_animation"
+check_at = [
+    307,
+    311,
+]
+rect = [
+    309,
+    313,
+    226,
+    29,
+]
+
+[[settings.buttons]]
+action = "toggle_backlog_voice_playback"
+check_at = [
+    307,
+    399,
+]
+rect = [
+    309,
+    401,
+    226,
+    28,
+]
+
+[[settings.buttons]]
+action = "toggle_stop_voice_at_next_message"
+check_at = [
+    307,
+    454,
+]
+rect = [
+    309,
+    449,
+    226,
+    43,
+]
+
+[[settings.buttons]]
+action = "toggle_progress_in_background"
+check_at = [
+    307,
+    547,
+]
+rect = [
+    309,
+    546,
+    226,
+    35,
+]
+
+[[settings.buttons]]
+action = "toggle_bgm_mute"
+check_at = [
+    672,
+    51,
+]
+rect = [
+    675,
+    53,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+action = "toggle_voice_mute"
+check_at = [
+    672,
+    126,
+]
+rect = [
+    675,
+    127,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+action = "toggle_se_mute"
+check_at = [
+    672,
+    200,
+]
+rect = [
+    675,
+    202,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+check_at = [
+    142,
+    521,
+]
+rect = [
+    144,
+    521,
+    140,
+    30,
+]
+
+[settings.buttons.action]
+script_variant = false
+
+[[settings.buttons]]
+check_at = [
+    142,
+    556,
+]
+rect = [
+    144,
+    551,
+    140,
+    39,
+]
+
+[settings.buttons.action]
+script_variant = true
+
+[[settings.buttons]]
+action = "font_previous"
+rect = [
+    230,
+    419,
+    34,
+    32,
+]
+
+[[settings.buttons]]
+action = "font_next"
+rect = [
+    230,
+    451,
+    34,
+    28,
+]
+
+[[settings.buttons]]
+rect = [
+    729,
+    53,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "bgm"
+
+[[settings.buttons]]
+rect = [
+    729,
+    127,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "voice"
+
+[[settings.buttons]]
+rect = [
+    729,
+    202,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "se"
+
+[[settings.buttons]]
+action = "apply"
+hover_at = [
+    572,
+    541,
+]
+rect = [
+    580,
+    529,
+    64,
+    64,
+]
+
+[[settings.buttons]]
+action = "cancel"
+hover_at = [
+    694,
+    541,
+]
+rect = [
+    675,
+    529,
+    113,
+    64,
+]
+
+[[settings.buttons]]
+action = "open_font_list"
+rect = [
+    265,
+    449,
+    24,
+    32,
+]
+
+[settings.font]
+label_at = [
+    16,
+    350,
+]
+
+[settings.font.popup]
+at = [
+    292,
+    320,
+]
+background = "musica:/sys/fontSelectDialog.png"
+hover = "musica:/sys/fontSelectDialogOver.png"
+
+[[settings.sliders]]
+rect = [
+    29,
+    90,
+    221,
+    31,
+]
+setting = "message_speed_unread"
+track = [
+    39,
+    239,
+    105,
+]
+
+[[settings.sliders]]
+rect = [
+    29,
+    165,
+    221,
+    31,
+]
+setting = "message_speed_read"
+track = [
+    39,
+    239,
+    180,
+]
+
+[[settings.sliders]]
+rect = [
+    29,
+    239,
+    221,
+    31,
+]
+setting = "message_speed_auto_play"
+track = [
+    39,
+    239,
+    254,
+]
+
+[[settings.sliders]]
+rect = [
+    564,
+    86,
+    221,
+    31,
+]
+setting = "bgm_volume"
+track = [
+    574,
+    774,
+    101,
+]
+
+[[settings.sliders]]
+rect = [
+    564,
+    160,
+    221,
+    31,
+]
+setting = "voice_volume"
+track = [
+    574,
+    774,
+    175,
+]
+
+[[settings.sliders]]
+rect = [
+    564,
+    235,
+    221,
+    31,
+]
+setting = "se_volume"
+track = [
+    574,
+    774,
+    250,
+]
+
+[[settings.voices]]
+check_at = [
+    563,
+    363,
+]
+key = "chi"
+rect = [
+    566,
+    363,
+    119,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    684,
+    363,
+]
+key = "ren"
+rect = [
+    687,
+    363,
+    113,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    563,
+    401,
+]
+key = "mid"
+rect = [
+    566,
+    401,
+    119,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    684,
+    401,
+]
+key = "kuz"
+rect = [
+    687,
+    401,
+    113,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    563,
+    439,
+]
+key = "yuk"
+rect = [
+    566,
+    439,
+    119,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    684,
+    439,
+]
+key = "him"
+rect = [
+    687,
+    439,
+    113,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    563,
+    477,
+]
+key = "sum"
+rect = [
+    566,
+    477,
+    119,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    684,
+    477,
+]
+key = "ama"
+rect = [
+    687,
+    477,
+    113,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    563,
+    515,
+]
+key = "nag"
+rect = [
+    566,
+    515,
+    119,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    684,
+    515,
+]
+key = "etc"
+rect = [
+    687,
+    515,
+    113,
+    36,
+]
+
+[[titles]]
+background = "musica:/sys/title0.png"
+hover = "musica:/sys/title0Over.png"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]
+
+[[titles]]
+background = "musica:/sys/title1.png"
+hover = "musica:/sys/title1Over.png"
+native_progress_flag = "pre001"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]
+
+[[titles]]
+background = "musica:/sys/title2.png"
+hover = "musica:/sys/title2Over.png"
+native_progress_flag = "ef_321_01"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]
+
+[[titles]]
+background = "musica:/sys/title3.png"
+hover = "musica:/sys/title3Over.png"
+native_progress_flag = "ef_415_01"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]
+
+[[titles]]
+background = "musica:/sys/title4.png"
+hover = "musica:/sys/title4Over.png"
+native_progress_flag = "ef_609_01"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]
+
+[[titles]]
+background = "musica:/sys/title5.png"
+hover = "musica:/sys/title5Over.png"
+native_progress_flag = "ef_800_01"
+
+[[titles.buttons]]
+action = "new_game"
+rect = [
+    668,
+    43,
+    132,
+    28,
+]
+
+[[titles.buttons]]
+action = "load"
+rect = [
+    668,
+    71,
+    132,
+    31,
+]
+
+[[titles.buttons]]
+action = "config"
+rect = [
+    668,
+    102,
+    132,
+    30,
+]
+
+[[titles.buttons]]
+action = "memories"
+rect = [
+    668,
+    132,
+    132,
+    25,
+]
+
+[[titles.buttons]]
+action = "exit"
+rect = [
+    668,
+    157,
+    132,
+    29,
+]

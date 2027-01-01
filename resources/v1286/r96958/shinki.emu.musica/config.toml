@@ -1,0 +1,478 @@
+canvas = [
+    1024,
+    640,
+]
+version = 1
+
+[settings]
+audio_tests = [
+    "musica:/sys/BGMtest.wav",
+    "musica:/sys/VOICEtest.wav",
+    "musica:/sys/SEtest.wav",
+]
+background = "musica:/sys/configBase.png"
+checkmark = "musica:/sys/checkmark.png"
+hover = "musica:/sys/circle.png"
+knob = "musica:/sys/knob.png"
+other_voice = "etc"
+
+[[settings.buttons]]
+check_at = [
+    133,
+    537,
+]
+rect = [
+    135,
+    540,
+    100,
+    26,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "auto"
+
+[[settings.buttons]]
+check_at = [
+    133,
+    572,
+]
+rect = [
+    135,
+    568,
+    100,
+    38,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "skip"
+
+[[settings.buttons]]
+check_at = [
+    412,
+    70,
+]
+rect = [
+    414,
+    75,
+    225,
+    28,
+]
+
+[settings.buttons.action]
+fullscreen = true
+
+[[settings.buttons]]
+check_at = [
+    412,
+    114,
+]
+rect = [
+    414,
+    117,
+    225,
+    25,
+]
+
+[settings.buttons.action]
+fullscreen = false
+
+[[settings.buttons]]
+action = "toggle_show_cg_in_skip"
+check_at = [
+    412,
+    199,
+]
+rect = [
+    414,
+    197,
+    226,
+    42,
+]
+
+[[settings.buttons]]
+action = "toggle_screen_effect"
+check_at = [
+    412,
+    242,
+]
+rect = [
+    414,
+    243,
+    226,
+    26,
+]
+
+[[settings.buttons]]
+action = "toggle_text_shadow"
+check_at = [
+    412,
+    286,
+]
+rect = [
+    414,
+    287,
+    226,
+    29,
+]
+
+[[settings.buttons]]
+action = "toggle_animation"
+check_at = [
+    412,
+    327,
+]
+rect = [
+    414,
+    329,
+    226,
+    29,
+]
+
+[[settings.buttons]]
+action = "toggle_backlog_voice_playback"
+check_at = [
+    412,
+    415,
+]
+rect = [
+    414,
+    417,
+    226,
+    28,
+]
+
+[[settings.buttons]]
+action = "toggle_stop_voice_at_next_message"
+check_at = [
+    412,
+    470,
+]
+rect = [
+    414,
+    465,
+    226,
+    43,
+]
+
+[[settings.buttons]]
+action = "toggle_progress_in_background"
+check_at = [
+    412,
+    563,
+]
+rect = [
+    414,
+    562,
+    226,
+    35,
+]
+
+[[settings.buttons]]
+action = "toggle_bgm_mute"
+check_at = [
+    777,
+    67,
+]
+rect = [
+    780,
+    69,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+action = "toggle_voice_mute"
+check_at = [
+    777,
+    142,
+]
+rect = [
+    780,
+    143,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+action = "toggle_se_mute"
+check_at = [
+    777,
+    216,
+]
+rect = [
+    780,
+    218,
+    52,
+    24,
+]
+
+[[settings.buttons]]
+action = "font_previous"
+rect = [
+    335,
+    435,
+    34,
+    32,
+]
+
+[[settings.buttons]]
+action = "font_next"
+rect = [
+    335,
+    467,
+    34,
+    28,
+]
+
+[[settings.buttons]]
+rect = [
+    834,
+    69,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "bgm"
+
+[[settings.buttons]]
+rect = [
+    834,
+    143,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "voice"
+
+[[settings.buttons]]
+rect = [
+    834,
+    218,
+    47,
+    24,
+]
+
+[settings.buttons.action]
+test_audio = "se"
+
+[[settings.buttons]]
+action = "apply"
+hover_at = [
+    677,
+    530,
+]
+rect = [
+    685,
+    545,
+    64,
+    64,
+]
+
+[[settings.buttons]]
+action = "cancel"
+hover_at = [
+    799,
+    530,
+]
+rect = [
+    780,
+    545,
+    113,
+    64,
+]
+
+[settings.font]
+label_at = [
+    121,
+    366,
+]
+
+[[settings.sliders]]
+rect = [
+    134,
+    106,
+    221,
+    31,
+]
+setting = "message_speed_unread"
+track = [
+    144,
+    344,
+    121,
+]
+
+[[settings.sliders]]
+rect = [
+    134,
+    181,
+    221,
+    31,
+]
+setting = "message_speed_read"
+track = [
+    144,
+    344,
+    196,
+]
+
+[[settings.sliders]]
+rect = [
+    134,
+    255,
+    221,
+    31,
+]
+setting = "message_speed_auto_play"
+track = [
+    144,
+    344,
+    270,
+]
+
+[[settings.sliders]]
+rect = [
+    669,
+    102,
+    221,
+    31,
+]
+setting = "bgm_volume"
+track = [
+    679,
+    879,
+    117,
+]
+
+[[settings.sliders]]
+rect = [
+    669,
+    176,
+    221,
+    31,
+]
+setting = "voice_volume"
+track = [
+    679,
+    879,
+    191,
+]
+
+[[settings.sliders]]
+rect = [
+    669,
+    251,
+    221,
+    31,
+]
+setting = "se_volume"
+track = [
+    679,
+    879,
+    266,
+]
+
+[[settings.voices]]
+check_at = [
+    668,
+    379,
+]
+key = "sio"
+rect = [
+    671,
+    379,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    668,
+    417,
+]
+key = "eri"
+rect = [
+    671,
+    417,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    668,
+    455,
+]
+key = "rav"
+rect = [
+    671,
+    455,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    668,
+    493,
+]
+key = "nat"
+rect = [
+    671,
+    493,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    789,
+    379,
+]
+key = "ryo"
+rect = [
+    792,
+    379,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    789,
+    417,
+]
+key = "ina"
+rect = [
+    792,
+    417,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    789,
+    455,
+]
+key = "may"
+rect = [
+    792,
+    455,
+    118,
+    36,
+]
+
+[[settings.voices]]
+check_at = [
+    789,
+    493,
+]
+key = "etc"
+rect = [
+    792,
+    493,
+    118,
+    36,
+]

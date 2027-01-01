@@ -1,0 +1,401 @@
+canvas = [
+    1280,
+    720,
+]
+version = 1
+
+[settings]
+audio_tests = [
+    "musica:/sys/config/testBGM.wav",
+    "musica:/sys/config/testVOICE.wav",
+    "musica:/sys/config/testSE.wav",
+]
+background = "musica:/sys/config/configBase.png"
+checkmark = "musica:/sys/config/checkbox.png"
+knob = "musica:/sys/config/knob.png"
+other_voice = "etc"
+
+[[settings.buttons]]
+action = "font_previous"
+rect = [
+    211,
+    242,
+    36,
+    38,
+]
+
+[[settings.buttons]]
+action = "font_next"
+rect = [
+    211,
+    307,
+    36,
+    38,
+]
+
+[[settings.buttons]]
+check_at = [
+    269,
+    389,
+]
+rect = [
+    259,
+    379,
+    97,
+    31,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "auto"
+
+[[settings.buttons]]
+check_at = [
+    379,
+    389,
+]
+rect = [
+    366,
+    379,
+    114,
+    31,
+]
+
+[settings.buttons.action]
+preferred_play_mode = "skip"
+
+[[settings.buttons]]
+check_at = [
+    269,
+    516,
+]
+rect = [
+    260,
+    503,
+    95,
+    38,
+]
+
+[settings.buttons.action]
+fullscreen = false
+
+[[settings.buttons]]
+check_at = [
+    387,
+    516,
+]
+rect = [
+    376,
+    503,
+    104,
+    38,
+]
+
+[settings.buttons.action]
+fullscreen = true
+
+[[settings.buttons]]
+action = "toggle_screen_effect"
+check_at = [
+    269,
+    619,
+]
+rect = [
+    259,
+    607,
+    221,
+    31,
+]
+
+[[settings.buttons]]
+action = "toggle_text_shadow"
+check_at = [
+    269,
+    651,
+]
+rect = [
+    259,
+    638,
+    221,
+    30,
+]
+
+[[settings.buttons]]
+action = "toggle_animation"
+check_at = [
+    269,
+    684,
+]
+rect = [
+    259,
+    668,
+    221,
+    41,
+]
+
+[[settings.buttons]]
+action = "toggle_stop_voice_at_next_message"
+check_at = [
+    934,
+    614,
+]
+rect = [
+    921,
+    601,
+    311,
+    47,
+]
+
+[[settings.buttons]]
+action = "toggle_progress_in_background"
+check_at = [
+    934,
+    665,
+]
+rect = [
+    921,
+    651,
+    311,
+    52,
+]
+
+[[settings.buttons]]
+rect = [
+    910,
+    102,
+    44,
+    39,
+]
+
+[settings.buttons.action]
+test_audio = "bgm"
+
+[[settings.buttons]]
+rect = [
+    910,
+    141,
+    44,
+    40,
+]
+
+[settings.buttons.action]
+test_audio = "voice"
+
+[[settings.buttons]]
+rect = [
+    910,
+    181,
+    44,
+    42,
+]
+
+[settings.buttons.action]
+test_audio = "se"
+
+[[settings.buttons]]
+action = "apply"
+hover_asset = "musica:/sys/config/buttonOK.png"
+hover_at = [
+    565,
+    358,
+]
+rect = [
+    548,
+    342,
+    170,
+    139,
+]
+
+[[settings.buttons]]
+action = "cancel"
+hover_asset = "musica:/sys/config/buttonCancel.png"
+hover_at = [
+    565,
+    503,
+]
+rect = [
+    550,
+    494,
+    171,
+    58,
+]
+
+[settings.font]
+label_at = [
+    254,
+    254,
+]
+
+[[settings.sliders]]
+rect = [
+    242,
+    108,
+    239,
+    31,
+]
+setting = "message_speed_unread"
+track = [
+    252,
+    470,
+    123,
+]
+
+[[settings.sliders]]
+rect = [
+    242,
+    146,
+    239,
+    31,
+]
+setting = "message_speed_read"
+track = [
+    252,
+    470,
+    161,
+]
+
+[[settings.sliders]]
+rect = [
+    242,
+    183,
+    239,
+    31,
+]
+setting = "message_speed_auto_play"
+track = [
+    252,
+    470,
+    198,
+]
+
+[[settings.sliders]]
+rect = [
+    993,
+    108,
+    239,
+    31,
+]
+setting = "bgm_volume"
+track = [
+    1003,
+    1221,
+    123,
+]
+
+[[settings.sliders]]
+rect = [
+    993,
+    146,
+    239,
+    31,
+]
+setting = "voice_volume"
+track = [
+    1003,
+    1221,
+    161,
+]
+
+[[settings.sliders]]
+rect = [
+    993,
+    183,
+    239,
+    31,
+]
+setting = "se_volume"
+track = [
+    1003,
+    1221,
+    198,
+]
+
+[[settings.voices]]
+check_at = [
+    933,
+    280,
+]
+key = "tow"
+rect = [
+    927,
+    267,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    933,
+    312,
+]
+key = "myr"
+rect = [
+    927,
+    299,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    933,
+    344,
+]
+key = "har"
+rect = [
+    927,
+    331,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    933,
+    376,
+]
+key = "etc"
+rect = [
+    927,
+    363,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    1091,
+    280,
+]
+key = "mak"
+rect = [
+    1085,
+    267,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    1091,
+    312,
+]
+key = "siz"
+rect = [
+    1085,
+    299,
+    150,
+    32,
+]
+
+[[settings.voices]]
+check_at = [
+    1091,
+    344,
+]
+key = "sot"
+rect = [
+    1085,
+    331,
+    150,
+    32,
+]

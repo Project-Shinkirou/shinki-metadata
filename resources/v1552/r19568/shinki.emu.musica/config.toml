@@ -1,0 +1,6 @@
+canvas = [
+    800,
+    600,
+]
+entry_script = "Scenario.sc"
+version = 1
