@@ -1,0 +1,86 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 1
+index_size_xor = 0
+rc4_skip_crc = false
+
+[archive_keys.bg]
+index_key_hex = "d4b4eab8b83e2ea2d4bfd4f9751202c907dfd3901b4eb289219f3934cebb30f6"
+data_key_hex = "9b99524ac4aab86992a95da9544547ffc4548300f4bdc2800f9f54b5e1c508e2"
+required = true
+
+[archive_keys.bg.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.bgm]
+index_key_hex = "eaa9e32cb39f977411a66d0ff02aaf734462d76252f25efa0b6b9334deea8418"
+data_key_hex = "5f8b185cdf2e98479feac6df2de901486aaf05453e6df60859051713e921ee9d"
+required = true
+
+[archive_keys.bgm.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.mov]
+index_key_hex = "d335c5586ec1a07a331e4bdb507e5bb8d1204ca2bd49d6f8bd9e64783ffcfc5b"
+data_key_hex = ""
+required = true
+
+[archive_keys.mov.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.scr]
+index_key_hex = "452938a4fdadb37fcd725cd5a0afa3ffd9c8e33b6756bc0d411a5efcc80c5130"
+data_key_hex = "0b66bd4eb25a3e25af4d4244f7c4ee32a37a53ba7f856002d4e370f3ad6e89e4"
+required = true
+
+[archive_keys.scr.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.se]
+index_key_hex = "caa2ce2bb158f9751046e6d94176060aae6475806f6a228d76bf0cb60e6cf55a"
+data_key_hex = "39c245e795a0382215fe8df25eddfd23645bb9681be9ced3cd9a54dd9e948add"
+required = true
+
+[archive_keys.se.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.st]
+index_key_hex = "f7f084e6b55c2a6392827330e1814659d969307d855f16711c10d0294c0a755a"
+data_key_hex = "7cde8a569c6b9fffd6e6e798c094c7d8e5fc26ffd09252f1348999df2d80ab22"
+required = true
+
+[archive_keys.st.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.sys]
+index_key_hex = "7762531287e8182ed16f80031b3adfa7af6262efb03774b2c612fcd8cec8eb08"
+data_key_hex = "cf34c741d9d95a0b9c0d2fbc9a2dbf8007d72d100575500cae09fdd1693068e0"
+required = true
+
+[archive_keys.sys.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[archive_keys.voice]
+index_key_hex = "586b1609c26d4833d378b5e84dd0c739a128bf779f9a2c37bbe5b36dbc4a854e"
+data_key_hex = "a809fab9ddbdd59bda5050ffff60e1f7d1f4faa62b24f48519832e70aeb2afad"
+required = true
+
+[archive_keys.voice.type_passwords]
+ogg = "G4YS36o7"
+png = "umTkCwX7"
+sc = "31t2Edk4"
+
+[texture_overrides]

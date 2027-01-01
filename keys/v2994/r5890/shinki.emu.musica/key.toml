@@ -1,0 +1,94 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 1
+index_size_xor = 0
+rc4_skip_crc = false
+
+[archive_keys.bg]
+index_key_hex = "ad91d24320bcf09ff6a1b572b2f73e4f7afddcded9a9cbdcab278bdc9629a490"
+data_key_hex = "5e2d3bb7c6ccecf9ee90381ed75627dc7ee0cc0ec2838f25c39132eed1955995"
+required = true
+
+[archive_keys.bg.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.bgm]
+index_key_hex = "e6b8935b1bbd1cadc54e5c334fce37fca78908cf7868a88f34289178948cfcc7"
+data_key_hex = "056becae52742e97f0bb93458402cf7a1eee129075ac895139632e4b1a003ab1"
+required = true
+
+[archive_keys.bgm.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.mov]
+index_key_hex = "1f062c14ef03072d5aa3208b589e9cf5900cdbdc0967e2bbaa805282aad61c4a"
+data_key_hex = ""
+required = true
+
+[archive_keys.mov.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.scr]
+index_key_hex = "daa51291c388d8dc25a55adc4488147ec46f443a83a88c6a5bbdbb22a72c40cd"
+data_key_hex = "cb9e67be5a80860b4c035a4a03ca65a6718ab6dd0a387c135734bbac321f7309"
+required = true
+
+[archive_keys.scr.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.se]
+index_key_hex = "44dd9ddacc00427932bc34159945594132dd22d1d4a1adad71f197c91b86a5d1"
+data_key_hex = "621ddb75d557a76e7e89f49329931dd7c63ef1ec137fcd2a4ee95f069da27f53"
+required = true
+
+[archive_keys.se.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.st]
+index_key_hex = "bbb7467fd8cfd41b9aaa900d79dfe44932415c2d4f97e1f0ea28e76ac55b031d"
+data_key_hex = "2bed83e911f71e803256ec12b7d927ed879c74732449d39416b88c22cd8d3e8d"
+required = true
+
+[archive_keys.st.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.sys]
+index_key_hex = "710561a89a2fa361ece1dada9ed35845029429107b70bb00d32e8d2bb5335e87"
+data_key_hex = "b929d3ab21fba16af1fc8071e685270648b923a785b426dcaae6eae578f09bfd"
+required = true
+
+[archive_keys.sys.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[archive_keys.voice]
+index_key_hex = "541a417e2532dae5e6935503fc458fb4d981de3c4ca01d0bbad5b23e75d55e87"
+data_key_hex = "94fb354244d0a4db737123ab7388618df314c0796067dbd6b96f366c3dd19892"
+required = true
+
+[archive_keys.voice.type_passwords]
+avi = "jaoim39m"
+ogg = "POJksI0a"
+png = "kaKMLi3_"
+sc = "AOeicjid"
+
+[texture_overrides]

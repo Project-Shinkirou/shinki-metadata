@@ -1,0 +1,83 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 1
+index_size_xor = 0
+rc4_skip_crc = false
+
+[archive_keys.bg]
+index_key_hex = "e6a7ae27e21c26cf313a60596c1bbf5a43c945213013b5c25573b2e6650a3b75"
+data_key_hex = "63031eaa209087b2c1ba73b73a98dece00d385f6b9d470e965bcf59f1f2768e1"
+required = true
+
+[archive_keys.bg.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.bgm]
+index_key_hex = "04596dca97cc9fbff1f07846ef62b0c238a16f774c5e8299cd5ba3d160f90966"
+data_key_hex = "8d7c8981b304666b0af61a33b0665171a22673feeef69449c03bdd0bf9c0d8a8"
+required = true
+
+[archive_keys.bgm.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.mov]
+index_key_hex = "3e16015567321eb5665b0312a6368936960d8feb27ecb8c92ddebd2f45ca8ed1"
+data_key_hex = ""
+required = true
+
+[archive_keys.mov.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.scr]
+index_key_hex = "f97fd5ad515dd5c5d358a645a4b0b0750d333ddd7c0c6118dc058c59ba27e5e5"
+data_key_hex = "2d20a3cd61b23963354ce802433683e5cabb33b9cf1dd6d40ffca61bd8f75560"
+required = true
+
+[archive_keys.scr.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.st]
+index_key_hex = "f7ab69872c19f36dfe1f64b9697f4bb05266aa22047d19b3038f42ec03d9651f"
+data_key_hex = "5e342c084a0937d16fd81fd36f718f398bfffcb938dad1c61963fa26ceea0ae2"
+required = true
+
+[archive_keys.st.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.sys]
+index_key_hex = "218c31bcc62bacf247f7ae1cf150787df6c0dafad2609aaaaf37eaac2f251b3d"
+data_key_hex = "8679897a71505e3d62337bea5dfa0d2fa8dda94ccc7013bf10a1c048c5f47fe4"
+required = true
+
+[archive_keys.sys.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[archive_keys.voice]
+index_key_hex = "006b0208bbbef33501c1aaffe92cdace2fd4905902f3483cb35e9d6992131ed9"
+data_key_hex = "835fd51ec4ebc3d3f084de5c8d97fbb660e860c40b7d167bde5265c59d110851"
+required = true
+
+[archive_keys.voice.type_passwords]
+avi = "8fO1Xj6g"
+ogg = "m24lX440"
+png = "957277W1"
+sc = "A00U43Mj"
+
+[texture_overrides]

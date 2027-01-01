@@ -1,0 +1,86 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 1
+index_size_xor = 0
+rc4_skip_crc = false
+
+[archive_keys.bg]
+index_key_hex = "35ee9875fbcd72c314b029da0aa6d82a5f1da16717cb89dc8fadb584b39530e5"
+data_key_hex = "332db4a755de77364bc41c31cada6e7871e1e7df69fb50408d442449eaa8df84"
+
+[archive_keys.bg.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.bgm]
+index_key_hex = "f8e55a3a6bae08c1e3858f0651adf741c30b76ff4116c97b7b21830841b3fdba"
+data_key_hex = "53e139ef222a158392b2e52ba1698ea702655eda6d5982427c9662a13f1612ca"
+
+[archive_keys.bgm.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.mov]
+index_key_hex = "f89892deb2f8741ba7f8059c1e814b5b7fdea9cdbedf355a256142103bc7aff2"
+data_key_hex = ""
+
+[archive_keys.mov.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.scr]
+index_key_hex = "8a951a762cbaa88fedd7ed35f8fe5acee3da6b3f0a323642891e535689520d01"
+data_key_hex = "33ce28155b5bedf40ec496c175afd95839d77b29dd86f3b412aae0bba1840538"
+
+[archive_keys.scr.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.se]
+index_key_hex = "9342ee2c4cff21e9b1df30861124ed681f0752fd3367bee7c9aa96fc97ac3566"
+data_key_hex = "e7853151b9baf07449a2e5718769d016269f15421f2bef7255c1a05f40021ee0"
+
+[archive_keys.se.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.st]
+index_key_hex = "103405db80f00e98adaeb04892aa66f5a6ce16be56b41abc8e4f422f9a566e39"
+data_key_hex = "428de2440b672e96c59e7fd55d6acde8d38a77f28adadbe2d292265f40b36e19"
+
+[archive_keys.st.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.sys]
+index_key_hex = "1efd8a028d58d0a8bb8804b437883be7b1d93aa583d9871bf9a6f78c879c6065"
+data_key_hex = "6d3d71c1a08b44815fd2c85e285d4ecd8649b0758791e57b504db3667c6a199f"
+
+[archive_keys.sys.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[archive_keys.voice]
+index_key_hex = "65d1040ad022ea2a6f32870dfb20161355f457957e7a087362ff392da772d6df"
+data_key_hex = "37c4e535f8cf7caa824985f37c6bc506025cf9506fc0b63a8c3a83216aed42e8"
+
+[archive_keys.voice.type_passwords]
+avi = "iqUMYkds"
+ogg = "ioyD4rn7"
+png = "97Sagrv9"
+sc = "v3UvTQC5"
+
+[texture_overrides]

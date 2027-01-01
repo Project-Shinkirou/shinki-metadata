@@ -1,0 +1,46 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 0
+index_size_xor = 0
+rc4_skip_crc = false
+
+[archive_keys.bg]
+index_key_hex = "818c38009ed23b5bbafb3ef78213dfbfffa1980eb74add678f251777b108c9ba"
+data_key_hex = "03e4adc6fe3e77c9263636b95fb27c214fec29ab15362aedd36f1397356de32d"
+required = true
+
+[archive_keys.bgm]
+index_key_hex = "96b947724d117cfe7c16acd64be4c07e7d5baf5eec9bf45dd340f3c40d8770bc"
+data_key_hex = "bacbbab9b7bbea143a76dfe352e3a9b90c83d3bd8f16835a00eb764a6e341e2f"
+required = true
+
+[archive_keys.mov]
+index_key_hex = "848215ea2242ba3003862c44198c71d13099ccddc95c9342c101ee73f840bada"
+data_key_hex = ""
+required = true
+
+[archive_keys.scr]
+index_key_hex = "3945c21f65edffb22352e2f2439e37b586aeef759f1d1d5af8f9ccad756806cd"
+data_key_hex = "a5af9edd5b23371bdcf0cd87a1c610cc74e94bde154ff52c987d362ed34a857d"
+required = true
+
+[archive_keys.se]
+index_key_hex = "8549bed2163ea3c1c7b4931bcea5e618cc4e747b93f35066a2566784b3213dc5"
+data_key_hex = "e01fb14504404f46c2c57dab540dd85ec79bef7c57f09e5091244a938072464f"
+required = true
+
+[archive_keys.st]
+index_key_hex = "b9040ee36457cc650116b849eec38d9e4c1d9fb342601470014205fecad5ba01"
+data_key_hex = "379d25987a12bec7545096aee8026dca82e90d8a754127babfd50b54b0088fd5"
+required = true
+
+[archive_keys.sys]
+index_key_hex = "38a950a9146006d8e0f0699977e2a22be4bc2de3bfe53620563cd092cfa35b19"
+data_key_hex = "d71650736ec59e5d8ecc45566a2b85dfc4bd623af3359e7ca1da99f5942e4d2e"
+required = true
+
+[archive_keys.voice]
+index_key_hex = "a8af7da0eecfff5e3c531c31d97eccef0d18cd26c989425200ba276515d4fae3"
+data_key_hex = "f57a2c097498b4b4ff5a3ec5511df9f190994953862807bea4b59e640dae4612"
+required = true
+
+[texture_overrides]

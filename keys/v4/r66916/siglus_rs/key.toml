@@ -1,0 +1,11 @@
+# CLANNAD HD (Steam ZH, SiglusEngine) secondary key
+# Note: GARbro does not contain CLANNAD / SiglusEngine keys.
+# Recovered from GameexeZH.dat + SceneZH.pck via siglus_key_recovery
+# and verified against GameexeZH.dat and all 228 scenes in SceneZH.pck.
+key = [
+  0x3B, 0x54, 0xDC, 0x74,
+  0x2F, 0xBA, 0x0C, 0xD6,
+  0xAC, 0x08, 0xD2, 0x23,
+  0xEC, 0x60, 0xA9, 0x2E,
+]
+override_string_encryption = "xor"

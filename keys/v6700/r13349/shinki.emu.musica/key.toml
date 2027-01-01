@@ -1,0 +1,94 @@
+schema = "shinki.emu.musica.keys.v2"
+paz_version = 2
+index_size_xor = 0
+rc4_skip_crc = true
+
+[archive_keys.bg]
+index_key_hex = "3eeee8e90d94aab6aa162783107f617905ac8f8a9aefc38c05b6a7a1d64a2127"
+data_key_hex = "442844caf0466c67613310f16990d9258bb8fe05e41dfa1234d3aed5faa5f615"
+required = true
+
+[archive_keys.bg.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.bgm]
+index_key_hex = "e0e3a1a338fab67ce04b09d79219b17611cc9a6bc306d101b8a62eb2802fd069"
+data_key_hex = "e6697893b71850fc28b28b43a4b3de789825784d4f6a787a344150e46c317f73"
+required = true
+
+[archive_keys.bgm.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.mov]
+index_key_hex = "102cce3eb7b6694bd1adbec6d675245d643a32a0df18a922a952468b249225ba"
+data_key_hex = ""
+required = true
+
+[archive_keys.mov.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.scr]
+index_key_hex = "3f6bd315e116186c16c520d9634d69a966e93223d1032d333b72d9ca01569dc2"
+data_key_hex = "67409c9a2a59abc9fdd27755c832ed2107a8f5b15fc4fcf90b707b5fd04b92f8"
+required = true
+
+[archive_keys.scr.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.se]
+index_key_hex = "de4699d80bf8ec5890b8752ca68b6c94474aecd71ef5dc989a67c61414d8460a"
+data_key_hex = "5aa4666fae80e8afe70cc0aa81f522e1c861ce7e0b0ab2b06ec68155f0e20834"
+required = true
+
+[archive_keys.se.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.st]
+index_key_hex = "972f3265474fda1d7f2896135690716c15788941dae332cc0ba151c88712be82"
+data_key_hex = "397f9caee01ff67af70bac717baa14d0ce0da7bcafc5cf3a926bfa464186aa8d"
+required = true
+
+[archive_keys.st.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.sys]
+index_key_hex = "dc2ea1ea00fea73ccb10e86dc56fceb026a9c31ce2315bfb5c8f6fd6973b8e83"
+data_key_hex = "e6af033fb4191eba5a06709eb7fd482917e08de670c7e5b5b82224c2c8f3a76f"
+required = true
+
+[archive_keys.sys.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[archive_keys.voice]
+index_key_hex = "72efdf542ecd672ca1dff05d1f753fa33c3f270a99e1919cc99dfdf086fab3e8"
+data_key_hex = "963a964ff9784a657d8621929c1502f8339926f1e33996a7935fdfa653ffa1a4"
+required = true
+
+[archive_keys.voice.type_passwords]
+avi = "hYPH3Fxw"
+ogg = "oRQCAU1o"
+png = "36TXHE5N"
+sc = "gTcL74ch"
+
+[texture_overrides]
