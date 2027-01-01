@@ -1,0 +1,55 @@
+{
+  "id": "siglus-clannad-steam-zh-scene",
+  "title": {
+    "zh-CN": "CLANNAD（Steam 简体中文版）：场景包标准化",
+    "en": "CLANNAD (Steam Simplified Chinese) — Scene Pack Standardization",
+    "ja": "CLANNAD（Steam 簡体字中国語版）・シーンパック標準化"
+  },
+  "version": "0.1.0",
+  "emulators": [
+    "siglus_rs",
+    "crysirror-siglus"
+  ],
+  "source_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/patches/siglus-clannad-steam-zh-scene.luau",
+  "license": "MIT OR Apache-2.0",
+  "authorization_url": "https://github.com/Project-Shinkirou/shinki-metadata/blob/main/LICENSE",
+  "summary": {
+    "zh-CN": "将《CLANNAD》Steam 简体中文版（r66916）根目录下的 SceneZH.pck 重命名为 Scene.pck，并完整保留 GameexeZH.dat、SiglusEngine_Steam.exe 与其余资源文件，以兼容当前仅查找 Scene.pck 的 Siglus 核心。不含任何游戏数据、翻译文件或解密密钥。",
+    "en": "Renames SceneZH.pck to Scene.pck in CLANNAD - Steam Edition (Simplified Chinese, r66916) while preserving GameexeZH.dat, SiglusEngine_Steam.exe and all remaining assets for Siglus cores that only look up Scene.pck. Contains no game data, translation files, or decryption keys.",
+    "ja": "『CLANNAD』Steam 簡体字中国語版（r66916）の SceneZH.pck を Scene.pck にリネームし、GameexeZH.dat・SiglusEngine_Steam.exe およびその他のファイルを保持して、Scene.pck のみを参照する Siglus コアに適合させます。ゲームデータ・翻訳ファイル・復号鍵は含みません。"
+  },
+  "issue_url": null,
+  "recipe": {
+    "script": "siglus-clannad-steam-zh-scene.luau"
+  },
+  "downloads": [],
+  "releases": [
+    {
+      "release_id": "r66916",
+      "vn_id": "v4",
+      "title": {
+        "zh-CN": "CLANNAD（Steam 简体中文版）",
+        "en": "CLANNAD - Steam Edition (Simplified Chinese)"
+      },
+      "edition": "Steam App 324160 official Simplified Chinese release",
+      "game_version": null,
+      "fingerprints": [
+        {
+          "path": "SiglusEngine_Steam.exe",
+          "size": 9570304,
+          "sha256": "116a1b6ab5902bb6dc49e25086b1ef6f07d941dbb090b497fb7a158e997dea2d"
+        },
+        {
+          "path": "GameexeZH.dat",
+          "size": 15565,
+          "sha256": "9600ad98b166126a6867a755f26f3f1ba7f570194d9fb7e4b0c7e9f7e311cb3f"
+        },
+        {
+          "path": "SceneZH.pck",
+          "size": 14186016,
+          "sha256": "65fe798ef89a8b019556b2cf87301355a97bb68aa9e1d9cfda42a8dd09b55e3a"
+        }
+      ]
+    }
+  ]
+}
